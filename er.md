@@ -2,7 +2,7 @@
 
 > Project vision.
 
-## A1: Project Name
+## A1: ManageMe
 
 > Goals, business context and environment.  
 > Motivation.  
