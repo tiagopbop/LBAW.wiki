@@ -15,10 +15,10 @@
 
 ## Team
 
-* Group member 1 name, email
-* Group member 2 name, email
-* Group member 3 name, email
-* Group member 4 name, email
+* Diogo Paulo Gomes Dias Leite Neves, up202108460@fe.up.pt
+* Rafael Costa Pires, up202208602@fe.up.pt
+* Tiago de Pinho Bastos de Oliveira Pinheiro, up202207890@fe.up.pt
+* Tiago Grilo Ribeiro Rocha, up202206232@fe.up.pt
 
 ***
-GROUPYYgg, DD/MM/20YY
+GROUP24146, 26/09/2024
