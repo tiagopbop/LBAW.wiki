@@ -11,7 +11,7 @@
 
 ## Artefacts Checklist
 
-* The artefacts checklist is available at: <docs.google.com/spreadsheets @ g.uporto>
+* The artefacts checklist is available at: <https://docs.google.com/spreadsheets/d/1YIRE6WP9unUGCQNGJhx-Pr2KtYklJDh9NtrB_vHRFqQ/edit?gid=1004806652#gid=1004806652>
 
 ## Team
 
