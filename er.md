@@ -8,12 +8,11 @@ The ManageMe system is being developed by a small group of students at FEUP as a
  
 The main goal of the project is the development of a web-based information system for managing projects. This is a tool that can be used by an individual, an organized work team or just a group of friends that want to manage either simple or complex projects. After the installation, the author of the project management sheet, can give different permissions to the different people, to guarantee a good environment and a smooth experience.
 
-The app allows users to interact with the projects in a dynamic way. Multiple columns, per project(depending on the user's needs), will be available, on which the users can have multiple topics with or without finishing dates, that can be interacted with and also moved to different columns. Also, every project will have a discussion forum for their members.
+The app allows users to interact with projects in a dynamic way, allowing them to create tasks, organize their priorities, set due dates and other important details. This effectively lets the user understand the scope of their project and work within it. Additionally, to help with projects involving multiple people, there will also be the option to create a discussion forum for them to further enhance communication between the members
 
 Every non-reader user will need an account and, depending on the project they can have different managing permissions, regulated by the author, or the admins, selected by the author of said project. Authors can alter anything in the project and also regulate admin permissions. Admins can also do anything, even invite new collaborators through email, but they can not manage permissions. The editors can enter information, request approvals and comment. On the other hand readers, if the project is public, can only read. 
 
 The platform will have an adaptive and customizable design, for a smoother and immersive experience in every device. Easy navigation will also be part of the system, so users can find not only their projects easily but also find some that match their interests.
-
 
 ---
 
