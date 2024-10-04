@@ -34,10 +34,9 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Diagram identifying actors and their relationships.  
 
-| header | header | header | header |
-| ------ | ------ | ------ | ------ |
-|        |        | ------ | ------ |
-|        |        | ------ | ------ |  
+| header | header            | 
+| ------ | ----------------- |
+|        |                   |
 
 
 ### 2. User Stories
