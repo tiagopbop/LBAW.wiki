@@ -93,6 +93,31 @@ This artifact contains the specification of the actors and their user stories, s
 |US211|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.
 |US212|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
 
+### 2.4. Post Author
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+|US301|Create Post|Low|As a Post Author, I want to be able to create a new post, so that I can express my opinion or doubts about a specific topic or in general.|
+|US302|Edit Post|Low|As a Post Author, I want to be able to edit a post made by myself, so that I can rephrase or correct myself on something I found wrong.|
+|US303|Delete Post|Low|As a Post Author, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts.|
+
+### 2.5. Project Member
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+|US401|View tasks’ details|High|As a Project Member, I want to be able to check on active tasks’ details, so that I can know what to expect and what to do for the project.|
+|US402|Submit assigned task as complete|High |As a Project Member, I want to be able to submit a task I was assigned, so that a member of the project managers team or the owner can review my work and set the task officially as complete.|
+|US403|Search and browse tasks|High|As a Project Member, I want to be able to browse and search the active tasks, so that I can know what’s going on with the project outside of the tasks assigned to me.|
+|US404|Leave project|Medium|As a Project Member, I want to be able to leave the project, so that I can stop working on it and organize which projects I want to belong to.|
+|US405|View project team|Medium|As a Project Member, I want to be able to check the current members of the project, so that I can know who I will be working with.|
+|US406|View project team’s members profiles|Medium|As a Project Member, I want to be able to check the current project members’ profile, so that I can further know who I am working with.|
+|US407|Notification - Assigned to task|Medium|As a Project Member, I want to be able to receive a notification when being assigned to a new or active task, so that I can start working on it as soon as I can.|
+|US4108|Notification - Change in project manager’s team|Medium|As a Project Member, I want to be able to receive a notification when the current team of managers either receives a new member or loses one, so that I can keep up with who’s on it.|
+|US409|Notification - Completed task|Medium|As a Project Member, I want to be able to receive a notification when a task is officially set as complete, so that I am kept up to date with the project’s progress.|
+|US410|Comment on tasks|Medium|As a Project Member, I want to be able to comment on active tasks, so that I can express my opinion or doubts about something related to the task.|
+|US411|Browse the project message forum|Low|As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them.|
+|US412|Post messages on the message forum|Low|As a Project Member, I want to be able to post myself a message on the project’s message forum, so that I can share my thoughts or doubts on some topic.|
+|US413|View project timeline|Low|As a Project Member, I want to be able to check the project’s timeline, so that I can reflect on what has been done and what could be improved or done further.|
+
+
 ### 3. Supplementary Requirements
 
 > Section including business rules, technical requirements, and restrictions.\
