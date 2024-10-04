@@ -134,13 +134,25 @@ This artifact contains the specification of the actors and their user stories, s
 ### 2.7. Project Creator
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US62|Delete an owned project|Medium|As a Project Creator, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
-|US63|Assign new manager|Medium|As a Project Creator, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
-|US64|Remove members from the project|Medium|As a Project Creator, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
-|US65|Archiving projects|Medium|As a Project Creator, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
-|US66|Invite to project by Email|Low|As a Project Creator, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
-|US61|Manage members’ permissions|Low|As a Project Creator, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
+|US601|Delete an owned project|Medium|As a Project Creator, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
+|US602|Assign new manager|Medium|As a Project Creator, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
+|US603|Remove members from the project|Medium|As a Project Creator, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
+|US604|Archiving projects|Medium|As a Project Creator, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
+|US605|Invite to project by Email|Low|As a Project Creator, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
+|US606|Manage members’ permissions|Low|As a Project Creator, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
 
+### 2.8. Administrator
+
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+|US701|Add Administrators|High|As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust.
+|US702|Administrator accounts|High|As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site.
+|US703|Administer User accounts|High|As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts.
+|US704|Delete user account|Medium|As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort.
+|US705|Block and Unblock user accounts|Medium|As an Administrator, I want to be able to block or unblock user accounts, so that I can control over disruptive accounts without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
+|US706|Browse projects|Medium|As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects.  
+|US707|View project details|Medium|As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons.
+|US708|Remove posts|Medium|As an Administrator, I want to be able to remove posts on the general posts area, so that I can keep the area clean of offensive or hurtful posts.
 
 ### 3. Supplementary Requirements
 
