@@ -34,16 +34,16 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Diagram identifying actors and their relationships.  
 
-| header          | header            | 
-| ------          | ----------------- |
-| User            |                   |
-| Visitor         |                   |
-| Reader          |                   |
-| Project Member  |                   |
-| Project Manager |                   |
-| Project Owner   |                   |
-| Administrator   |                   |
-| OAuth API       |                   |
+| Identifier      | Description                                                                      | 
+| --------------- | -------------------------------------------------------------------------------- |
+| User            | Generic user that can view any public project                                    |
+| Visitor         | Unauthenticated user that can register itself (sign-up) or sign-in in the system |
+| Reader          | Authenticated user that can view any public project and private projects that its part of. It can create projects as well as edit and delete its own account                   |
+| Project Member  | Authenticated user that is part of a project. Can be given tasks, that can be commented and set as submitted. Can also browse and send messages in the project's forum                  |
+| Project Manager | Project member that has been given special privelages to edit invite members, manage and complete tasks and even edit the project's details|
+| Project Owner   | Authenticated user that is also the owner of a project. Can manage the permissions of any member, remove and invite them and even delete the project                  |
+| Administrator   | Authenticated user that is responsible for the management of users and for some specific supervisory and moderation functions             |
+| OAuth API       | External OAuth API that can be used to register or authenticate into the system                   |
 
 
 
