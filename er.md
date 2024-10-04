@@ -78,6 +78,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US105|OAuth API Login|Low|As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system.|
 
 #### 2.3. Reader
+
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 |US201|Logout|High|As a Reader, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further.
@@ -94,6 +95,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US212|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
 
 ### 2.4. Post Author
+
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 |US301|Create Post|Low|As a Post Author, I want to be able to create a new post, so that I can express my opinion or doubts about a specific topic or in general.|
@@ -101,6 +103,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US303|Delete Post|Low|As a Post Author, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts.|
 
 ### 2.5. Project Member
+
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 |US401|View tasks’ details|High|As a Project Member, I want to be able to check on active tasks’ details, so that I can know what to expect and what to do for the project.|
@@ -116,6 +119,17 @@ This artifact contains the specification of the actors and their user stories, s
 |US411|Browse the project message forum|Low|As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them.|
 |US412|Post messages on the message forum|Low|As a Project Member, I want to be able to post myself a message on the project’s message forum, so that I can share my thoughts or doubts on some topic.|
 |US413|View project timeline|Low|As a Project Member, I want to be able to check the project’s timeline, so that I can reflect on what has been done and what could be improved or done further.|
+
+### 2.6. Project Manager 
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+|US501|Invite/Add user to project|High|As a Project Manager, I want to be able to invite new people to the project, so that I can distribute tasks among the members and get work done.|
+|US506|Complete assigned tasks|High|As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete.|
+|US504|Create task|High|As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members.|
+|US505|Manage tasks|High|As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated.|
+|US502|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
+|US503|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
+|US507|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
 
 
 ### 3. Supplementary Requirements
