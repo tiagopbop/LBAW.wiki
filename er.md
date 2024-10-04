@@ -33,13 +33,15 @@ This artifact contains the specification of the actors and their user stories, s
 ### 1. Actors
 
 > Diagram identifying actors and their relationships.
-![imagep](uploads/ce7037ac60ddc53aeb037e7df5e5d1c2/imagep.png)
+<p> 
+<img align="center" src="uploads/ce06f980767a13ed84c890dd4fa35d68/image.webp" />
+</p>
 
 | Identifier      | Description                                                                      | 
 | --------------- | -------------------------------------------------------------------------------- |
 | User            | Generic user that can view any public project                                    |
-| Visitor         | Unauthenticated user that can register itself (sign-up) or log-in in the system |
-| Reader          | Authenticated user that can view any public project and private projects that its part of. It can create projects as well as edit and delete its own account                   |
+| Visitor         | Unauthenticated user that can register itself (sign-up) or sign-in in the system |
+| Reader          | Authenticated user that can view any public project and private projects that it's part of. It can create projects as well as edit and delete its own account                   |
 | Project Member  | Authenticated user that is part of a project. Can be given tasks, that can be commented and set as submitted. Can also browse and send messages in the project's forum                  |
 | Project Manager | Project member that has been given special privelages to edit invite members, manage and complete tasks and even edit the project's details|
 | Project Owner   | Authenticated user that is also the owner of a project. Can manage the permissions of any member, remove and invite them and even delete the project                  |
