@@ -110,7 +110,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US405|View project team|Medium|As a Project Member, I want to be able to check the current members of the project, so that I can know who I will be working with.|
 |US406|View project team’s members profiles|Medium|As a Project Member, I want to be able to check the current project members’ profile, so that I can further know who I am working with.|
 |US407|Notification - Assigned to task|Medium|As a Project Member, I want to be able to receive a notification when being assigned to a new or active task, so that I can start working on it as soon as I can.|
-|US4108|Notification - Change in project manager’s team|Medium|As a Project Member, I want to be able to receive a notification when the current team of managers either receives a new member or loses one, so that I can keep up with who’s on it.|
+|US408|Notification - Change in project manager’s team|Medium|As a Project Member, I want to be able to receive a notification when the current team of managers either receives a new member or loses one, so that I can keep up with who’s on it.|
 |US409|Notification - Completed task|Medium|As a Project Member, I want to be able to receive a notification when a task is officially set as complete, so that I am kept up to date with the project’s progress.|
 |US410|Comment on tasks|Medium|As a Project Member, I want to be able to comment on active tasks, so that I can express my opinion or doubts about something related to the task.|
 |US411|Browse the project message forum|Low|As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them.|
