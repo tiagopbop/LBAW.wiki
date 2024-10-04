@@ -166,8 +166,23 @@ This artifact contains the specification of the actors and their user stories, s
 |    BR02  |   Visitors     |Visitors can only search for and view public projects |
 |    BR03  |  Deletion | Upon account deletion, shared user data is kept but is made anonymous |
 #### 3.2. Technical requirements
+| Identifier | Name   | Description |
+| ---------- | ------ | ----------- |
+|     TR01       |   Availability     |   The system must always be available          |
+|     TR02                   |     Accessibility                |    The system must ensure that everyone can access the pages            |
+|     TR03                 |    Usability                 |    The system should be simple enough so consumers from most ages can have a great experience            |
+|     TR04                  |     Performance                |  The system must have a short response time to help users maximize their productivity              |
+|     TR05                  |       Portability              |        The server-side system must work on all platforms        |
+|     TR06                  |   Robustness                  |      The system must be prepared to handle and continue operating when runtime errors occur          |
+|     TR07                 |     Scalability                |   The system must be prepared to deal with the growth in the number of users and their actions             |
+|     TR08                 | Security  |      The system shall protect information from unauthorized access through the use of an authentication and verification system          |
+|     TR09                  | Ethics                    |   The system must respect the ethical principles in software development             |
+
 
 #### 3.3. Restrictions
+| Identifier | Name   | Description |
+| ---------- | ------ | ----------- |
+|      C01      | Deadline | The system must be ready before the end of the semester |
 
 ---
 
