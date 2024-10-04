@@ -45,7 +45,7 @@ This artifact contains the specification of the actors and their user stories, s
 | Project Member  | Authenticated user that is part of a project. Can be given tasks, that can be commented and set as submitted. Can also browse and send messages in the project's forum                  |
 | Project Manager | Project member that has been given special privelages to edit invite members, manage and complete tasks and even edit the project's details|
 | Project Owner   | Authenticated user that is also the owner of a project. Can manage the permissions of any member, remove and invite them and even delete the project                  |
-| Administrator   | Authenticated user that is responsible for the management of users and for some specific supervisory and moderation functions             |
+| Administrator   | Authenticated user that is exclusively responsible for the management of users and for some specific supervisory and moderation functions. They are not able to create or join projects|
 | OAuth API       | External OAuth API that can be used to register or authenticate into the system                   |
 
 
