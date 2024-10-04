@@ -32,6 +32,8 @@ This artifact contains the specification of the actors and their user stories, s
 
 ![actors.png](uploads/20eda3676d335e52a2ed757506dfecdd/actors.png){width=618 height=525}
 
+> ManageMe actors.
+
 | Identifier | Description |
 |------------|-------------|
 | User | Generic user that can view any public project |
