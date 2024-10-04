@@ -10,13 +10,17 @@ The main goal of the project is the development of a web-based information syste
 
 The app allows users to interact with projects in a dynamic way, allowing them to create tasks, organize their priorities, set due dates and other important details. This effectively lets the user understand the scope of their project and work within it. Additionally, to help with projects involving multiple people, there will also be the option to create a discussion forum for them to further enhance communication between the members
 
-Anyone on the platform can look at public projects without needing an account, however, only users with an account can actually interact with projects. An user who creates a project is considered the project's Owner, they have every possible ability to manage every facet of it, and will be the only user in the project to have the ability to delete it, or to transfer ownership to another user. This same user can then grant special privileges to other users who are part of the project.
+Anyone on the platform can look at public projects without needing an account, in an open source sense, however, only users with an account can actually interact with projects to which they were invited to. An user who creates a project is considered the project's Owner, they have every possible ability to manage every facet of it, and will be the only user in the project to have the ability to delete it, or to transfer ownership to another user. This same user can then grant special privileges to other users who are part of the project.
 
 Without any of these special privileges, an user in a project that isn't theirs virtually cannot manage it, using it only as a medium to obtain information. They can still use the discussion forum however, if one's available.
 
 Lastly, there will also be a separate administrator role on the platform. The admin accounts will be used uni and exclusively for managing and moderating the platform itself and the content in it, making them independent from the actual user accounts.
 
 The interface of the application will have an adaptive and customizable design, ensuring a smooth experience on every device. There will also be a focus on easy navigation, so users can find their projects easily and find other projects that match their interests. 
+
+References:.
+Trello
+Github Projects
 
 ---
 
