@@ -131,6 +131,16 @@ This artifact contains the specification of the actors and their user stories, s
 |US503|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
 |US507|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
 
+### 2.7. Project Creator
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+|US62|Delete an owned project|Medium|As a Project Creator, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
+|US63|Assign new manager|Medium|As a Project Creator, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
+|US64|Remove members from the project|Medium|As a Project Creator, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
+|US65|Archiving projects|Medium|As a Project Creator, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
+|US66|Invite to project by Email|Low|As a Project Creator, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
+|US61|Manage members’ permissions|Low|As a Project Creator, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
+
 
 ### 3. Supplementary Requirements
 
