@@ -77,7 +77,21 @@ This artifact contains the specification of the actors and their user stories, s
 |US104|OAuth API Registration|Low|As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform.|
 |US105|OAuth API Login|Low|As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system.|
 
-#### 2.N. Actor n
+#### 2.3. Reader
+| Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
+|US201|Logout|High|As a Reader, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further.
+|US202|Create a project|High|As a Reader, I want to be able to create a new project, so that I can start working on it and perhaps invite people to the workspace.
+|US203|View my profile|High|As a Reader, I want to be able to visualize my own profile, so that I can check if it’s presentable and how I want it to be.
+|US204|Check my projects|High|As a Reader, I want to be able to check the projects I own or am a part of, so that I can organize myself and keep up with the projects I have ahead of myself.
+|US205|Edit my profile|High|As a Reader, I want to be able to edit my profile, so that I can change it in case I don’t like how it currently is.
+|US206|Accept email invitation|Medium|As a Reader, I want to be able to accept invitations through my email, so that I can join different projects easily.
+|US207|Delete account|Medium|As a Reader, I want to be able to delete my account permanently, so that I can create another one or simply erase my data from the site.
+|US208|Mark projects as favorites|Medium|As a Reader, I want to be able to mark some projects as my favorite ones, so that I can separate which ones I like more or that I am currently working on.
+|US209|Profile picture support|Medium|As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want.
+|US210|View personal notifications|Medium|As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of.
+|US211|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.
+|US212|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
 
 ### 3. Supplementary Requirements
 
