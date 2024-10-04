@@ -27,13 +27,17 @@ Github Projects
 
 ## A2: Actors and User stories
 
-> Brief presentation of the artifact goals.
+This artifact contains the specification of the actors and their user stories, serving as agile documentation of the project’s requirements.
 
 
 ### 1. Actors
 
 > Diagram identifying actors and their relationships.  
-> Table identifying actors, including a brief description.
+
+| header | header | header | header |
+| ------ | ------ | ------ | ------ |
+|        |        | ------ | ------ |
+|        |        | ------ | ------ |  
 
 
 ### 2. User Stories
