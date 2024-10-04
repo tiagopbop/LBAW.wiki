@@ -38,7 +38,7 @@ This artifact contains the specification of the actors and their user stories, s
 | Identifier      | Description                                                                      | 
 | --------------- | -------------------------------------------------------------------------------- |
 | User            | Generic user that can view any public project                                    |
-| Visitor         | Unauthenticated user that can register itself (sign-up) or sign-in in the system |
+| Visitor         | Unauthenticated user that can register itself (sign-up) or log-in in the system |
 | Reader          | Authenticated user that can view any public project and private projects that its part of. It can create projects as well as edit and delete its own account                   |
 | Project Member  | Authenticated user that is part of a project. Can be given tasks, that can be commented and set as submitted. Can also browse and send messages in the project's forum                  |
 | Project Manager | Project member that has been given special privelages to edit invite members, manage and complete tasks and even edit the project's details|
