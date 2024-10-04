@@ -33,6 +33,7 @@ This artifact contains the specification of the actors and their user stories, s
 ### 1. Actors
 
 > Diagram identifying actors and their relationships.
+
 ![image](uploads/ce06f980767a13ed84c890dd4fa35d68/image.webp)  
 
 | Identifier      | Description                                                                      | 
