@@ -34,9 +34,17 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Diagram identifying actors and their relationships.  
 
-| header | header            | 
-| ------ | ----------------- |
-|        |                   |
+| header          | header            | 
+| ------          | ----------------- |
+| User            |                   |
+| Visitor         |                   |
+| Reader          |                   |
+| Project Member  |                   |
+| Project Manager |                   |
+| Project Owner   |                   |
+| Administrator   |                   |
+| OAuth API       |                   |
+
 
 
 ### 2. User Stories
