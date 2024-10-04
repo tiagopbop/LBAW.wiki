@@ -68,13 +68,14 @@ This artifact contains the specification of the actors and their user stories, s
 | US012|Ordering of results|Low|As a User, I want to be able to choose to order the results from my search, so that I can obtain what I was searching for quicker.|
 
 #### 2.2. Visitor
+
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US001|Registration|High|As a visitor, I want to register myself into the system, so that I can authenticate myself.|
-|US002|  Login|High|As a visitor, I want to authenticate into the system, so that I can create and join projects.|
-|US003|Recover Password|Medium|As a visitor, I want to be able to recover my password, or change it via email, so that I can sign-in, in case I forget it.|
-|US004|OAuth API Registration|Low|As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform.|
-|US005|OAuth API Login|Low|As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system.|
+|US101|Registration|High|As a visitor, I want to register myself into the system, so that I can authenticate myself.|
+|US102|  Login|High|As a visitor, I want to authenticate into the system, so that I can create and join projects.|
+|US103|Recover Password|Medium|As a visitor, I want to be able to recover my password, or change it via email, so that I can sign-in, in case I forget it.|
+|US104|OAuth API Registration|Low|As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform.|
+|US105|OAuth API Login|Low|As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system.|
 
 #### 2.N. Actor n
 
