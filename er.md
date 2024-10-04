@@ -51,7 +51,9 @@ This artifact contains the specification of the actors and their user stories, s
 > For each actor, a table containing a line for each user story, and for each user story: an identifier, a name, a priority, and a description (following the recommended pattern).
 
 #### 2.1. User
+
 | Identifier | Name | Priority | Description |
+|------------|------|----------|-------------|
 | US01 |Exact Match search|As a User, I want to have access to an exact match search option so that I can search for specific things that I’m looking for.|
 | US02  |   Full-Text search|As a User, I want to have access to a full-text search option so that I can search for things related to what I’m looking for.|
 | US03|Search over Multiple Attributes|As a User, I want to search over multiple attributes so that I can select all of the project categories that might interest me.|
