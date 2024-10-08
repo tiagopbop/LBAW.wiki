@@ -117,6 +117,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US411|Browse the project message forum|Low|As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them.|
 |US412|Post messages on the message forum|Low|As a Project Member, I want to be able to post myself a message on the project’s message forum, so that I can share my thoughts or doubts on some topic.|
 |US413|View project timeline|Low|As a Project Member, I want to be able to check the project’s timeline, so that I can reflect on what has been done and what could be improved or done further.|
+|US414| Set task progress| Low|As a Project Member, I want to be able to set my progress within a task, so that I can better manage my time and inform others of my progress.|
 
 ### 2.6. Project Manager 
 | Identifier | Name | Priority | Description |
@@ -128,6 +129,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US505|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
 |US506|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
 |US507|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
+|US508| Task deadline | Low | As a Project Manager, I want to be able to set deadlines to tasks, so that the Project Members finish them within time.|
 
 ### 2.7. Project Owner
 | Identifier | Name | Priority | Description |
