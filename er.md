@@ -91,68 +91,65 @@ This artifact contains the specification of the actors and their user stories, s
 |US210|View personal notifications|Medium|As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of.
 |US211|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.
 |US212|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
+|US213|Create Post|Low|As a Post Author, I want to be able to create a new post, so that I can express my opinion or doubts about a specific topic or in general.|
+|US214|Edit Post|Low|As a Post Author, I want to be able to edit a post made by myself, so that I can rephrase or correct myself on something I found wrong.|
+|US215|Delete Post|Low|As a Post Author, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts.
 
-### 2.4. Post Author
-
-| Identifier | Name | Priority | Description |
-|------------|------|----------|-------------|
-|US301|Create Post|Low|As a Post Author, I want to be able to create a new post, so that I can express my opinion or doubts about a specific topic or in general.|
-|US302|Edit Post|Low|As a Post Author, I want to be able to edit a post made by myself, so that I can rephrase or correct myself on something I found wrong.|
-|US303|Delete Post|Low|As a Post Author, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts.|
-
-### 2.5. Project Member
+### 2.4. Project Member
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US401|View tasks’ details|High|As a Project Member, I want to be able to check on active tasks’ details, so that I can know what to expect and what to do for the project.|
-|US402|Submit assigned task as complete|High |As a Project Member, I want to be able to submit a task I was assigned, so that a member of the project managers team or the owner can review my work and set the task officially as complete.|
-|US403|Search and browse tasks|High|As a Project Member, I want to be able to browse and search the active tasks, so that I can know what’s going on with the project outside of the tasks assigned to me.|
-|US404|Leave project|Medium|As a Project Member, I want to be able to leave the project, so that I can stop working on it and organize which projects I want to belong to.|
-|US405|View project team|Medium|As a Project Member, I want to be able to check the current members of the project, so that I can know who I will be working with.|
-|US406|View project team’s members profiles|Medium|As a Project Member, I want to be able to check the current project members’ profile, so that I can further know who I am working with.|
-|US407|Notification - Assigned to task|Medium|As a Project Member, I want to be able to receive a notification when being assigned to a new or active task, so that I can start working on it as soon as I can.|
-|US408|Notification - Change in project manager’s team|Medium|As a Project Member, I want to be able to receive a notification when the current team of managers either receives a new member or loses one, so that I can keep up with who’s on it.|
-|US409|Notification - Completed task|Medium|As a Project Member, I want to be able to receive a notification when a task is officially set as complete, so that I am kept up to date with the project’s progress.|
-|US410|Comment on tasks|Medium|As a Project Member, I want to be able to comment on active tasks, so that I can express my opinion or doubts about something related to the task.|
-|US411|Browse the project message forum|Low|As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them.|
-|US412|Post messages on the message forum|Low|As a Project Member, I want to be able to post myself a message on the project’s message forum, so that I can share my thoughts or doubts on some topic.|
-|US413|View project timeline|Low|As a Project Member, I want to be able to check the project’s timeline, so that I can reflect on what has been done and what could be improved or done further.|
-|US414| Set task progress| Low|As a Project Member, I want to be able to set my progress within a task, so that I can better manage my time and inform others of my progress.|
+|US301|View tasks’ details|High|As a Project Member, I want to be able to check on active tasks’ details, so that I can know what to expect and what to do for the project.|
+|US302|Submit assigned task as complete|High |As a Project Member, I want to be able to submit a task I was assigned, so that a member of the project managers team or the owner can review my work and set the task officially as complete.|
+|US303|Search and browse tasks|High|As a Project Member, I want to be able to browse and search the active tasks, so that I can know what’s going on with the project outside of the tasks assigned to me.|
+|US304|Leave project|Medium|As a Project Member, I want to be able to leave the project, so that I can stop working on it and organize which projects I want to belong to.|
+|US305|View project team|Medium|As a Project Member, I want to be able to check the current members of the project, so that I can know who I will be working with.|
+|US306|View project team’s members profiles|Medium|As a Project Member, I want to be able to check the current project members’ profile, so that I can further know who I am working with.|
+|US307|Notification - Assigned to task|Medium|As a Project Member, I want to be able to receive a notification when being assigned to a new or active task, so that I can start working on it as soon as I can.|
+|US308|Notification - Change in project manager’s team|Medium|As a Project Member, I want to be able to receive a notification when the current team of managers either receives a new member or loses one, so that I can keep up with who’s on it.|
+|US309|Notification - Completed task|Medium|As a Project Member, I want to be able to receive a notification when a task is officially set as complete, so that I am kept up to date with the project’s progress.|
+|US310|Comment on tasks|Medium|As a Project Member, I want to be able to comment on active tasks, so that I can express my opinion or doubts about something related to the task.|
+|US311|Browse the project message forum|Low|As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them.|
+|US312|Post messages on the message forum|Low|As a Project Member, I want to be able to post myself a message on the project’s message forum, so that I can share my thoughts or doubts on some topic.|
+|US313|Edit message on the message forum|Low|As a Project Member, I want to be able to edit a message I sent, so that I can rephrase or correct myself on something I found wrong.|
+|US314|Delete message on the message forum|Low|As a Project Member, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts.
+|US315|View project timeline|Low|As a Project Member, I want to be able to check the project’s timeline, so that I can reflect on what has been done and what could be improved or done further.|
+|US316| Set task progress| Low|As a Project Member, I want to be able to set my progress within a task, so that I can better manage my time and inform others of my progress.|
 
-### 2.6. Project Manager 
+### 2.5. Project Manager 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US501|Invite/Add user to project|High|As a Project Manager, I want to be able to invite new people to the project, so that I can distribute tasks among the members and get work done.|
-|US502|Complete assigned tasks|High|As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete.|
-|US503|Create task|High|As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members.|
-|US504|Manage tasks|High|As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated.|
-|US505|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
-|US506|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
-|US507|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
-|US508| Task deadline | Low | As a Project Manager, I want to be able to set deadlines to tasks, so that the Project Members finish them within time.|
+|US401|Invite/Add user to project|High|As a Project Manager, I want to be able to invite new people to the project, so that I can distribute tasks among the members and get work done.|
+|US402|Complete assigned tasks|High|As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete.|
+|US403|Create task|High|As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members.|
+|US404|Manage tasks|High|As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated.|
+|US405|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
+|US406|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
+|US407|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
+|US408| Task deadline | Low | As a Project Manager, I want to be able to set deadlines to tasks, so that the Project Members finish them within time.|
 
-### 2.7. Project Owner
+### 2.6. Project Owner
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US601|Delete an owned project|Medium|As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
-|US602|Assign new manager|Medium|As a Project Owner, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
-|US603|Remove members from the project|Medium|As a Project Owner, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
-|US604|Archiving projects|Medium|As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
-|US605|Invite to project by Email|Low|As a Project Owner, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
-|US606|Manage members’ permissions|Low|As a Project Owner, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
+|US501|Delete an owned project|Medium|As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
+|US502|Assign new manager|Medium|As a Project Owner, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
+|US503|Remove members from the project|Medium|As a Project Owner, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
+|US504|Archiving projects|Medium|As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
+|US505|Invite to project by Email|Low|As a Project Owner, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
+|US506|Manage members’ permissions|Low|As a Project Owner, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
 
-### 2.8. Administrator
+### 2.7. Administrator
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US701|Add Administrators|High|As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust.
-|US702|Administrator accounts|High|As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site.
-|US703|Administer User accounts|High|As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts.
-|US704|Delete user account|Medium|As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort.
-|US705|Block and Unblock user accounts|Medium|As an Administrator, I want to be able to block or unblock user accounts, so that I can control over disruptive accounts without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
-|US706|Browse projects|Medium|As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects.  
-|US707|View project details|Medium|As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons.
-|US708|Remove posts|Medium|As an Administrator, I want to be able to remove posts on the general posts area, so that I can keep the area clean of offensive or hurtful posts.
+|US601|Add Administrators|High|As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust.
+|US602|Administrator accounts|High|As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site.
+|US603|Administer User accounts|High|As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts.
+|US604|Delete user account|Medium|As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort.
+|US605|Block and Unblock user accounts|Medium|As an Administrator, I want to be able to block or unblock user accounts, so that I can control over disruptive accounts without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
+|US606|Browse projects|Medium|As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects.  
+|US607|View project details|Medium|As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons.
+|US608|Remove posts|Medium|As an Administrator, I want to be able to remove posts on the general posts area, so that I can keep the area clean of offensive or hurtful posts.
 
 ### 3. Supplementary Requirements
 
@@ -170,16 +167,16 @@ This artifact contains the specification of the actors and their user stories, s
 #### 3.2. Technical requirements
 | Identifier | Name   | Description |
 | ---------- | ------ | ----------- |
-|     TR01       |   Availability!     |   The system must always be available          |
-|     TR02                   |     Accessibility!                |    The system must ensure that everyone can access the pages            |
-|     TR03                 |    ==Usability==                 |    The system should be simple enough so consumers from most ages can have a great experience. As ManageMe is designed to take the spot of “The default project managing  app”, from its faulty competitors,  it is critical that it can be used by users from most ages, with or without  any degree of experience.         |
+|     TR01       |   Availability     |   The system must always be available          |
+|     TR02                   |     Accessibility                |    The system must ensure that everyone can access the pages            |
+|     TR03                 |    **Usability**               |    The system should be simple enough so consumers from most ages can have a great experience.\ As ManageMe is designed to take the spot of “The default project managing  app”, from its faulty competitors,  it is critical that it can be used by users from most ages, with or without  any degree of experience.         |
 |     TR04                  |     Performance                |  The system must have a short response time to help users maximize their productivity              |
-|     TR05                  |       Portability              |        The server-side system must work on all platforms. ManageMe is mostly used for groups. As such it should work on all platforms independently.|
+|     TR05                  |       **Portability**              |        The server-side system must work on all platforms.\ ManageMe is mostly used for groups. As such it should work on all platforms independently.|
 |     TR06                  |   Robustness                  |      The system must be prepared to handle and continue operating when runtime errors occur          |
 |     TR07                 |     Scalability                |   The system must be prepared to deal with the growth in the number of users and their actions             |
 |     TR08                 | Security  |      The system shall protect information from unauthorized access through the use of an authentication and verification system          |
 |     TR09                  | Ethics                    |   The system must respect the ethical principles in software development             |
-| TR10 | Web Based | The system should be implemented as a web application with dynamic pages. Manage me must be web based so that anyone, anywhere can access information, rapidly without the need of installing apps or software.|
+| TR10 | **Web Based** | The system should be implemented as a web application with dynamic pages.\ Manage me must be web based so that anyone, anywhere can access information, rapidly without the need of installing apps or software.|
 
 #### 3.3. Restrictions
 | Identifier | Name   | Description |
