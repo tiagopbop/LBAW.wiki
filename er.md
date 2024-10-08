@@ -69,9 +69,9 @@ This artifact contains the specification of the actors and their user stories, s
 
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US101|Registration|High|As a visitor, I want to register myself into the system, so that I can authenticate myself.|
-|US102|  Login|High|As a visitor, I want to authenticate into the system, so that I can create and join projects.|
-|US103|Recover Password|Medium|As a visitor, I want to be able to recover my password, or change it via email, so that I can sign-in, in case I forget it.|
+|US101|Registration|High|As a Visitor, I want to register myself into the system, so that I can authenticate myself.|
+|US102|  Login|High|As a Visitor, I want to authenticate into the system, so that I can create and join projects.|
+|US103|Recover Password|Medium|As a Visitor, I want to be able to recover my password, or change it via email, so that I can sign-in, in case I forget it.|
 |US104|OAuth API Registration|Low|As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform.|
 |US105|OAuth API Login|Low|As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system.|
 
@@ -129,15 +129,15 @@ This artifact contains the specification of the actors and their user stories, s
 |US506|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
 |US507|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
 
-### 2.7. Project Creator
+### 2.7. Project Owner
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
-|US601|Delete an owned project|Medium|As a Project Creator, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
-|US602|Assign new manager|Medium|As a Project Creator, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
-|US603|Remove members from the project|Medium|As a Project Creator, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
-|US604|Archiving projects|Medium|As a Project Creator, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
-|US605|Invite to project by Email|Low|As a Project Creator, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
-|US606|Manage members’ permissions|Low|As a Project Creator, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
+|US601|Delete an owned project|Medium|As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects.|
+|US602|Assign new manager|Medium|As a Project Owner, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier.|
+|US603|Remove members from the project|Medium|As a Project Owner, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole.|
+|US604|Archiving projects|Medium|As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished.|
+|US605|Invite to project by Email|Low|As a Project Owner, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members.|
+|US606|Manage members’ permissions|Low|As a Project Owner, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task.|
 
 ### 2.8. Administrator
 
