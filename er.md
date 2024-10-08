@@ -124,11 +124,11 @@ This artifact contains the specification of the actors and their user stories, s
 | Identifier | Name | Priority | Description |
 |------------|------|----------|-------------|
 |US501|Invite/Add user to project|High|As a Project Manager, I want to be able to invite new people to the project, so that I can distribute tasks among the members and get work done.|
-|US506|Complete assigned tasks|High|As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete.|
-|US504|Create task|High|As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members.|
-|US505|Manage tasks|High|As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated.|
-|US502|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
-|US503|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
+|US502|Complete assigned tasks|High|As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete.|
+|US503|Create task|High|As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members.|
+|US504|Manage tasks|High|As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated.|
+|US505|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
+|US506|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
 |US507|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
 
 ### 2.7. Project Creator
