@@ -56,7 +56,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US002  |   Full-Text search|High|As a User, I want to have access to a full-text search option so that I can search for things related to what I’m looking for.|
 | US003|Search over Multiple Attributes|Medium|As a User, I want to search over multiple attributes so that I can select all of the project categories that might interest me.|
 | US004 |Search Filters|Medium|As a User, I want to have search filters so that I can narrow down the results that appear to fit my desires.|
-| US005 |See Home|Medium|As a User, I want to access the home page so I can have an organized and easy way to access anything.|
+| US005 |See Home|Medium|As a User, I want to access the home page so that I can have an organized and easy way to access anything.|
 | US006 |See about|Medium|As a User, I want to access the about page, so that I can see a description of both the website and its creators.|
 | US007 |Consult Contacts|Medium|As a User, I want to access contacts, so that I can come in touch with the platform creators.|
 | US008 |Consult FAQ|Medium|As a User, I want to access the FAQ, so that I can get quick answers to common questions.|
