@@ -6,17 +6,15 @@
 
 ManageMe is an online platform that's being developed by a small group of students at FEUP as a product targeted at groups or individuals that seek to manage their projects in a simple and intuitive way.
 
-The main goal of the project is the development of a web-based information system for project management. This would be a tool that can be used by an individual seeking to manage a personal project, a group of friends preparing a trip, or an organized team working on a business project. Each project can be private, or publicly visible.
+The main goal of the project is the development of a web-based information system for project management. This idea was motivated by the fact that existing tools are always incomplete and lacking either clarity or organization. This would be a tool that can be used by an individual seeking to manage a personal project, a group of friends preparing a trip, or an organized team working on a business project. Each project can be private, or publicly visible. 
 
 The app allows users to interact with projects in a dynamic way, allowing them to create tasks, organize their priorities, set due dates and other important details. This effectively lets the user understand the scope of their project and work within it. Additionally, to help with projects involving multiple people, there will also be the option to create a discussion forum for them to further enhance communication between the members
 
-Anyone on the platform can look at public projects without needing an account, in an open source sense, however, only users with an account can actually interact with projects to which they were invited to. A user who creates a project is considered the project's Owner, they have every possible ability to manage every facet of it, and will be the only user in the project to have the ability to delete it, or to transfer ownership to another user. This same user can then grant special privileges to other users who are part of the project.
-
-Without any of these special privileges, a user in a project that isn't theirs virtually cannot manage it, using it only as a medium to obtain information. They can still use the discussion forum however, if one's available.
+Anyone on the platform can look at public projects without needing an account, in an open source sense, however, only users with an account can actually interact with projects to which they were invited to. Users can register and login with their information or by using their Google account. A user who creates a project is considered the project's Owner, they have every possible ability to manage every facet of it, and will be the only user in the project to have the ability to delete it, or to transfer ownership to another user. This same user can then grant special privileges to the project's Members, making them Project Managers, that can invite people and assign tasks. Without any of these special privileges, a user in a project that isn't theirs virtually cannot manage it, using it only as a medium to obtain information and complete tasks assigned to them. They can also use the discussion forum however, if one's available.
 
 Lastly, there will also be a separate administrator role on the platform. The admin accounts will be used uni and exclusively for managing and moderating the platform itself and the content in it, making them independent from the actual user accounts.
 
-The interface of the application will have an adaptive and customizable design, ensuring a smooth experience on every device. There will also be a focus on easy navigation, so users can find their projects easily and find other projects that match their interests.
+The interface of the application will have an adaptive and customizable design, ensuring a smooth experience on every device. There will also be a focus on easy search and navigation, so users can find their projects easily and find other projects that match their interests.
 
 References:. Trello Github Projects
 
