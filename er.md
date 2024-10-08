@@ -165,12 +165,14 @@ This artifact contains the specification of the actors and their user stories, s
 |    BR01  |   Administration     | Admin accounts cannot create or edit projects |
 |    BR02  |   Visitors     |Visitors can only search for and view public projects |
 |    BR03  |  Deletion | Upon account deletion, shared user data is kept but is made anonymous |
+| BR04 | Dates | Besides the optional ending time for a task, every task must have a date related to when it was opened. The ending date must be after the starting date|
+| BR05 | Comments | Any user in the project can comment wherever it’s possible to leave a comment including for their own posts (e.g.: their own user stories) |
 #### 3.2. Technical requirements
 | Identifier | Name   | Description |
 | ---------- | ------ | ----------- |
-|     TR01       |   Availability!     |   The system must always be available          |
-|     TR02                   |     Accessibility!               |    The system must ensure that everyone can access the pages            |
-|     TR03                 |    Usability!                |    The system should be simple enough so consumers from most ages can have a great experience            |
+|     TR01       |   Availability     |   The system must always be available          |
+|     TR02                   |     Accessibility                |    The system must ensure that everyone can access the pages            |
+|     TR03                 |    Usability                 |    The system should be simple enough so consumers from most ages can have a great experience            |
 |     TR04                  |     Performance                |  The system must have a short response time to help users maximize their productivity              |
 |     TR05                  |       Portability              |        The server-side system must work on all platforms        |
 |     TR06                  |   Robustness                  |      The system must be prepared to handle and continue operating when runtime errors occur          |
