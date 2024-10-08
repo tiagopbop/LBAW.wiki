@@ -168,9 +168,9 @@ This artifact contains the specification of the actors and their user stories, s
 #### 3.2. Technical requirements
 | Identifier | Name   | Description |
 | ---------- | ------ | ----------- |
-|     TR01       |   Availability !     |   The system must always be available          |
-|     TR02                   |     Accessibility !               |    The system must ensure that everyone can access the pages            |
-|     TR03                 |    Usability !                |    The system should be simple enough so consumers from most ages can have a great experience            |
+|     TR01       |   Availability!     |   The system must always be available          |
+|     TR02                   |     Accessibility!               |    The system must ensure that everyone can access the pages            |
+|     TR03                 |    Usability!                |    The system should be simple enough so consumers from most ages can have a great experience            |
 |     TR04                  |     Performance                |  The system must have a short response time to help users maximize their productivity              |
 |     TR05                  |       Portability              |        The server-side system must work on all platforms        |
 |     TR06                  |   Robustness                  |      The system must be prepared to handle and continue operating when runtime errors occur          |
