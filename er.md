@@ -30,7 +30,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Diagram identifying actors and their relationships.
 
-![https://cdn.discordapp.com/attachments/1291842392726704190/1293625921521188906/image.png?ex=67080e86&is=6706bd06&hm=7bf991c1b2a58928f76876dcbec2a0d9c9515c0d36240de1215a74888c1d9727&](https://cdn.discordapp.com/attachments/1291842392726704190/1293625921521188906/image.png?ex=67080e86&is=6706bd06&hm=7bf991c1b2a58928f76876dcbec2a0d9c9515c0d36240de1215a74888c1d9727&)
+![actors.png](uploads/36c57609fd71cddcfbb397bff52703a9/actors.png){width=618 height=525}
 
 > ManageMe actors.
 
@@ -205,19 +205,19 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
-![image.png](uploads/6637fbb212218072d606a6b3d0350aa7/image.png)
+![sitemaps.png](uploads/f47a85ee2fe5ef76b6e3710045b4460b/sitemaps.png){width=2700 height=1805}
 
 ### 2. Wireframes
 
 > Wireframes for two of the main pages of the web application.
 
-#### UI01: My Projects
+#### UI11: My Projects
 
-![https://cdn.discordapp.com/attachments/1291842392726704190/1293620478761631764/image.png?ex=67080974&is=6706b7f4&hm=95212b6eb18947270c2b18efd2879c95e1596c0d283b12f63c5d9975c3f0697c&](https://cdn.discordapp.com/attachments/1291842392726704190/1293620478761631764/image.png?ex=67080974&is=6706b7f4&hm=95212b6eb18947270c2b18efd2879c95e1596c0d283b12f63c5d9975c3f0697c&)
+![wireframe_1.png](uploads/6aa59b9aa3c0af745255feff76836f92/wireframe_1.png){width=1368 height=631}
 
-#### UI02: User Profile
+#### UI10: User Profile
 
-![https://cdn.discordapp.com/attachments/1291842392726704190/1293620479084724234/image.png?ex=67080974&is=6706b7f4&hm=dc07a72ae5185584d570719f91fae77a53105a71c514ee273a958ac94af1fda0&](https://cdn.discordapp.com/attachments/1291842392726704190/1293620479084724234/image.png?ex=67080974&is=6706b7f4&hm=dc07a72ae5185584d570719f91fae77a53105a71c514ee273a958ac94af1fda0&)
+![wireframe_2.png](uploads/1bb6ff7e82a99b2eec6efca3e642d7c7/wireframe_2.png){width=1368 height=631}
 
 ---
 
