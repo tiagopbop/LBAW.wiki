@@ -147,10 +147,10 @@ This artifact contains the specification of the actors and their user stories, s
 |US602|Administrator accounts|High|As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site.
 |US603|Administer User accounts|High|As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts.
 |US604|Delete user account|Medium|As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort.
-|US605|Block and Unblock user accounts|Medium|As an Administrator, I want to be able to block or unblock user accounts, so that I can control over disruptive accounts without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
+|US605|Block and Unblock user accounts|Medium|As an Administrator, I want to be able to block or unblock user accounts, so that I can control disruptive accounts without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
 |US606|Browse projects|Medium|As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects.  
 |US607|View project details|Medium|As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons.
-|US608|Remove posts|Medium|As an Administrator, I want to be able to remove posts on the general posts area, so that I can keep the area clean of offensive or hurtful posts.
+|US608|Block and Unblock projects|Medium|As an Administrator I want to be able to block or unblock projects, so that I can control disruptive projects without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
 
 ### 3. Supplementary Requirements
 
