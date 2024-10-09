@@ -16,7 +16,7 @@ Lastly, there will also be a separate administrator role on the platform. The ad
 
 The interface of the application will have an adaptive and customizable design, ensuring a smooth experience on every device. There will also be a focus on easy search and navigation, so users can find their projects easily and find other projects that match their interests.
 
-References:. Trello and Github Projects
+References: Trello, Libreboard and Github Projects
 
 ---
 
