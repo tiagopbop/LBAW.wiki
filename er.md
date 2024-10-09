@@ -22,8 +22,6 @@ References: Trello, Libreboard and Github Projects
 
 ---
 
-<div style="page-break-after: always;"></div>
-
 ## A2: Actors and User stories
 
 This artifact contains the specification of the actors and their user stories, serving as agile documentation of the project’s requirements.
