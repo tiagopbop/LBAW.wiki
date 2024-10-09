@@ -201,13 +201,11 @@ This artifact contains the specification of the actors and their user stories, s
 
 ### 1. Sitemap
 
-> Sitemap presenting the overall structure of the web application.\
-> Each page must be identified in the sitemap.\
-> Multiple instances of the same page (e.g. student profile in SIGARRA) are presented as page stacks.
+> Sitemap presenting the overall structure of the web application.
 
 ### 2. Wireframes
 
-> Wireframes for, at least, two main pages of the web application. Do not include trivial use cases (e.g. about page, contacts).
+> Wireframes for two main pages of the web application. 
 
 #### UI01: My Projects
 
