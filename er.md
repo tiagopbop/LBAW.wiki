@@ -125,7 +125,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US402 | Complete assigned tasks | High | As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete. | Tiago Pinheiro |
 | US403 | Create task | High | As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members. | Rafael |
 | US404 | Manage tasks | High | As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated. | Rafael |
-| US405 | Edit project details | Medium | As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore. | Diogo |
+| US405 | Edit project details | Medium | As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore. | Tiago Rocha|
 | US406 | Assign tasks to members | Medium | As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way. | Rafael |
 | US407 | Notification - Accepted invite to project | Medium | As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work. | Tiago Rocha |
 | US408 | Delete projects' forum messages | Medium | As a Project Manager, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the members. | Tiago Rocha |
@@ -154,7 +154,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US606 | Browse projects | Medium | As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects. | Diogo |
 | US607 | View project details | Medium | As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons. | Diogo |
 | US608 | Suspend and unsuspend projects | Medium | As an Administrator I want to be able to suspend or unsuspend projects, so that I can control disruptive projects without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
-| US609 | Delete project | Medium | As an Administrator, I want to be able to delete projects, so that I can eliminate projects that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Pinheiro |
+| US609 | Delete project | Medium | As an Administrator, I want to be able to delete projects, so that I can eliminate projects that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Rocha |
 | US610 | Delete projects' forum messages | Low | As an Administrator, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the users. | Rafael |
 
 ### 3. Supplementary Requirements
