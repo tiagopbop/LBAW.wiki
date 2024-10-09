@@ -127,7 +127,8 @@ This artifact contains the specification of the actors and their user stories, s
 |US405|Edit project details|Medium|As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore.|
 |US406|Assign tasks to members|Medium|As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way.|
 |US407|Notification - Accepted invite to project|Medium|As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work.|
-|US408| Task deadline | Low | As a Project Manager, I want to be able to set deadlines to tasks, so that the Project Members finish them within time.|
+|US408|Delete projects' forum messages|Medium|As a Project Manager, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the members.
+|US409| Task deadline | Low | As a Project Manager, I want to be able to set deadlines to tasks, so that the Project Members finish them within time.|
 
 ### 2.6. Project Owner
 | Identifier | Name | Priority | Description |
