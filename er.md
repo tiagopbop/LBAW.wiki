@@ -205,7 +205,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 ### 2. Wireframes
 
-> Wireframes for two main pages of the web application. 
+> Wireframes for two of the main pages of the web application. 
 
 #### UI01: My Projects
 
