@@ -168,11 +168,11 @@ This artifact contains the specification of the actors and their user stories, s
 
 | Identifier | Name | Description | Assigned |
 |------------|------|-------------|----------|
-| BR01 | Administration | Admin accounts cannot create or edit projects |  |
-| BR02 | Visitors | Visitors can only search for and view public projects |  |
-| BR03 | Deletion | Upon account deletion, shared user data is kept but is made anonymous |  |
-| BR04 | Dates | Besides the optional ending time for a task, every task must have a date related to when it was opened. The ending date must be after the starting date |  |
-| BR05 | Comments | Any user in the project can comment wherever it’s possible to leave a comment including for their own posts (e.g.: their own user stories) |  |
+| BR01 | Administration | Admin accounts cannot create or edit projects |
+| BR02 | Visitors | Visitors can only search for and view public projects |
+| BR03 | Deletion | Upon account deletion, shared user data is kept but is made anonymous | 
+| BR04 | Dates | Besides the optional ending time for a task, every task must have a date related to when it was opened. The ending date must be after the starting date |
+| BR05 | Comments | Any user in the project can comment wherever it’s possible to leave a comment including for their own posts (e.g.: their own user stories) |
 
 #### 3.2. Technical requirements
 
