@@ -130,6 +130,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US407 | Notification - Accepted invite to project | Medium | As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work. |  |
 | US408 | Delete projects' forum messages | Medium | As a Project Manager, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the members. |  |
 | US409 | Task deadline | Low | As a Project Manager, I want to be able to set deadlines to tasks, so that the Project Members finish them within time. |  |
+| US410 | Invite to project by Email | Low | As a Project Manager, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members. |  |
 
 ### 2.6. Project Owner
 
@@ -139,8 +140,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US502 | Assign new manager | Medium | As a Project Owner, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier. |  |
 | US503 | Remove members from the project | Medium | As a Project Owner, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole. |  |
 | US504 | Archiving projects | Medium | As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished. |  |
-| US505 | Invite to project by Email | Low | As a Project Owner, I want to be able to invite new people to the project by email, so that I have an extra means of communication and further reachability to potential new members. |  |
-| US506 | Manage members’ permissions | Low | As a Project Owner, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task. |  |
+| US505 | Manage members’ permissions | Low | As a Project Owner, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task. |  |
 
 ### 2.7. Administrator
 
