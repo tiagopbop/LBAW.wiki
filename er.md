@@ -205,7 +205,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
-![image.png](uploads/956603491a2904be956b02a463c4385b/image.png)
+![image.png](uploads/0e2136c7e655ef78817ee4bd758aef6e/image.png)
 
 ### 2. Wireframes
 
