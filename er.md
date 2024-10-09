@@ -20,8 +20,6 @@ The interface of the application will have an adaptive and customizable design, 
 
 References: Trello, Libreboard and Github Projects
 
-![image.png](uploads/538df144f65ebcf00fdbe7afd4113b6f/image.png)
-
 ## A2: Actors and User stories
 
 This artifact contains the specification of the actors and their user stories, serving as agile documentation of the project’s requirements.
@@ -205,7 +203,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
-![sitemaps.png](uploads/bd46e2ef478fee86a36dc4948948d062/sitemaps.png){width=2700 height=1805}
+![sitemaps.png](uploads/bd46e2ef478fee86a36dc4948948d062/sitemaps.png){width="2700" height="1805"}
 
 ### 2. Wireframes
 
