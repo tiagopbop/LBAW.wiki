@@ -166,8 +166,8 @@ This artifact contains the specification of the actors and their user stories, s
 
 #### 3.1. Business rules
 
-| Identifier | Name | Description | Assigned |
-|------------|------|-------------|----------|
+| Identifier | Name | Description |
+|------------|------|-------------|
 | BR01 | Administration | Admin accounts cannot create or edit projects |
 | BR02 | Visitors | Visitors can only search for and view public projects |
 | BR03 | Deletion | Upon account deletion, shared user data is kept but is made anonymous | 
