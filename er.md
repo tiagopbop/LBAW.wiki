@@ -188,7 +188,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 ## A3: Information Architecture
 
-> Brief presentation of the artifact goals.
+> This artifact presents a brief overview of the information architecture of the system to be developed, enabling a preview of the user interface to be developed.
 
 ### 1. Sitemap
 
