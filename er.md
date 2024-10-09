@@ -205,7 +205,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
-![sitemaps.png](uploads/656350da531fade31cfe1f8385cccfab/sitemaps.png){width=2700 height=1805}
+![sitemaps.png](uploads/656350da531fade31cfe1f8385cccfab/sitemaps.png){width="2700" height="1805"}
 
 ### 2. Wireframes
 
@@ -213,7 +213,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 #### UI11: My Projects
 
-![wireframe_1.png](uploads/6aa59b9aa3c0af745255feff76836f92/wireframe_1.png){width="1368" height="631"}
+![wireframe_1.png](uploads/a9dc02703154b56a959c505eadea3cb9/wireframe_1.png){width=1368 height=631}
 
 #### UI10: User Profile
 
