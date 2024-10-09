@@ -151,6 +151,7 @@ This artifact contains the specification of the actors and their user stories, s
 |US606|Browse projects|Medium|As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects.  
 |US607|View project details|Medium|As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons.
 |US608|Block and Unblock projects|Medium|As an Administrator I want to be able to block or unblock projects, so that I can control disruptive projects without necessarily eliminating them and unblock those I see fit for being allowed back onto the site.
+|US609|Delete project|Medium|As an Administrator, I want to be able to delete projects, so that I can eliminate projects that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort.
 
 ### 3. Supplementary Requirements
 
@@ -165,7 +166,7 @@ This artifact contains the specification of the actors and their user stories, s
 |    BR03  |  Deletion | Upon account deletion, shared user data is kept but is made anonymous |
 | BR04 | Dates | Besides the optional ending time for a task, every task must have a date related to when it was opened. The ending date must be after the starting date|
 | BR05 | Comments | Any user in the project can comment wherever it’s possible to leave a comment including for their own posts (e.g.: their own user stories) |
-| BR06| account and project deletion|After a 15 day period without an appeal, blocked accounts and projects are deleted.|
+
 #### 3.2. Technical requirements
 | Identifier | Name   | Description |
 | ---------- | ------ | ----------- |
