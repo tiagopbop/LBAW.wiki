@@ -89,11 +89,10 @@ This artifact contains the specification of the actors and their user stories, s
 |US208|Mark projects as favorites|Medium|As a Reader, I want to be able to mark some projects as my favorite ones, so that I can separate which ones I like more or that I am currently working on.
 |US209|Profile picture support|Medium|As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want.
 |US210|View personal notifications|Medium|As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of.
-|US211|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.
-|US212|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
-|US213|Create Post|Low|As a Post Author, I want to be able to create a new post, so that I can express my opinion or doubts about a specific topic or in general.|
-|US214|Edit Post|Low|As a Post Author, I want to be able to edit a post made by myself, so that I can rephrase or correct myself on something I found wrong.|
-|US215|Delete Post|Low|As a Post Author, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts.
+|US211| Following | Medium | As a Reader, I want to be able to follow other Readers, so that I can check their profiles and projects more easly.|
+|US212|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.
+|US213|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
+
 
 ### 2.4. Project Member
 
