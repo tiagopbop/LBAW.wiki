@@ -90,8 +90,10 @@ This artifact contains the specification of the actors and their user stories, s
 |US209|Profile picture support|Medium|As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want.
 |US210|View personal notifications|Medium|As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of.
 |US211| Following | Medium | As a Reader, I want to be able to follow other Readers, so that I can check their profiles and projects more easly.|
-|US212|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.
-|US213|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.
+|US212| Follower | Medium | As a Reader, I want to be able to check who is following me.|
+|US213| Unfollow | Medium | As a Reader, I want to be able to unfollow Readers I currently follow|
+|US214|Manage project invitations|Low|As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline.|
+|US215|Appeal for unblock|Low|As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes.|
 
 
 ### 2.4. Project Member
