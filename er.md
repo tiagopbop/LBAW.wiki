@@ -1,6 +1,8 @@
 # ER: Requirements Specification Component
 
-> Project vision.
+## Project vision
+
+ManageMe aims to provide a simple, intuitive platform that empowers individuals and teams to effectively manage projects, organize tasks, and collaborate seamlessly across devices.
 
 ## A1: ManageMe
 
