@@ -2,6 +2,8 @@
 
 > Project vision.
 
+ManageMe aims to provide a simple, intuitive platform that empowers individuals and teams to effectively manage projects, organize tasks, and collaborate seamlessly across devices.
+
 ## Project Components
 
 * [ER: Requirements Specification](er)
