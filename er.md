@@ -92,7 +92,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US209 | Profile picture support | Medium | As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want. | Tiago Rocha |
 | US210 | View personal notifications | Medium | As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of. | Diogo |
 | US211 | Following | Medium | As a Reader, I want to be able to follow other Readers, so that I can check their profiles and projects more easly. | Diogo |
-| US212 | Follower | Medium | As a Reader, I want to be able to check who is following me, so that I know who's interested in my projects. | Diogo|
+| US212 | Follower | Medium | As a Reader, I want to be able to check who is following me, so that I know who's interested in my projects. | Diogo |
 | US213 | Unfollow | Medium | As a Reader, I want to be able to unfollow Readers I currently follow, so that I can remove people whose projects no longer interest me. | Diogo |
 | US214 | Manage project invitations | Low | As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
 | US215 | Appeal for unblock | Low | As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes. | Diogo |
@@ -112,7 +112,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US308 | Notification - Change in project manager’s team | Medium | As a Project Member, I want to be able to receive a notification when the current team of managers either receives a new member or loses one, so that I can keep up with who’s on it. | Tiago Rocha |
 | US309 | Notification - Completed task | Medium | As a Project Member, I want to be able to receive a notification when a task is officially set as complete, so that I am kept up to date with the project’s progress. | Tiago Rocha |
 | US310 | Comment on tasks | Medium | As a Project Member, I want to be able to comment on active tasks, so that I can express my opinion or doubts about something related to the task. | Tiago Rocha |
-| US311 | Browse the project message forum | Low | As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them. | Rafael  |
+| US311 | Browse the project message forum | Low | As a Project Member, I want to be able to browse the project’s message forum, so that I can read any message left by other members and sometimes help them. | Rafael |
 | US312 | Post messages on the message forum | Low | As a Project Member, I want to be able to post myself a message on the project’s message forum, so that I can share my thoughts or doubts on some topic. | Rafael |
 | US313 | Edit message on the message forum | Low | As a Project Member, I want to be able to edit a message I sent, so that I can rephrase or correct myself on something I found wrong. | Rafael |
 | US314 | Delete message on the message forum | Low | As a Project Member, I want to be able to delete a post made by myself, so that I can keep the post area clean and avoid redundant or unnecessary posts. | Rafael |
@@ -127,7 +127,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US402 | Complete assigned tasks | High | As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete. | Tiago Pinheiro |
 | US403 | Create task | High | As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members. | Rafael |
 | US404 | Manage tasks | High | As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated. | Rafael |
-| US405 | Edit project details | Medium | As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore. | Tiago Rocha|
+| US405 | Edit project details | Medium | As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore. | Tiago Rocha |
 | US406 | Assign tasks to members | Medium | As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way. | Rafael |
 | US407 | Notification - Accepted invite to project | Medium | As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work. | Tiago Rocha |
 | US408 | Delete projects' forum messages | Medium | As a Project Manager, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the members. | Tiago Rocha |
@@ -170,7 +170,7 @@ This artifact contains the specification of the actors and their user stories, s
 |------------|------|-------------|
 | BR01 | Administration | Admin accounts cannot create or edit projects |
 | BR02 | Visitors | Visitors can only search for and view public projects |
-| BR03 | Deletion | Upon account deletion, shared user data is kept but is made anonymous | 
+| BR03 | Deletion | Upon account deletion, shared user data is kept but is made anonymous |
 | BR04 | Dates | Besides the optional ending time for a task, every task must have a date related to when it was opened. The ending date must be after the starting date |
 | BR05 | Comments | Any user in the project can comment wherever it’s possible to leave a comment including for their own posts (e.g.: their own user stories) |
 
@@ -205,9 +205,11 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
+![image.png](uploads/956603491a2904be956b02a463c4385b/image.png)
+
 ### 2. Wireframes
 
-> Wireframes for two of the main pages of the web application. 
+> Wireframes for two of the main pages of the web application.
 
 #### UI01: My Projects
 
@@ -228,11 +230,10 @@ Changes made to the first submission:
 
 ---
 
-
-
 ## Team
 
 GROUP24146, 26/09/2024
+
 * Diogo Paulo Gomes Dias Leite Neves, up202108460@fe.up.pt
 * Rafael Costa Pires, up202208602@fe.up.pt
 * Tiago de Pinho Bastos de Oliveira Pinheiro, up202207890@fe.up.pt (Editor)
