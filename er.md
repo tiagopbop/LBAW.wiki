@@ -22,27 +22,16 @@ References: Trello, Libreboard and Github Projects
 
 ---
 
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
+\<br\>
+
+\<br\>
+
+\<br\>
+
+\<br\>
+
+\<br\>\<br\>\<br\>\<br\>\<br\>\<br\>\<br\>\<br\>
+
 ## A2: Actors and User stories
 
 This artifact contains the specification of the actors and their user stories, serving as agile documentation of the project’s requirements.
@@ -234,7 +223,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 #### UI11: My Projects
 
-![wireframe_1.png](uploads/a9dc02703154b56a959c505eadea3cb9/wireframe_1.png){width=1368 height=631}
+![wireframe_1.png](uploads/a9dc02703154b56a959c505eadea3cb9/wireframe_1.png){width="1368" height="631"}
 
 #### UI10: User Profile
 
