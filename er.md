@@ -209,9 +209,13 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Wireframes for, at least, two main pages of the web application. Do not include trivial use cases (e.g. about page, contacts).
 
-#### UIxx: Page Name
+#### UIxx: My Projects
 
-#### UIxx: Page Name
+![https://cdn.discordapp.com/attachments/1291842392726704190/1293620478761631764/image.png?ex=67080974&is=6706b7f4&hm=95212b6eb18947270c2b18efd2879c95e1596c0d283b12f63c5d9975c3f0697c&](https://cdn.discordapp.com/attachments/1291842392726704190/1293620478761631764/image.png?ex=67080974&is=6706b7f4&hm=95212b6eb18947270c2b18efd2879c95e1596c0d283b12f63c5d9975c3f0697c&)
+
+#### UIxx: User Profile
+
+![https://cdn.discordapp.com/attachments/1291842392726704190/1293620479084724234/image.png?ex=67080974&is=6706b7f4&hm=dc07a72ae5185584d570719f91fae77a53105a71c514ee273a958ac94af1fda0&](https://cdn.discordapp.com/attachments/1291842392726704190/1293620479084724234/image.png?ex=67080974&is=6706b7f4&hm=dc07a72ae5185584d570719f91fae77a53105a71c514ee273a958ac94af1fda0&)
 
 ---
 
