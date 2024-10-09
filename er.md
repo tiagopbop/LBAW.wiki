@@ -135,7 +135,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
-| US501 | Delete an owned project | Medium | As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects. |  |
+| US501 | Delete an owned project | High | As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects. |  |
 | US502 | Assign new manager | Medium | As a Project Owner, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier. |  |
 | US503 | Remove members from the project | Medium | As a Project Owner, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole. |  |
 | US504 | Archiving projects | Medium | As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished. |  |
