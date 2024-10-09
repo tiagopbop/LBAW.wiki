@@ -30,7 +30,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Diagram identifying actors and their relationships.
 
-![actors.png](uploads/36c57609fd71cddcfbb397bff52703a9/actors.png){width=618 height=525}
+![actors.png](uploads/36c57609fd71cddcfbb397bff52703a9/actors.png){width="618" height="525"}
 
 > ManageMe actors.
 
@@ -205,7 +205,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
-![sitemaps.png](uploads/f47a85ee2fe5ef76b6e3710045b4460b/sitemaps.png){width=2700 height=1805}
+![sitemaps.png](uploads/3630668c72285067a36bf0ed6c345331/sitemaps.png){width=2700 height=1805}
 
 ### 2. Wireframes
 
@@ -213,11 +213,11 @@ This artifact contains the specification of the actors and their user stories, s
 
 #### UI11: My Projects
 
-![wireframe_1.png](uploads/6aa59b9aa3c0af745255feff76836f92/wireframe_1.png){width=1368 height=631}
+![wireframe_1.png](uploads/6aa59b9aa3c0af745255feff76836f92/wireframe_1.png){width="1368" height="631"}
 
 #### UI10: User Profile
 
-![wireframe_2.png](uploads/1bb6ff7e82a99b2eec6efca3e642d7c7/wireframe_2.png){width=1368 height=631}
+![wireframe_2.png](uploads/1bb6ff7e82a99b2eec6efca3e642d7c7/wireframe_2.png){width="1368" height="631"}
 
 ---
 
