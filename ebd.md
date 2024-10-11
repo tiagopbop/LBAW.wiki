@@ -25,6 +25,7 @@
 
 > The Relational Schema includes the relation schemas, attributes, domains, primary keys, foreign keys and other integrity rules: UNIQUE, DEFAULT, NOT NULL, CHECK.\
 > Relation schemas are specified in the compact notation:
+
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
 | R01 | Table1(<ins>id</ins>, attribute **NN**) |
