@@ -4,7 +4,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ## A1: ManageMe
 
-ManageMe is an online platform that's being developed by a small group of students at FEUP as a product targeted at groups or individuals that seek to manage their projects in a simple and intuitive way.
+ManageMe is an online platform that's being developed as a product targeted at groups or individuals that seek to manage their projects in a simple and intuitive way.
 
 The main goal of the project is the development of a web-based information system for project management. This idea was motivated by the fact that existing tools are always incomplete and lacking either clarity or organization. This would be a tool that can be used by an individual seeking to manage a personal project, a group of friends preparing a trip, or an organized team working on a business project. Each project can be private, or publicly visible.
 
