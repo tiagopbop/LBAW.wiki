@@ -81,17 +81,17 @@ This artifact contains the specification of the actors and their user stories, s
 | US203 | View my profile | High | As a Reader, I want to be able to visualize my own profile, so that I can check if it’s presentable and how I want it to be. | Diogo |
 | US204 | Check my projects | High | As a Reader, I want to be able to check the projects I own or am a part of, so that I can organize myself and keep up with the projects I have ahead of myself. | Diogo |
 | US205 | Edit my profile | High | As a Reader, I want to be able to edit my profile, so that I can change it in case I don’t like how it currently is. | Rafael |
-| US206 | Accept email invitation | Medium | As a Reader, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
-| US207 | Delete account | Medium | As a Reader, I want to be able to delete my account permanently, so that I can create another one or simply erase my data from the site. | Tiago Pinheiro |
-| US208 | Mark projects as favorites | Medium | As a Reader, I want to be able to mark some projects as my favorite ones, so that I can separate which ones I like more or that I am currently working on. | Tiago Rocha |
-| US209 | Profile picture support | Medium | As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want. | Tiago Rocha |
-| US210 | View personal notifications | Medium | As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of. | Diogo |
-| US211 | Following | Medium | As a Reader, I want to be able to follow other Readers, so that I can check their profiles and projects more easly. | Diogo |
-| US212 | Follower | Medium | As a Reader, I want to be able to check who is following me, so that I know who's interested in my projects. | Diogo |
-| US213 | Unfollow | Medium | As a Reader, I want to be able to unfollow Readers I currently follow, so that I can remove people whose projects no longer interest me. | Diogo |
-| US214 | Manage project invitations | Low | As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
-| US215 | Appeal for unblock | Low | As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes. | Diogo |
-| US216 | Block other Readers | Low | As a Reader, I Want to be able to block other Readers, so that they can't follow me | Diogo |
+| US206 | Delete account | Medium | As a Reader, I want to be able to delete my account permanently, so that I can create another one or simply erase my data from the site. | Tiago Pinheiro |
+| US207 | Mark projects as favorites | Medium | As a Reader, I want to be able to mark some projects as my favorite ones, so that I can separate which ones I like more or that I am currently working on. | Tiago Rocha |
+| US208 | Profile picture support | Medium | As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want. | Tiago Rocha |
+| US209 | View personal notifications | Medium | As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of. | Diogo |
+| US210 | Following | Medium | As a Reader, I want to be able to follow other Readers, so that I can check their profiles and projects more easly. | Diogo |
+| US211 | Follower | Medium | As a Reader, I want to be able to check who is following me, so that I know who's interested in my projects. | Diogo |
+| US212 | Unfollow | Medium | As a Reader, I want to be able to unfollow Readers I currently follow, so that I can remove people whose projects no longer interest me. | Diogo |
+| US213 | Manage project invitations | Low | As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
+| US214 | Appeal for unblock | Low | As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes. | Diogo |
+| US215 | Block other Readers | Low | As a Reader, I Want to be able to block other Readers, so that they can't follow me | Diogo |
+| US216 | Accept email invitation | Medium | As a Reader, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
 
 ### 2.4. Project Member
 
