@@ -136,23 +136,23 @@ This artifact contains the specification of the actors and their user stories, s
 | US501 | Delete an owned project | High | As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects. | Tiago Pinheiro |
 | US502 | Assign new manager | Medium | As a Project Owner, I want to be able to assign a new project manager out of the project members available, so that I can create a bigger team of managers to help me give away tasks easier. | Diogo |
 | US503 | Remove members from the project | Medium | As a Project Owner, I want to be able to remove a member from the project, so that I can remove idle people or people that do not work well with me or the team as a whole. | Diogo |
-| US504 | Archiving projects | Medium | As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished. | Diogo |
+| US504 | Archiving projects | Low | As a Project Owner, I want to be able to archive the project, so that I can deny it further editing once it’s finished. | Diogo |
 | US505 | Manage members’ permissions | Low | As a Project Owner, I want to be able to manage my project’s members’ permissions, so that I can organize the workplace according to each necessary task. | Diogo |
 
 ### 2.7. Administrator
 
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
-| US601 | Add Administrators | High | As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust. | Tiago Pinheiro |
-| US602 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |
-| US603 | Administer User accounts | High | As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts. | Tiago Pinheiro |
-| US604 | Delete user account | Medium | As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Pinheiro |
-| US605 | Suspend and unsuspend user accounts | Medium | As an Administrator, I want to be able to suspend or unsuspend user accounts, so that I can control disruptive accounts without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
-| US606 | Browse projects | Medium | As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects. | Diogo |
-| US607 | View project details | Medium | As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons. | Diogo |
-| US608 | Suspend and unsuspend projects | Medium | As an Administrator I want to be able to suspend or unsuspend projects, so that I can control disruptive projects without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
-| US609 | Delete project | Medium | As an Administrator, I want to be able to delete projects, so that I can eliminate projects that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Rocha |
-| US610 | Delete projects' forum messages | Low | As an Administrator, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the users. | Rafael |
+| US601 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |
+| US602 | Administer User accounts | High | As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts. | Tiago Pinheiro |
+| US603 | Delete user account | Medium | As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Pinheiro |
+| US604 | Suspend and unsuspend user accounts | Medium | As an Administrator, I want to be able to suspend or unsuspend user accounts, so that I can control disruptive accounts without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
+| US605 | Browse projects | Medium | As an Administrator, I want to be able to browse different created projects, so that I can check for any fraudulent or immoral projects. | Diogo |
+| US606 | View project details | Medium | As an Administrator, I want to be able to check a specific project’s details, so that I can check if any suspicion I had of fraudulent or immoral activities is correct, as well as for other technical reasons. | Diogo |
+| US607 | Suspend and unsuspend projects | Medium | As an Administrator I want to be able to suspend or unsuspend projects, so that I can control disruptive projects without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
+| US608 | Delete project | Medium | As an Administrator, I want to be able to delete projects, so that I can eliminate projects that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Rocha |
+| US609 | Delete projects' forum messages | Low | As an Administrator, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the users. | Rafael |
+| US610 | Add Administrators | High | As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust. | Tiago Pinheiro |
 
 ### 3. Supplementary Requirements
 
