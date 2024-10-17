@@ -50,18 +50,17 @@ This artifact contains the specification of the actors and their user stories, s
 
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
-| US001 | Exact Match search | High | As a User, I want to have access to an exact match search option so that I can search for specific things that I’m looking for. | Rafael |
-| US002 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for things related to what I’m looking for. | Rafael |
-| US003 | Search over Multiple Attributes | Medium | As a User, I want to search over multiple attributes so that I can select all of the project categories that might interest me. | Rafael |
-| US004 | Search Filters | Medium | As a User, I want to have search filters so that I can narrow down the results that appear to fit my desires. | Rafael |
-| US005 | See Home | Medium | As a User, I want to access the home page so that I can have an organized and easy way to access anything. | Tiago Rocha |
-| US006 | See about | Medium | As a User, I want to access the about page, so that I can see a description of both the website and its creators. | Tiago Rocha |
-| US007 | Consult Contacts | Medium | As a User, I want to access contacts, so that I can come in touch with the platform creators. | Tiago Rocha |
-| US008 | Consult FAQ | Medium | As a User, I want to access the FAQ, so that I can get quick answers to common questions. | Tiago Rocha |
-| US009 | Placeholders in Form Inputs | Medium | As a User, I want placeholders in text boxes that require my input, so that I get an idea of the format of what I want to input. | Rafael |
-| US010 | Contextual Error Messages | Medium | As a User, I want to receive error messages that fit the context of the error, so that I know what I did wrong on a procedure. | Diogo |
-| US011 | Contextual Help | Medium | As a user, I want features on the site’s UI that give me contextual help, so that I can more easily figure out how to make the most of the site’s features without needing to look into other sites for help. | Diogo |
-| US012 | Ordering of results | Low | As a User, I want to be able to choose to order the results from my search, so that I can obtain what I was searching for quicker. | Tiago Rocha |
+| US001 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects and users related to what I’m looking for. | Rafael |
+| US002 | Search over Multiple Attributes | Medium | As a User, I want to search over multiple attributes so that I can select all of the project categories that might interest me. | Rafael |
+| US003 | Search Filters | Medium | As a User, I want to have search filters so that I can narrow down the results that appear to fit my desires. | Rafael |
+| US004 | See Home | Medium | As a User, I want to access the home page so that I can have an organized and easy way to access anything. | Tiago Rocha |
+| US005 | See about | Medium | As a User, I want to access the about page, so that I can see a description of both the website and its creators. | Tiago Rocha |
+| US006 | Consult Contacts | Medium | As a User, I want to access contacts, so that I can come in touch with the platform creators. | Tiago Rocha |
+| US007 | Consult FAQ | Medium | As a User, I want to access the FAQ, so that I can get quick answers to common questions. | Tiago Rocha |
+| US008 | Placeholders in Form Inputs | Medium | As a User, I want placeholders in text boxes that require my input, so that I get an idea of the format of what I want to input. | Rafael |
+| US009 | Contextual Error Messages | Medium | As a User, I want to receive error messages that fit the context of the error, so that I know what I did wrong on a procedure. | Diogo |
+| US010 | Contextual Help | Medium | As a user, I want features on the site’s UI that give me contextual help, so that I can more easily figure out how to make the most of the site’s features without needing to look into other sites for help. | Diogo |
+| US011 | Ordering of results | Low | As a User, I want to be able to choose to order the results from my search, so that I can obtain what I was searching for quicker. | Tiago Rocha |
 
 #### 2.2. Visitor
 
