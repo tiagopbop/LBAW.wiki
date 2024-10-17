@@ -91,7 +91,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US213 | Manage project invitations | Low | As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
 | US214 | Appeal for unblock | Low | As a Reader, I want to be able to send an appeal to an administrator about a block I received, so that I can have the chance to be unblocked, after having learnt from my mistakes. | Diogo |
 | US215 | Block other Readers | Low | As a Reader, I Want to be able to block other Readers, so that they can't follow me | Diogo |
-| US216 | Accept email invitation | Medium | As a Reader, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
+| US216 | Accept email invitation | Low | As a Reader, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
 
 ### 2.4. Project Member
 
