@@ -34,7 +34,7 @@ This artifact contains the specification of the actors and their user stories, s
 |------------|-------------|
 | User | Generic user that can view any public project |
 | Visitor | Unauthenticated user that can register itself (sign-up) or login in the system |
-| Reader | Authenticated user that can view any public project and private projects that it's part of. It can create projects as well as edit and delete its own account |
+| Authenticated User | Authenticated user that can view any public project and private projects that it's part of. It can create projects as well as edit and delete its own account |
 | Project Member | Authenticated user that is part of a project. Can be given tasks, that can be commented and set as submitted. Can also browse and send messages in the project's forum |
 | Project Manager | Project member that has been given special privelages to edit invite members, manage and complete tasks and even edit the project's details |
 | Project Owner | Authenticated user that is also the owner of a project. Can manage the permissions of any member, remove and invite them and even delete the project |
@@ -72,26 +72,26 @@ This artifact contains the specification of the actors and their user stories, s
 | US104 | OAuth API Registration | Low | As a Visitor, I want to register a new account linked to my Google account, so that I do not need to create a whole new account to use the platform. | Tiago Pinheiro |
 | US105 | OAuth API Login | Low | As a Visitor, I want to sign-in through my Google account, so that I can authenticate myself into the system. | Tiago Pinheiro |
 
-#### 2.3. Reader
+#### 2.3. Authenticated User
 
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
-| US201 | Logout | High | As a Reader, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further. | Diogo |
-| US202 | Create a project | High | As a Reader, I want to be able to create a new project, so that I can start working on it and perhaps invite people to the workspace. | Diogo |
-| US203 | View my profile | High | As a Reader, I want to be able to visualize my own profile, so that I can check if it’s presentable and how I want it to be. | Diogo |
-| US204 | Check my projects | High | As a Reader, I want to be able to check the projects I own or am a part of, so that I can organize myself and keep up with the projects I have ahead of myself. | Diogo |
-| US205 | Edit my profile | High | As a Reader, I want to be able to edit my profile, so that I can change it in case I don’t like how it currently is. | Rafael |
-| US206 | Delete account | Medium | As a Reader, I want to be able to delete my account permanently, so that I can create another one or simply erase my data from the site. | Tiago Pinheiro |
-| US207 | Mark projects as favorites | Medium | As a Reader, I want to be able to mark some projects as my favorite ones, so that I can separate which ones I like more or that I am currently working on. | Tiago Rocha |
-| US208 | Profile picture support | Medium | As a Reader, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want. | Tiago Rocha |
-| US209 | View personal notifications | Medium | As a Reader, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of. | Diogo |
-| US210 | Following | Medium | As a Reader, I want to be able to follow other Readers, so that I can check their profiles and projects more easly. | Diogo |
-| US211 | Follower | Medium | As a Reader, I want to be able to check who is following me, so that I know who's interested in my projects. | Diogo |
-| US212 | Unfollow | Medium | As a Reader, I want to be able to unfollow Readers I currently follow, so that I can remove people whose projects no longer interest me. | Diogo |
-| US213 | Manage project invitations | Low | As a Reader, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
-| US214 | Appeal for unsuspension | Low | As a Reader, I want to be able to send an appeal to an administrator about a suspension I received, so that I can have the chance to be unsuspended, after having learnt from my mistakes. | Diogo |
-| US215 | Block other Readers | Low | As a Reader, I Want to be able to block other Readers, so that they can't follow me | Diogo |
-| US216 | Accept email invitation | Low | As a Reader, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
+| US201 | Logout | High | As a Authenticated User, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further. | Diogo |
+| US202 | Create a project | High | As an Authenticated User, I want to be able to create a new project, so that I can start working on it and perhaps invite people to the workspace. | Diogo |
+| US203 | View my profile | High | As an Authenticated User, I want to be able to visualize my own profile, so that I can check if it’s presentable and how I want it to be. | Diogo |
+| US204 | Check my projects | High | As an Authenticated User, I want to be able to check the projects I own or am a part of, so that I can organize myself and keep up with the projects I have ahead of myself. | Diogo |
+| US205 | Edit my profile | High | As an Authenticated User, I want to be able to edit my profile, so that I can change it in case I don’t like how it currently is. | Rafael |
+| US206 | Delete account | Medium | As an Authenticated User, I want to be able to delete my account permanently, so that I can create another one or simply erase my data from the site. | Tiago Pinheiro |
+| US207 | Mark projects as favorites | Medium | As an Authenticated User, I want to be able to mark some projects as my favorite ones, so that I can separate which ones I like more or that I am currently working on. | Tiago Rocha |
+| US208 | Profile picture support | Medium | As an Authenticated User, I want to be able to submit a personal profile picture, so that I can present myself exactly as I want. | Tiago Rocha |
+| US209 | View personal notifications | Medium | As an Authenticated User, I want to be able to check my notifications, so that I can keep up with what's happening with my account and/or any projects I own or am a part of. | Diogo |
+| US210 | Following | Medium | As an Authenticated User, I want to be able to follow other authenticated users, so that I can check their profiles and projects more easly. | Diogo |
+| US211 | Follower | Medium | As an Authenticated User, I want to be able to check who is following me, so that I know who's interested in my projects. | Diogo |
+| US212 | Unfollow | Medium | As an Authenticated User, I want to be able to unfollow authenticated users I currently follow, so that I can remove people whose projects no longer interest me. | Diogo |
+| US213 | Manage project invitations | Low | As an Authenticated User, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
+| US214 | Appeal suspension | Low | As an Authenticated User, I want to be able to send an appeal to an administrator about a suspension I received, so that I can have the chance to be unsuspended, after having learnt from my mistakes. | Diogo |
+| US215 | Suspend other Authenticated Users | Low | As an Authenticated User, I Want to be able to suspend other other Authenticated Users, so that they can't follow me | Diogo |
+| US216 | Accept email invitation | Low | As an Authenticated User, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
 
 ### 2.4. Project Member
 
@@ -143,7 +143,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
-| US601 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and Readers, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |
+| US601 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and authenticated users, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |
 | US602 | Administer User accounts | High | As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts. | Tiago Pinheiro |
 | US603 | Delete user account | Medium | As an Administrator, I want to be able to delete user accounts, so that I can eliminate accounts that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Pinheiro |
 | US604 | Suspend and unsuspend user accounts | Medium | As an Administrator, I want to be able to suspend or unsuspend user accounts, so that I can control disruptive accounts without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
@@ -152,7 +152,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US607 | Suspend and unsuspend projects | Medium | As an Administrator I want to be able to suspend or unsuspend projects, so that I can control disruptive projects without necessarily eliminating them and bring back those I see fit for being allowed back onto the site. | Tiago Rocha |
 | US608 | Delete project | Medium | As an Administrator, I want to be able to delete projects, so that I can eliminate projects that are offensive, hurtful or disrupting to the rest of the users, on an extreme and last resort. | Tiago Rocha |
 | US609 | Delete projects' forum messages | Low | As an Administrator, I want to be able to delete messages from the projects' forum, so that I can eliminate any messages that are offensive, hurtful or disrupting to the rest of the users. | Rafael |
-| US610 | Add Administrators | High | As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust. | Tiago Pinheiro |
+| US610 | Add Administrators | Low | As an Administrator, I want to be able to upgrade another account to administrator level, so that I can split the work of managing the site with others that I trust. | Tiago Pinheiro |
 
 ### 3. Supplementary Requirements
 
