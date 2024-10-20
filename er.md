@@ -200,19 +200,19 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Sitemap presenting the overall structure of the web application.
 
-![sitemaps.png](uploads/bd46e2ef478fee86a36dc4948948d062/sitemaps.png){width="2700" height="1805"}
+![sitemaps.png](uploads/42f7c3e28b12776ba792a0d9140cdc58/sitemaps.png){width=2400 height=1800}
 
 ### 2. Wireframes
 
 > Wireframes for two of the main pages of the web application.
 
-#### UI08: My Projects
+#### UI11: My Projects
 
-![wireframe_1.png](uploads/a9dc02703154b56a959c505eadea3cb9/wireframe_1.png){width="1368" height="631"}
+![wireframe_1.png](uploads/07729c5877f7795471d7418bb2399c30/wireframe_1.png){width=1425 height=631}
 
 #### UI11: User Profile
 
-![wireframe_2.png](uploads/1bb6ff7e82a99b2eec6efca3e642d7c7/wireframe_2.png){width="1368" height="631"}
+![wireframe_2.png](uploads/35c9bb4922b8efa6d81669335dad6e6c/wireframe_2.png){width=1425 height=631}
 
 ---
 
@@ -220,8 +220,9 @@ This artifact contains the specification of the actors and their user stories, s
 
 Changes made to the first submission:
 
-1. Item 1
-2. ...
+1. Turned tasks page into stack of boxes in sitemap
+2. Removed OAuth Login pages from sitemap
+3. Added breadcrumbs to wireframes
 
 ---
 
