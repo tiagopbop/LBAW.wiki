@@ -38,6 +38,9 @@
 | R08 | post(post_id, project_id->project, content (**NN**), post_creation (**NN DF Today**)) |
 | R09 | reply(reply_id, project_id->project, content (**NN**), reply_creation (**NN DF TODAY**))|
 | R10 | favourited(id->user, project_id->project, check (**NN**))|
+| R11 | task_not(task_not_id(PK), notification_id->notifications, task_id->task)|
+| R12 | invite_not(invite_not_id(PK), notification_id->notifications, project_id->project)|
+| R13 | DM_not(DM_not_id(PK), notification_id->notifications, username (**UK NN**))|
 
 Legend:
 
