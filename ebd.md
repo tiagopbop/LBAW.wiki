@@ -19,7 +19,7 @@
 
 ## A5: Relational Schema, validation and schema refinement
 
-> Brief presentation of the artifact goals.
+> This artifact presents the Relational Schema derived from the Conceptual Data Model. The Relational Schema outlines each relation schema along with its attributes, domains, primary keys, foreign keys, and integrity constraints such as UNIQUE, DEFAULT, NOT NULL, and CHECK.
 
 ### 1. Relational Schema
 
@@ -28,7 +28,7 @@
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | Table1(<ins>id</ins>, attribute **NN**) |
+| R01 | user(id (PK), username (UN NN), email (UN NN), password(NN), user_creation_date (NN), suspended_status, pb, pronouns, bio, country |
 | R02 | Table2(<ins>id</ins>, attribute → Table1 **NN**) |
 | R03 | Table3(<ins>id</ins>, id2 → Table2, attribute **UK NN**) |
 | R04 | Table4((<ins>id1</ins>, <ins>id2</ins>) → Table3, id3, attribute **CK** attribute \> 0) |
