@@ -59,7 +59,15 @@ Legend:
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| **TABLE R01** | User |
+| **TABLE R02** | Authenticated_User|
+|---------------|------|
+| **Keys** | { id }, { email }, {username} |
+| **Functional Dependencies:** |  |
+| FD0101 | id → {username,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
+| FD0102 | email → {id,username,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} || **NORMAL FORM** | BCNF |
+
+| **TABLE R02** | User |
 |---------------|------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
@@ -68,6 +76,14 @@ Legend:
 | ... | ... |
 | **NORMAL FORM** | BCNF |
 
+| **TABLE R01** | User |
+|---------------|------|
+| **Keys** | { id }, { email } |
+| **Functional Dependencies:** |  |
+| FD0101 | id → {email, name} |
+| FD0102 | email → {id, name} |
+| ... | ... |
+| **NORMAL FORM** | BCNF |
 > If necessary, description of the changes necessary to convert the schema to BCNF.\
 > Justification of the BCNF.
 
