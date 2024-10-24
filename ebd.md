@@ -32,8 +32,8 @@
 | R02 | admin(admin_id , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)  |
 | R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** lenght(content)<500, email->authenticated_user) |
 | R04 | project(project_id,id->authenticated_user, availability(**NN**), project_creation_date(**NN**), archived_status(**NN**)) |
-| R05 |task |
-| R06 |task_id, project_id->project, task_name (**NN**),status, details (**NN CH**) lenght(details)<500, assigned_to->authenticated_user.email| due_date, priority, created_at(**NN DF Today**) , updated_at, progress |
+| R05 |task(task_id, project_id->project, task_name (**NN**),status, details (**NN CH**) lenght(details)<500, assigned_to->authenticated_user.email| due_date, priority, created_at(**NN DF Today**) , updated_at, progress)  |
+| R06 ||
 | R07 | |
 | R08 | |
 | R09 | |
