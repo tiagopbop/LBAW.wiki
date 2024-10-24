@@ -47,7 +47,7 @@ Legend:
 - UK = UNIQUE KEY
 - NN = NOT NULL
 - DF = DEFAULT
-- CK = CHECK
+- CH = CHECK
 
 ### 2. Domains
 
