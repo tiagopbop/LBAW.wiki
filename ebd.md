@@ -28,7 +28,7 @@
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | athenticated_user(id(PK) , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
+| R01 | athenticated_user(<span style="text-decoration: underline;">id(PK)</span> , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
 | R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**))  |
 | R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** lenght(content)<500, email->authenticated_user) |
 | R04 | project(project_id(PK),id->authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
