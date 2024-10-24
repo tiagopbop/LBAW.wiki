@@ -28,10 +28,11 @@
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | user(id (PK), username (UN NN), email (UN NN), password(NN), user_creation_date (NN), suspended_status, pb, pronouns, bio, country |
-| R02 | Table2(<ins>id</ins>, attribute → Table1 **NN**) |
-| R03 | Table3(<ins>id</ins>, id2 → Table2, attribute **UK NN**) |
-| R04 | Table4((<ins>id1</ins>, <ins>id2</ins>) → Table3, id3, attribute **CK** attribute \> 0) |
+| R01 | athenticated_user(id , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
+| R02 | admin(admin_id , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)  |
+| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** lenght(content)<500, email->authenticated_user) |
+| R04 | project(project_id
+id->authenticated_user, availability(**NN**), project_creation_date(**NN**), archived_status(**NN**)) |
 
 ### 2. Domains
 
