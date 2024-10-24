@@ -31,8 +31,7 @@
 | R01 | athenticated_user(id , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
 | R02 | admin(admin_id , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)  |
 | R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** lenght(content)<500, email->authenticated_user) |
-| R04 | project(project_id
-id->authenticated_user, availability(**NN**), project_creation_date(**NN**), archived_status(**NN**)) |
+| R04 | project(project_id,id->authenticated_user, availability(**NN**), project_creation_date(**NN**), archived_status(**NN**)) |
 
 ### 2. Domains
 
