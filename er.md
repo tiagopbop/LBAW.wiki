@@ -210,7 +210,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 ![wireframe_1.png](uploads/07729c5877f7795471d7418bb2399c30/wireframe_1.png){width=1425 height=631}
 
-#### UI11: User Profile
+#### UI08: User Profile
 
 ![wireframe_2.png](uploads/35c9bb4922b8efa6d81669335dad6e6c/wireframe_2.png){width=1425 height=631}
 
