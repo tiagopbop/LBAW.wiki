@@ -4,7 +4,9 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ## A4: Conceptual Data Model
 
-> Brief presentation of the artifact goals.
+The Conceptual Data Model outlines and describes the entities and relationships relevant to the database specification.
+
+It is documented through a UML class diagram.
 
 ### 1. Class diagram
 
