@@ -8,8 +8,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ### 1. Class diagram
 
-> UML class diagram containing the classes, associations, multiplicity and roles.\
-> For each class, the attributes, associations and constraints are included in the class diagram.
+![image](uploads/9aa8bee5d015c3961067221b1a846e16/image.png){width=575 height=601}
 
 ### 2. Additional Business Rules
 
@@ -28,16 +27,16 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | authenticated_user(__id(PK)__ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
+| R01 | athenticated_user(_id(PK)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
 | R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**))  |
-| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)<500, email->authenticated_user) |
+| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** lenght(content)<500, email->authenticated_user) |
 | R04 | project(project_id(PK),id->authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
-| R05 |task(task_id(PK), project_id->project, task_name (**NN**),status, details (**NN CH**) length(details)<500, assigned_to->authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress)  |
+| R05 |task(task_id(PK), project_id->project, task_name (**NN**),status, details (**NN CH**) lenght(details)<500, assigned_to->authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress)  |
 | R06 |task_comments(comment_id(PK), id->authenticated_user, task_id->task, comment (**NN**), created_at (**NN DF TODAY**))|
 | R07 |project_member(id->authenticated_user, project_id->project, role (**NN CH** 0<=role<3))|
 | R08 | post(post_id(PK), project_id->project, content (**NN**), post_creation (**NN DF Today**)) |
 | R09 | reply(reply_id(PK), project_id->project, content (**NN**), reply_creation (**NN DF TODAY**))|
-| R10 | favorited(id->user, project_id->project, check (**NN**))|
+| R10 | favourited(id->user, project_id->project, check (**NN**))|
 | R11 | task_not(task_not_id(PK), notification_id->notifications, task_id->task)|
 | R12 | invite_not(invite_not_id(PK), notification_id->notifications, project_id->project)|
 | R13 | DM_not(DM_not_id(PK), notification_id->notifications, username (**UK NN**))|
