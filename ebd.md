@@ -167,7 +167,7 @@ Legend:
 ### A.1. Database schema
 
 > The complete database creation must be included here and also as a script in the repository.
-
+```
 CREATE TABLE authenticated_user (
     id SERIAL PRIMARY KEY,
     username VARCHAR(255) UNIQUE NOT NULL,
@@ -264,6 +264,7 @@ CREATE TABLE invite_not (
     notification_id INT REFERENCES notifications(notification_id),
     project_id INT REFERENCES project(project_id)
 );
+```
 
 
 ### A.2. Database population
