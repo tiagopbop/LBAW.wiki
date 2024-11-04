@@ -4,12 +4,11 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ## A4: Conceptual Data Model
 
-The Conceptual Data Model outlines and describes the entities and relationships relevant to the database specification.
-It is documented through a UML class diagram.
+The Conceptual Data Model outlines and describes the entities and relationships relevant to the database specification. It is documented through a UML class diagram.
 
 ### 1. Class diagram
 
-![image](uploads/9aa8bee5d015c3961067221b1a846e16/image.png){width=575 height=601}
+![image](uploads/9aa8bee5d015c3961067221b1a846e16/image.png){width="575" height="601"}
 
 ### 2. Additional Business Rules
 
@@ -29,18 +28,17 @@ It is documented through a UML class diagram.
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
 | R01 | authenticated_user(_id(PK)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
-| R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**))  |
-| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)<500, email->authenticated_user) |
-| R04 | project(project_id(PK),id->authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
-| R05 |task(task_id(PK), project_id->project, task_name (**NN**),status, details (**NN CH**) length(details)<500, assigned_to->authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress)  |
-| R06 |task_comments(comment_id(PK), id->authenticated_user, task_id->task, comment (**NN**), created_at (**NN DF TODAY**))|
-| R07 |project_member(id->authenticated_user, project_id->project, role ENUM('Project member', 'Project manager', 'Project owner') **NN** )|
-| R08 | post(post_id(PK), project_id->project, content (**NN**), post_creation (**NN DF Today**)) |
-| R09 | reply(reply_id(PK), project_id->project, content (**NN**), reply_creation (**NN DF TODAY**))|
-| R10 | favorited(id->user, project_id->project, check (**NN**))|
-| R11 | task_not(task_not_id(PK), notification_id->notifications, task_id->task)|
-| R12 | invite_not(invite_not_id(PK), notification_id->notifications, project_id->project)|
-
+| R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
+| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)\<500, email-\>authenticated_user) |
+| R04 | project(project_id(PK),id-\>authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
+| R05 | task(task_id(PK), project_id-\>project, task_name (**NN**),status, details (**NN CH**) length(details)\<500, assigned_to-\>authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress) |
+| R06 | task_comments(comment_id(PK), id-\>authenticated_user, task_id-\>task, comment (**NN**), created_at (**NN DF TODAY**)) |
+| R07 | project_member(id-\>authenticated_user, project_id-\>project, role ENUM('Project member', 'Project manager', 'Project owner') **NN** ) |
+| R08 | post(post_id(PK), project_id-\>project, content (**NN**), post_creation (**NN DF Today**)) |
+| R09 | reply(reply_id(PK), project_id-\>project, content (**NN**), reply_creation (**NN DF TODAY**)) |
+| R10 | favorited(id-\>user, project_id-\>project, check (**NN**)) |
+| R11 | task_not(task_not_id(PK), notification_id-\>notifications, task_id-\>task) |
+| R12 | invite_not(invite_not_id(PK), notification_id-\>notifications, project_id-\>project) |
 
 Legend:
 
@@ -57,19 +55,19 @@ Legend:
 |-------------|----------------------|
 | Today | DATE DEFAULT CURRENT_DATE |
 | Priority | ENUM ('High', 'Medium', 'Low') |
-|Role| ENUM ('Project member', 'Project manager', 'Project owner')
+| Role | ENUM ('Project member', 'Project manager', 'Project owner') |
 
 ### 3. Schema validation
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| **TABLE R02** | Authenticated_User|
-|---------------|------|
+| **TABLE R02** | Authenticated_User |
+|---------------|--------------------|
 | **Keys** | { id }, { email }, {username} |
 | **Functional Dependencies:** |  |
 | FD0101 | id → {username,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
 | FD0102 | email → {id,username,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
-| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} || **NORMAL FORM** | BCNF |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
 
 | **TABLE R02** | User |
 |---------------|------|
@@ -88,6 +86,7 @@ Legend:
 | FD0102 | email → {id, name} |
 | ... | ... |
 | **NORMAL FORM** | BCNF |
+
 > If necessary, description of the changes necessary to convert the schema to BCNF.\
 > Justification of the BCNF.
 
@@ -264,7 +263,6 @@ CREATE TABLE invite_not (
     project_id INT REFERENCES project(project_id)
 );
 ```
-
 
 ### A.2. Database population
 
