@@ -61,31 +61,93 @@ Legend:
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| **TABLE R02** | Authenticated_User |
-|---------------|--------------------|
+| **TABLE R01** | Authenticated_User|
+|---------------|------|
 | **Keys** | { id }, { email }, {username} |
 | **Functional Dependencies:** |  |
 | FD0101 | id → {username,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
 | FD0102 | email → {id,username,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
-| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} || **NORMAL FORM** | BCNF |
 
-| **TABLE R02** | User |
+| **TABLE R02** | Admin |
+|---------------|------|
+| **Keys** | { admin_id }, { admin_tag }, { admin_username }  |
+| **Functional Dependencies:** |  |
+| FD0101 | admin_id → {admin_tag, admin_username, password} |
+| FD0102 | admin_tag → {admin_id, admin_username, password}  |
+| FD0103 | admin_username → {admin_id, admin_tag, password} |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R03** | Notifications |
+|---------------|------|
+| **Keys** | { notification_id  } |
+| **Functional Dependencies:** |  |
+| FD0101 | notification_id  → {title, content, id} |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R04** | Project |
+|---------------|------|
+| **Keys** | { project_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | project_id → {id, availability, project_creation_date, archived_status} |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R05** | Task | 
+|---------------|------|
+| **Keys** | { project_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | project_id → {task_id, task_name, status, details, due_date,priority, created_at, updated_at, progress } |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R06** | Task_Comments |
+|---------------|------|
+| **Keys** | { comment_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | comment_id → { id, task_id, comment, created_at } |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R07** | Project_Member  |
+|---------------|------|
+| **Keys** | { id, project_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | (id, project_id) → role |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R08** | Post |
+|---------------|------|
+| **Keys** | { post_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | post_id → { project_id, content, post_creation } |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R09** | Reply |
+|---------------|------|
+| **Keys** | { reply_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | reply_id → { project_id, content, reply_creation } |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R10** | Favourited |
 |---------------|------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
-| FD0101 | id → {email, name} |
-| FD0102 | email → {id, name} |
-| ... | ... |
+| FD0101 | (id, project_id) → check |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R01** | User |
+| **TABLE R11** | Task_Not |
 |---------------|------|
-| **Keys** | { id }, { email } |
+| **Keys** | { task_not_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | id → {email, name} |
-| FD0102 | email → {id, name} |
-| ... | ... |
+| FD0101 | task_not_id → { notification_id, task_id } |
 | **NORMAL FORM** | BCNF |
+
+| **TABLE R12** | Invite_Not  |
+|---------------|------|
+| **Keys** | { invite_not_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | invite_not_id → { notification_id, project_id } |
+| **NORMAL FORM** | BCNF |
+
 
 > If necessary, description of the changes necessary to convert the schema to BCNF.\
 > Justification of the BCNF.
