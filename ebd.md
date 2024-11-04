@@ -40,7 +40,7 @@ It is documented through a UML class diagram.
 | R10 | favorited(id->user, project_id->project, check (**NN**))|
 | R11 | task_not(task_not_id(PK), notification_id->notifications, task_id->task)|
 | R12 | invite_not(invite_not_id(PK), notification_id->notifications, project_id->project)|
-
+| R13 | DM_not(DM_not_id(PK), notification_id->notifications, username (**UK NN**))|
 
 Legend:
 
@@ -167,6 +167,104 @@ Legend:
 ### A.1. Database schema
 
 > The complete database creation must be included here and also as a script in the repository.
+
+CREATE TABLE authenticated_user (
+    id SERIAL PRIMARY KEY,
+    username VARCHAR(255) UNIQUE NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    user_creation_date DATE NOT NULL,
+    suspended_status BOOLEAN,
+    pb VARCHAR(255),
+    pronouns VARCHAR(50),
+    bio TEXT,
+    country VARCHAR(100)
+);
+
+CREATE TABLE admin (
+    admin_id SERIAL PRIMARY KEY,
+    admin_tag VARCHAR(255) UNIQUE NOT NULL,
+    admin_username VARCHAR(255) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE notifications (
+    notification_id SERIAL PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
+    email VARCHAR(255) REFERENCES authenticated_user(email)
+);
+
+CREATE TABLE project (
+    project_id SERIAL PRIMARY KEY,
+    id INT REFERENCES authenticated_user(id),
+    availability BOOLEAN NOT NULL,
+    project_creation_date DATE DEFAULT CURRENT_DATE NOT NULL,
+    archived_status BOOLEAN NOT NULL
+);
+
+CREATE TABLE task (
+    task_id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES project(project_id),
+    task_name VARCHAR(255) NOT NULL,
+    status BOOLEAN,
+    details TEXT CHECK (LENGTH(details) < 500),
+    assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
+    due_date DATE,
+    priority INT DEFAULT 0 NOT NULL,
+    created_at DATE DEFAULT CURRENT_DATE NOT NULL,
+    updated_at DATE,
+    progress BOOLEAN
+);
+
+CREATE TABLE task_comments (
+    comment_id SERIAL PRIMARY KEY,
+    id INT REFERENCES authenticated_user(id),
+    task_id INT REFERENCES task(task_id),
+    comment TEXT NOT NULL,
+    created_at DATE DEFAULT CURRENT_DATE NOT NULL
+);
+
+CREATE TABLE project_member (
+    id INT REFERENCES authenticated_user(id),
+    project_id INT REFERENCES project(project_id),
+    role INT CHECK (role >= 0 AND role <= 3) NOT NULL,
+    PRIMARY KEY (id, project_id)
+);
+
+CREATE TABLE post (
+    post_id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES project(project_id),
+    content TEXT NOT NULL,
+    post_creation DATE DEFAULT CURRENT_DATE NOT NULL
+);
+
+CREATE TABLE reply (
+    reply_id SERIAL PRIMARY KEY,
+    project_id INT REFERENCES project(project_id),
+    content TEXT NOT NULL,
+    reply_creation DATE DEFAULT CURRENT_DATE NOT NULL
+);
+
+CREATE TABLE favourited (
+    id INT REFERENCES authenticated_user(id),
+    project_id INT REFERENCES project(project_id),
+    check BOOLEAN NOT NULL,
+    PRIMARY KEY (id, project_id)
+);
+
+CREATE TABLE task_not (
+    task_not_id SERIAL PRIMARY KEY,
+    notification_id INT REFERENCES notifications(notification_id),
+    task_id INT REFERENCES task(task_id)
+);
+
+CREATE TABLE invite_not (
+    invite_not_id SERIAL PRIMARY KEY,
+    notification_id INT REFERENCES notifications(notification_id),
+    project_id INT REFERENCES project(project_id)
+);
+
 
 ### A.2. Database population
 
