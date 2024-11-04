@@ -57,6 +57,7 @@ Legend:
 |-------------|----------------------|
 | Today | DATE DEFAULT CURRENT_DATE |
 | Priority | ENUM ('High', 'Medium', 'Low') |
+|Role| ENUM ('Project member', 'Project manager', 'Project owner')
 
 ### 3. Schema validation
 
