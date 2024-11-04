@@ -34,7 +34,7 @@ It is documented through a UML class diagram.
 | R04 | project(project_id(PK),id->authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
 | R05 |task(task_id(PK), project_id->project, task_name (**NN**),status, details (**NN CH**) length(details)<500, assigned_to->authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress)  |
 | R06 |task_comments(comment_id(PK), id->authenticated_user, task_id->task, comment (**NN**), created_at (**NN DF TODAY**))|
-| R07 |project_member(id->authenticated_user, project_id->project, role ENUM('Project member', 'Project manager', 'Project owner') **NN** |
+| R07 |project_member(id->authenticated_user, project_id->project, role ENUM('Project member', 'Project manager', 'Project owner') **NN** )|
 | R08 | post(post_id(PK), project_id->project, content (**NN**), post_creation (**NN DF Today**)) |
 | R09 | reply(reply_id(PK), project_id->project, content (**NN**), reply_creation (**NN DF TODAY**))|
 | R10 | favorited(id->user, project_id->project, check (**NN**))|
