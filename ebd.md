@@ -166,7 +166,6 @@ Legend:
 
 ### A.1. Database schema
 
-> The complete database creation must be included here and also as a script in the repository.
 ```
 CREATE TABLE authenticated_user (
     id SERIAL PRIMARY KEY,
