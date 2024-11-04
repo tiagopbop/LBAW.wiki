@@ -29,7 +29,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 |--------------------|---------------------------|
 | R01 | authenticated_user(_id(PK)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN**), suspended_status, pb, pronouns, bio, country) |
 | R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
-| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)\<500, email-\>authenticated_user) |
+| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)\<500, id-\>authenticated_user) |
 | R04 | project(project_id(PK),id-\>authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
 | R05 | task(task_id(PK), project_id-\>project, task_name (**NN**),status, details (**NN CH**) length(details)\<500, assigned_to-\>authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress) |
 | R06 | task_comments(comment_id(PK), id-\>authenticated_user, task_id-\>task, comment (**NN**), created_at (**NN DF TODAY**)) |
