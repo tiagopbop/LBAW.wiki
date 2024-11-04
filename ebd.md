@@ -36,7 +36,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 | R07 | project_member(id-\>authenticated_user, project_id-\>project, role ENUM('Project member', 'Project manager', 'Project owner') **NN** ) |
 | R08 | post(post_id(PK), project_id-\>project, content (**NN**), post_creation (**NN DF Today**)) |
 | R09 | reply(reply_id(PK), project_id-\>project, content (**NN**), reply_creation (**NN DF TODAY**)) |
-| R10 | favorited(id-\>user, project_id-\>project, check (**NN**)) |
+| R10 | favorited(id-\>authenticated_user, project_id-\>project, check (**NN**)) |
 | R11 | task_not(task_not_id(PK), notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(invite_not_id(PK), notification_id-\>notifications, project_id-\>project) |
 
