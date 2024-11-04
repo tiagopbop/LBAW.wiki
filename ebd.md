@@ -166,6 +166,12 @@ Legend:
 ### A.1. Database schema
 
 ```
+---------------------------------------------------------------
+
+CREATE TYPE media AS ENUM ('Today', 'Priority', 'Role');
+
+---------------------------------------------------------------
+
 CREATE TABLE authenticated_user (
     id SERIAL PRIMARY KEY,
     username VARCHAR(255) UNIQUE NOT NULL,
