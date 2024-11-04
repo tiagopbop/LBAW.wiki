@@ -40,7 +40,7 @@ It is documented through a UML class diagram.
 | R10 | favorited(id->user, project_id->project, check (**NN**))|
 | R11 | task_not(task_not_id(PK), notification_id->notifications, task_id->task)|
 | R12 | invite_not(invite_not_id(PK), notification_id->notifications, project_id->project)|
-| R13 | DM_not(DM_not_id(PK), notification_id->notifications, username (**UK NN**))|
+
 
 Legend:
 
