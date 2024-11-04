@@ -272,8 +272,29 @@ CREATE TABLE invite_not (
 
 ### A.2. Database population
 
-> Only a sample of the database population script may be included here, e.g. the first 10 lines. The full script must be available in the repository.
+```
+-- Populate authenticated_user table
+INSERT INTO authenticated_user (username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
+VALUES 
+('john_doe', 'john@example.com', 'password123', '2024-01-01', FALSE, 'profile1.jpg', 'he/him', 'Project manager with 5 years experience', 'USA'),
+('jane_smith', 'jane@example.com', 'password456', '2024-01-02', FALSE, 'profile2.jpg', 'she/her', 'Frontend developer', 'Canada'),
+('alex_jones', 'alex@example.com', 'password789', '2024-01-03', TRUE, 'profile3.jpg', 'they/them', 'Backend engineer and tech enthusiast', 'UK');
 
+-- Populate admin table
+INSERT INTO admin (admin_tag, admin_username, password)
+VALUES 
+('super_admin', 'admin1', 'adminpass1'),
+('content_admin', 'admin2', 'adminpass2');
+
+-- Populate notifications table
+INSERT INTO notifications (title, content, email)
+VALUES 
+('Welcome', 'Welcome to our project management tool!', 'john@example.com'),
+('New Task Assigned', 'You have been assigned a new task', 'jane@example.com'),
+('Account Suspended', 'Your account has been temporarily suspended', 'alex@example.com');
+
+...
+```
 ---
 
 ## Revision history
