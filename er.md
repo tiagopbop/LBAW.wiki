@@ -90,7 +90,7 @@ This artifact contains the specification of the actors and their user stories, s
 | US212 | Unfollow | Medium | As an Authenticated User, I want to be able to unfollow authenticated users I currently follow, so that I can remove people whose projects no longer interest me. | Diogo |
 | US213 | Manage project invitations | Low | As an Authenticated User, I want to be able to manage my received project invitations, so that I decide which ones to accept and which to decline. | Rafael |
 | US214 | Appeal suspension | Low | As an Authenticated User, I want to be able to send an appeal to an administrator about a suspension I received, so that I can have the chance to be unsuspended, after having learnt from my mistakes. | Diogo |
-| US215 | Suspend other Authenticated Users | Low | As an Authenticated User, I Want to be able to suspend other other Authenticated Users, so that they can't follow me | Diogo |
+| US215 | Block other Authenticated Users | Low | As an Authenticated User, I Want to be able to block other other Authenticated Users, so that they can't follow me | Diogo |
 | US216 | Accept email invitation | Low | As an Authenticated User, I want to be able to accept invitations through my email, so that I can join different projects easily. | Tiago Pinheiro |
 
 ### 2.4. Project Member
@@ -223,6 +223,7 @@ Changes made to the first submission:
 1. Turned tasks page into stack of boxes in sitemap
 2. Removed OAuth Login pages from sitemap
 3. Added breadcrumbs to wireframes
+4. Changed "suspend" to "block" on US215
 
 ---
 
