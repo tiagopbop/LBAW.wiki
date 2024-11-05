@@ -253,7 +253,7 @@ This artifact defines the physical structure of the database, including indexes,
 
 ### A.1. Database schema
 
-```
+```sql
 ---------------------------------------------------------------
 
 DROP TABLE IF EXISTS invite_not CASCADE;
@@ -379,7 +379,7 @@ CREATE TABLE invite_not (
 
 ### A.2. Database population
 
-```
+```sql
 -- Populate authenticated_user table
 INSERT INTO authenticated_user (username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
 VALUES 
