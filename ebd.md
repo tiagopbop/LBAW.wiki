@@ -382,7 +382,6 @@ EXECUTE FUNCTION delete_replies_on_post_deletion();
 CREATE FUNCTION suspend_user_actions() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    -- Step 1: Archive projects where the user is the owner
     UPDATE project
     SET archived_status = TRUE
     WHERE project_id IN (
@@ -391,7 +390,6 @@ BEGIN
         WHERE id = OLD.id
     );
 
-    -- Step 2: Remove everyone else from their projects and unassign tasks
     DELETE FROM project_member
     WHERE project_id IN (
         SELECT project_id
@@ -407,7 +405,6 @@ BEGIN
         WHERE id = OLD.id
     );
 
-    -- Step 3: Remove the user from other people's projects
     DELETE FROM project_member
     WHERE project_id IN (
         SELECT project_id
@@ -415,7 +412,6 @@ BEGIN
         WHERE id != OLD.id
     ) AND id = OLD.id;
 
-    -- Step 4: Unassign tasks in those projects assigned to the user
     UPDATE task
     SET assigned_to = NULL
     WHERE project_id IN (
