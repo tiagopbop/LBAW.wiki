@@ -253,6 +253,8 @@ CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
+-----------------------------------------------------------------------------------
+
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | task |
@@ -285,6 +287,8 @@ FOR EACH ROW EXECUTE FUNCTION update_ts_vector_task();
 -- Create GIN index on the computed ts_vector column
 CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 ```
+
+-----------------------------------------------------------------------------------
 
 ### 3. Triggers
 
