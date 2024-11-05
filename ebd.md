@@ -10,6 +10,8 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 
 ![image](uploads/992ceef8c9fc4b082960ab313d75bf0b/image.png){width=553 height=593}
 
+Como existem dois tipos diferentes de notificações que estão ligadas a classes diferentes foi utilizada uma generalização para representar as notificações
+
 ### 2. Additional Business Rules
 
 > Business rules can be included in the UML diagram as UML notes or in a table in this section.
