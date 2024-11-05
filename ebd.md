@@ -197,13 +197,37 @@ This artifact defines the physical structure of the database, including indexes,
 
 | **Index** | IDX01 |
 |-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Cardinality** | Attribute cardinality: low/medium/high |
-| **Clustering** | Clustering of the index |
+| **Relation** | task |
+| **Attribute** | project_id |
+| **Type** | B-tree |
+| **Cardinality** | Medium |
+| **Clustering** | Yes |
 | **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| `SQL code` | 
+| CREATE INDEX idx_task_project ON task USING btree (project_id);
+CLUSTER task USING idx_task_project; |
+
+| **Index** | IDX02 |
+|-----------|-------|
+| **Relation** | authenticated_user |
+| **Attribute** | email |
+| **Type** | Hash |
+| **Cardinality** | High |
+| **Clustering** | No |
+| **Justification** | Justification for the proposed index |
+| `SQL code` | 
+| CREATE INDEX idx_user_email ON authenticated_user USING hash (email); |
+
+| **Index** | IDX03 |
+|-----------|-------|
+| **Relation** | notification |
+| **Attribute** | created_at |
+| **Type** | B-tree |
+| **Cardinality** | Medium |
+| **Clustering** | No |
+| **Justification** | Justification for the proposed index |
+| `SQL code` | 
+| CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_at); |
 
 #### 2.2. Full-text Search Indices
 
