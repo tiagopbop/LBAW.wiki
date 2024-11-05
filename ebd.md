@@ -216,9 +216,8 @@ CLUSTER task USING idx_task_project; |
 | **Cardinality** | High |
 | **Clustering** | No |
 | **Justification** | Justification for the proposed index |
-|-------------------|
-| **SQL code** |
-| CREATE INDEX idx_user_email ON authenticated_user USING hash (email); |
+| **SQL code** | ```sql
+CREATE INDEX idx_user_email ON authenticated_user USING hash (email); |
 
 | **Index** | IDX03 |
 |-----------|-------|
