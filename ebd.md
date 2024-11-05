@@ -8,7 +8,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 
 ### 1. Class diagram
 
-![image](uploads/3010a3407db6b23a63565badde809774/image.png){width=555 height=575}
+![image](uploads/79d31cc0de1d2a1cc325c72c64313ff8/image.png){width=536 height=593}
 
 ### 2. Additional Business Rules
 
