@@ -297,26 +297,32 @@ CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 
 | **Trigger** | TRIGGER01 |
 |-------------|-----------|
-| **Description** | Automatically assigns a timestamp when a task is modified |
-| **Justification** | This trigger ensures that the `updated_at` timestamp for each task is automatically refreshed to the current time whenever the task is updated. By maintaining an accurate record of when each task was last modified, the system enhances traceability and accountability, allowing users and administrators to track changes effectively and improve overall project management |
+| **Description** | Automatically assigns an updated timestamp when a task is modified to said task and the project it's part of |
+| **Justification** | This trigger ensures that the `updated_at` timestamp for each task is automatically refreshed to the current time whenever the task is updated, and it also ensures that the corresponding project’s `updated_at` field is updated. This maintains an accurate record of when each task and its project were last modified, improving traceability, accountability, and overall project management. |
 
 **SQL Code**
 
 ```sql
-CREATE FUNCTION update_task_timestamp() RETURNS TRIGGER AS
+CREATE FUNCTION update_task_and_project_timestamp() RETURNS TRIGGER AS
 $BODY$
 BEGIN
-    -- Set the updated_at field to the current timestamp when the task is modified
+    -- Set the updated_at field for the task to the current timestamp when the task is modified
     NEW.updated_at := CURRENT_TIMESTAMP;
-    RETURN NEW;  -- Return the modified row
+
+    -- Update the project’s updated_at field when the task is modified
+    UPDATE project
+    SET updated_at = CURRENT_TIMESTAMP
+    WHERE project_id = NEW.project_id;
+
+    RETURN NEW;  -- Return the modified task row
 END
 $BODY$
 LANGUAGE plpgsql;
 
-CREATE TRIGGER update_task_timestamp_trigger
+CREATE TRIGGER update_task_and_project_timestamp_trigger
 BEFORE UPDATE ON task
 FOR EACH ROW
-EXECUTE PROCEDURE update_task_timestamp();
+EXECUTE PROCEDURE update_task_and_project_timestamp();
 ```
 
 | **Trigger** | TRIGGER02 |
