@@ -8,7 +8,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 
 ### 1. Class diagram
 
-![image](uploads/0e26624b511dfb2fb09c32e4c37dfe8c/image.png){width=512 height=588}
+![image](uploads/6c69fb8e562706daf8e12049c753923b/image.png){width="556" height="596"}
 
 Como existem dois tipos diferentes de notificações que estão ligadas a classes diferentes foi utilizada uma generalização para representar as notificações
 
@@ -32,13 +32,13 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pb, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id-\>authenticated_user_notifications) |
-| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)), project_title (**NN**), project_description (**CH** length(project_description )\<500)) |
+| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
 | R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date\>created_at), updated_at) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)\<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
-| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
+| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, check (**NN**)) |
 | R11 | task_not(_task_not_id(**PK**)_, notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(_invite_not_id(**PK**)_, notification_id-\>notifications, project_id-\>project) |
 | R13 | authenticated_user_notifications(_id-\>authenticated_user(**PK**)_, _notification_id-\>notifications(**PK**)_) |
@@ -94,7 +94,7 @@ Legend:
 |---------------|---------|
 | **Keys** | { project_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | project_id → {id, availability, project_creation_date, archived_status, project_title, project_description} |
+| FD0101 | project_id → {id, availability, project_creation_date, archived_status} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R05** | Task |
@@ -136,7 +136,7 @@ Legend:
 |---------------|------------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, project_id) → checks |
+| FD0101 | (id, project_id) → check |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | Task_Not |
@@ -321,38 +321,6 @@ EXECUTE PROCEDURE update_task_timestamp();
 
 | **Trigger** | TRIGGER02 |
 |-------------|-----------|
-| **Description** | Replacing deleted authenticated user with default anonymous account |
-| **Justification** | This trigger ensures data integrity by maintaining relationships across various tables when a user is deleted. By replacing the user ID with a default anonymous identifier, we prevent orphaned records and ensure that related data remains consistent, allowing the application to continue functioning properly without losing historical references |
-
-**SQL Code**
-
-```sql
-CREATE FUNCTION replace_deleted_user_with_anonymous() RETURNS TRIGGER AS
-$BODY$
-DECLARE  -- Declare a variable to hold the table name
-    table_name TEXT;
-BEGIN
-    -- Loop through each table that needs to be updated
-    FOREACH table_name IN ARRAY 
-        ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
-    LOOP
-        -- Execute dynamic SQL to update the id in each table to 0 for the deleted user
-        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
-    END LOOP;
-
-    RETURN OLD;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER replace_user_on_delete
-    BEFORE DELETE ON authenticated_user
-    FOR EACH ROW
-    EXECUTE PROCEDURE replace_deleted_user_with_anonymous();
-```
-
-| **Trigger** | TRIGGER03 |
-|-------------|-----------|
 | **Description** | Automatically removes all replies associated with a post upon its deletion. |
 | **Justification** | This trigger ensures that when a post is deleted, all related replies are also removed, maintaining data integrity and preventing orphaned records. By cascading the deletion of replies, the application avoids displaying empty or irrelevant content, thus enhancing the user experience and keeping the data structure clean and consistent. |
 
@@ -376,7 +344,7 @@ FOR EACH ROW
 EXECUTE FUNCTION delete_replies_on_post_deletion();
 ```
 
-| **Trigger** | TRIGGER04 |
+| **Trigger** | TRIGGER03 |
 |-------------|-----------|
 | **Description** | Handles actions when a user is suspended, including archiving their projects, removing them from project memberships, and unassigning tasks. |
 | **Justification** | This trigger ensures that when a user is suspended, their associated projects are archived, and all references to the user within those projects (e.g., task assignments, project memberships) are appropriately removed. It maintains data integrity and ensures that the suspended user no longer has access or active participation in any projects, thus aligning with user status changes while preserving the project's state and task management. This helps prevent potential errors in task and project associations, improving the overall system's reliability. |
@@ -445,11 +413,35 @@ EXECUTE PROCEDURE suspend_user_actions();
 
 > Transactions needed to assure the integrity of the data.
 
-| SQL Reference | Transaction Name |
-|---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+| Transaction | TRAN1 |
+|-------------|-------|
+| Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions. |
+| Isolation level | Serializable |
+
+**Complete SQL Code**
+
+```sql
+BEGIN TRANSACTION;
+
+-- Set the isolation level for the transaction
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
+
+-- Step 1: Loop through each table that needs to be updated
+DO $$ 
+DECLARE 
+    table_name TEXT;
+BEGIN
+    -- Update related tables to replace the deleted user's ID with 0
+    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
+    LOOP
+        -- Execute dynamic SQL to update the user ID in each table
+        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
+    END LOOP;
+END;
+$$;
+
+COMMIT;
+```
 
 ## Annex A. SQL Code
 
@@ -465,11 +457,35 @@ EXECUTE PROCEDURE suspend_user_actions();
 
 > Transactions needed to assure the integrity of the data.
 
-| SQL Reference | Transaction Name |
-|---------------|------------------|
-| Justification | Justification for the transaction. |
-| Isolation level | Isolation level of the transaction. |
-| `Complete SQL Code` |  |
+| Transaction | TRAN1 |
+|-------------|-------|
+| Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions. |
+| Isolation level | Serializable |
+
+**Complete SQL Code**
+
+```sql
+BEGIN TRANSACTION;
+
+-- Set the isolation level for the transaction
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
+
+-- Step 1: Loop through each table that needs to be updated
+DO $$ 
+DECLARE 
+    table_name TEXT;
+BEGIN
+    -- Update related tables to replace the deleted user's ID with 0
+    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
+    LOOP
+        -- Execute dynamic SQL to update the user ID in each table
+        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
+    END LOOP;
+END;
+$$;
+
+COMMIT;
+```
 
 ## Annex A. SQL Code
 
@@ -542,10 +558,7 @@ CREATE TABLE project (
     project_id SERIAL PRIMARY KEY,
     availability BOOLEAN NOT NULL,
     project_creation_date DATE DEFAULT CURRENT_DATE NOT NULL,
-    archived_status BOOLEAN NOT NULL,
-    updated_at DATE,
-    project_title VARCHAR(50) NOT NULL,
-    project_description TEXT CHECK (LENGTH(project_description) < 500)
+    archived_status BOOLEAN NOT NULL
 );
 
 CREATE TABLE task (
@@ -558,7 +571,7 @@ CREATE TABLE task (
     due_date DATE CHECK (due_date > created_at),
     TYPE priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    updated_at DATE
+    updated_at DATE,
 );
 
 CREATE TABLE task_comments (
@@ -595,7 +608,7 @@ CREATE TABLE reply (
 CREATE TABLE favourited (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    checks BOOLEAN NOT NULL,
+    check BOOLEAN NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
@@ -622,17 +635,17 @@ CREATE TABLE user_task (
     task_id INT REFERENCES task(task_id) ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (id, task_id)
 );
-````
+```
 
 ### A.2. Database population
 
 ```sql
 -- Populate authenticated_user table
-INSERT INTO authenticated_user (id, username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
+INSERT INTO authenticated_user (username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
 VALUES
-    (1, 'john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
-    (2, 'jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
-    (3, 'alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
+    ('john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
+    ('jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
+    ('alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
 
 -- Populate admin table
 INSERT INTO admin (admin_tag, admin_username, password)
