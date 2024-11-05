@@ -388,7 +388,7 @@ BEGIN
     WHERE project_id IN (
         SELECT project_id
         FROM project_member
-        WHERE id = OLD.id  -- The suspended user
+        WHERE id = OLD.id
     );
 
     -- Step 2: Remove everyone else from their projects and unassign tasks
@@ -397,7 +397,7 @@ BEGIN
         SELECT project_id
         FROM project_member
         WHERE id = OLD.id
-    ) AND id != OLD.id;  -- Remove all except the suspended user
+    ) AND id != OLD.id;
 
     UPDATE task
     SET assigned_to = NULL
@@ -412,8 +412,8 @@ BEGIN
     WHERE project_id IN (
         SELECT project_id
         FROM project_member
-        WHERE id != OLD.id  -- Other members' projects
-    ) AND id = OLD.id;  -- Remove the suspended user
+        WHERE id != OLD.id
+    ) AND id = OLD.id;
 
     -- Step 4: Unassign tasks in those projects assigned to the user
     UPDATE task
@@ -422,7 +422,7 @@ BEGIN
         SELECT project_id
         FROM project_member
         WHERE id != OLD.id
-    ) AND assigned_to = OLD.email;  -- Unassign tasks assigned to the suspended user
+    ) AND assigned_to = OLD.email;
 
     RETURN NEW;
 END
