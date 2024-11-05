@@ -295,36 +295,16 @@ CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
+| **Trigger** | TRIGGER01 |
+|-------------|-----------|
+| **Description** | Automatically assigns a timestamp when a task is modified |
+| **Justification** | This trigger ensures that the `updated_at` timestamp for each task is automatically refreshed to the current time whenever the task is updated. By maintaining an accurate record of when each task was last modified, the system enhances traceability and accountability, allowing users and administrators to track changes effectively and improve overall project management |
+
 <table>
 <tr>
-<th>
-
-**Trigger**
-</th>
-<th>TRIGGER01</th>
+<th>SQL Code</th>
 </tr>
 <tr>
-<td>
-
-**Description**
-</td>
-<td>Automatically assigns a timestamp when a task is modified</td>
-</tr>
-<tr>
-<td>
-
-**Justification**
-</td>
-<td>
-
-This trigger ensures that the `updated_at` timestamp for each task is automatically refreshed to the current time whenever the task is updated. By maintaining an accurate record of when each task was last modified, the system enhances traceability and accountability, allowing users and administrators to track changes effectively and improve overall project management
-</td>
-</tr>
-<tr>
-<td>
-
-`SQL code`
-</td>
 <td>
 
 ```sql
