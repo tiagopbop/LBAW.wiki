@@ -248,6 +248,7 @@ This artifact defines the physical structure of the database, including indexes,
 ```sql
 ---------------------------------------------------------------
 
+DROP TABLE IF EXISTS authenticated_user_notifications CASCADE;
 DROP TABLE IF EXISTS invite_not CASCADE;
 DROP TABLE IF EXISTS task_not CASCADE;
 DROP TABLE IF EXISTS favourited CASCADE;
@@ -263,10 +264,12 @@ DROP TABLE IF EXISTS authenticated_user CASCADE;
 
 DROP TYPE IF EXISTS priority;
 DROP TYPE IF EXISTS role;
+DROP TYPE IF EXISTS status;
 
 ---------------------------------------------------------------
 
 CREATE TYPE priority AS ENUM ('High', 'Medium', 'Low');
+CREATE TYPE status AS ENUM ('Ongoing', 'On-hold', 'Finished');
 CREATE TYPE role AS ENUM ('Project member', 'Project manager', 'Project owner');
 
 ---------------------------------------------------------------
