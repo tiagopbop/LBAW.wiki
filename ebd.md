@@ -255,12 +255,36 @@ CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_
 
 | **Index** | IDX01 |
 |-----------|-------|
-| **Relation** | Relation where the index is applied |
-| **Attribute** | Attribute where the index is applied |
-| **Type** | B-tree, Hash, GiST or GIN |
-| **Clustering** | Clustering of the index |
-| **Justification** | Justification for the proposed index |
-| `SQL code` |  |
+| **Relation** | task |
+| **Attribute** | task_name, details |
+| **Type** | GIN |
+| **Clustering** | No |
+| **Justification** | To provide full-text search capabilities on tasks by name and details. This allows users to quickly find tasks based on keywords. The index type is GIN as it supports efficient full-text search. |
+
+**SQL code**
+```sql
+-- Add a column to task table to store computed ts_vectors for full-text search
+ALTER TABLE task
+ADD COLUMN ts_vector_name_details TSVECTOR;
+
+-- Create a function to automatically update ts_vector_name_details
+CREATE FUNCTION update_ts_vector_task() RETURNS TRIGGER AS $$
+BEGIN
+    NEW.ts_vector_name_details := 
+        setweight(to_tsvector('english', NEW.task_name), 'A') ||
+        setweight(to_tsvector('english', NEW.details), 'B');
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Create trigger to update ts_vector_name_details on insert and update
+CREATE TRIGGER trigger_update_ts_vector_task
+BEFORE INSERT OR UPDATE ON task
+FOR EACH ROW EXECUTE FUNCTION update_ts_vector_task();
+
+-- Create GIN index on the computed ts_vector column
+CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
+```
 
 ### 3. Triggers
 
