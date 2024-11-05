@@ -39,6 +39,8 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 | R10 | favorited(id-\>authenticated_user, project_id-\>project, check (**NN**)) |
 | R11 | task_not(task_not_id(PK), notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(invite_not_id(PK), notification_id-\>notifications, project_id-\>project) |
+| R13 | authenticated_user_project(id->authenticated_user,project_id->project)|
+| R14 | authenticated_user_notifications(id->authenticated_user, notification_id->notifications)|
 
 Legend:
 
@@ -146,6 +148,20 @@ Legend:
 | **Keys** | { invite_not_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | invite_not_id → { notification_id, project_id } |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R13** | Authenticated_UserProject  |
+|---------------|------|
+| **Keys** | { id, project_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | (id, project_id) → { } |
+| **NORMAL FORM** | BCNF |
+
+| **TABLE R14** | Authenticated_UserNotifications     |
+|---------------|------|
+| **Keys** | { id, notification_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | (id, notification_id) → { } |
 | **NORMAL FORM** | BCNF |
 
 
