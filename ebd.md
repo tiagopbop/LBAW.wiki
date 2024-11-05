@@ -33,7 +33,7 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id->authenticated_user_notifications)|
 | R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
-| R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date>created_at), updated_at |
+| R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date>created_at), updated_at) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
@@ -364,7 +364,7 @@ CREATE TABLE task (
     due_date DATE CHECK (due_date > created_at),
     TYPE priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    updated_at DATE DEFAULT CURRENT_DATE,
+    updated_at DATE,
 );
 
 CREATE TABLE task_comments (
