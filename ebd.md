@@ -358,11 +358,11 @@ CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
     task_name VARCHAR(255) NOT NULL,
-    status status NOT NULL,
+    TYPE status NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
     assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
     due_date DATE CHECK (due_date > created_at),
-    priority priority DEFAULT 'Medium' NOT NULL,
+    TYPE priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
     updated_at DATE DEFAULT CURRENT_DATE,
 );
@@ -378,7 +378,7 @@ CREATE TABLE task_comments (
 CREATE TABLE project_member (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    role Role DEFAULT 'Project member' NOT NULL,
+    TYPE role DEFAULT 'Project member' NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
