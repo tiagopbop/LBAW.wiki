@@ -415,6 +415,7 @@ EXECUTE PROCEDURE suspend_user_actions();
 
 | Transaction | TRAN01 |
 |-------------|-------|
+| Description | This transaction ensures that whenever a user is deleted, their id is replaced by 0 in multiple related tables. The user’s ID is updated to an anonymous or default value (e.g., 0) to maintain data integrity and prevent orphaned records |
 | Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions |
 | Isolation level | Serializable |
 
@@ -445,7 +446,8 @@ COMMIT;
 
 | Transaction | TRAN02 |
 |-------------|-------|
-| Justification | This transaction ensures that the deletion of a project is handled atomically, removing all related data across multiple tables to maintain data integrity. By using the SERIALIZABLE isolation level, it prevents race conditions and guarantees that all changes are applied consistently, avoiding orphaned records and ensuring a clean data state |
+| Description | Deletes a project along with all associated tasks, comments and posts |
+| Justification | This transaction ensures that the deletion of a project is handled atomically, removing all related data across multiple tables to maintain data integrity. By using the SERIALIZABLE isolation level, it prevents race conditions and guarantees that all changes are applied consistently, avoiding orphaned records and ensuring a clean data state. The replies will already be deleted from the post because of TRIGGER03 |
 | Isolation level | Serializable |
 
 **Complete SQL Code**
@@ -467,26 +469,12 @@ WHERE task_id IN (SELECT task_id FROM task WHERE project_id = $id);
 DELETE FROM post 
 WHERE project_id = $id;
 
--- Step 4: Delete all replies associated with posts in the project
-DELETE FROM reply 
-WHERE post_id IN (SELECT post_id FROM post WHERE project_id = $id);
-
 -- Step 5: Finally, delete the project itself
 DELETE FROM project 
 WHERE project_id = $id;
 
 COMMIT;
 ```
-
-## Annex A. SQL Code
-
-> The database scripts are included in this annex to the EBD component.
->
-> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
->
-> The complete code of each script must be included in the group's git repository and links added here.
-
-### A.1. Database schema
 
 ## Annex A. SQL Code
 
