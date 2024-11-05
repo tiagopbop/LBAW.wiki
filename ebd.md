@@ -267,11 +267,13 @@ DROP TABLE IF EXISTS notifications CASCADE;
 DROP TABLE IF EXISTS admin CASCADE;
 DROP TABLE IF EXISTS authenticated_user CASCADE;
 
-DROP TYPE IF EXISTS media;
+DROP TYPE IF EXISTS priority;
+DROP TYPE IF EXISTS role;
 
 ---------------------------------------------------------------
 
-CREATE TYPE media AS ENUM ('Today', 'Priority', 'Role');
+CREATE TYPE priority AS ENUM ('High', 'Medium', 'Low');
+CREATE TYPE role AS ENUM ('Project member', 'Project manager', 'Project owner');
 
 ---------------------------------------------------------------
 
