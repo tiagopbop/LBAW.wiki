@@ -8,7 +8,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 
 ### 1. Class diagram
 
-![image](uploads/6c69fb8e562706daf8e12049c753923b/image.png){width=556 height=596}
+![image](uploads/6c69fb8e562706daf8e12049c753923b/image.png){width="556" height="596"}
 
 Como existem dois tipos diferentes de notificações que estão ligadas a classes diferentes foi utilizada uma generalização para representar as notificações
 
@@ -31,20 +31,18 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 |--------------------|---------------------------|
 | R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pb, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
-| R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id->authenticated_user_notifications)|
+| R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id-\>authenticated_user_notifications) |
 | R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
-| R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date>created_at), updated_at) |
-| R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)<500 , created_at (**NN DF Today**)) |
+| R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date\>created_at), updated_at) |
+| R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)\<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
 | R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, check (**NN**)) |
 | R11 | task_not(_task_not_id(**PK**)_, notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(_invite_not_id(**PK**)_, notification_id-\>notifications, project_id-\>project) |
-| R13 | authenticated_user_notifications(_id->authenticated_user(**PK**)_, _notification_id->notifications(**PK**)_)|
-|R14 | user_task(_id->authenticated_user(**PK**)_, _task_id-\>task(**PK**)_)|
-
-
+| R13 | authenticated_user_notifications(_id-\>authenticated_user(**PK**)_, _notification_id-\>notifications(**PK**)_) |
+| R14 | user_task(_id-\>authenticated_user(**PK**)_, _task_id-\>task(**PK**)_) |
 
 Legend:
 
@@ -64,43 +62,42 @@ Legend:
 | Status | ENUM ('Ongoing', 'On-hold', 'Finished') |
 | Role | ENUM ('Project member', 'Project manager', 'Project owner') |
 
-
 ### 3. Schema validation
 
 > To validate the Relational Schema obtained from the Conceptual Model, all functional dependencies are identified and the normalization of all relation schemas is accomplished. Should it be necessary, in case the scheme is not in the Boyce–Codd Normal Form (BCNF), the relational schema is refined using normalization.
 
-| **TABLE R01** | Authenticated_User|
-|---------------|------|
+| **TABLE R01** | Authenticated_User |
+|---------------|--------------------|
 | **Keys** | { id }, { email }, {username} |
 | **Functional Dependencies:** |  |
 | FD0101 | id → {username,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
 | FD0102 | email → {id,username,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
-| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} || **NORMAL FORM** | BCNF |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
 
 | **TABLE R02** | Admin |
-|---------------|------|
-| **Keys** | { admin_id }, { admin_tag }, { admin_username }  |
+|---------------|-------|
+| **Keys** | { admin_id }, { admin_tag }, { admin_username } |
 | **Functional Dependencies:** |  |
 | FD0101 | admin_id → {admin_tag, admin_username, password} |
-| FD0102 | admin_tag → {admin_id, admin_username, password}  |
+| FD0102 | admin_tag → {admin_id, admin_username, password} |
 | FD0103 | admin_username → {admin_id, admin_tag, password} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R03** | Notifications |
-|---------------|------|
-| **Keys** | { notification_id  } |
+|---------------|---------------|
+| **Keys** | { notification_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | notification_id  → {title, content, id} |
+| FD0101 | notification_id → {title, content, id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R04** | Project |
-|---------------|------|
+|---------------|---------|
 | **Keys** | { project_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | project_id → {id, availability, project_creation_date, archived_status} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R05** | Task | 
+| **TABLE R05** | Task |
 |---------------|------|
 | **Keys** | { project_id } |
 | **Functional Dependencies:** |  |
@@ -108,14 +105,14 @@ Legend:
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R06** | Task_Comments |
-|---------------|------|
+|---------------|---------------|
 | **Keys** | { comment_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | comment_id → { id, task_id, comment, created_at } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R07** | Project_Member  |
-|---------------|------|
+| **TABLE R07** | Project_Member |
+|---------------|----------------|
 | **Keys** | { id, project_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | (id, project_id) → role |
@@ -129,40 +126,39 @@ Legend:
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R09** | Reply |
-|---------------|------|
+|---------------|-------|
 | **Keys** | { reply_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | reply_id → { project_id, content, reply_creation } |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R10** | Favourited |
-|---------------|------|
+|---------------|------------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
 | FD0101 | (id, project_id) → check |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | Task_Not |
-|---------------|------|
+|---------------|----------|
 | **Keys** | { task_not_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | task_not_id → { notification_id, task_id } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R12** | Invite_Not  |
-|---------------|------|
+| **TABLE R12** | Invite_Not |
+|---------------|------------|
 | **Keys** | { invite_not_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | invite_not_id → { notification_id, project_id } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R13** | Authenticated_UserNotifications     |
-|---------------|------|
+| **TABLE R13** | Authenticated_UserNotifications |
+|---------------|---------------------------------|
 | **Keys** | { id, notification_id } |
 | **Functional Dependencies:** |  |
 | FD0101 | (id, notification_id) → { } |
 | **NORMAL FORM** | BCNF |
-
 
 Since all the relations are already in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, it does not need to be further normalized.
 
@@ -186,7 +182,7 @@ This artifact defines the physical structure of the database, including indexes,
 | R06 | task_comments | 100k (hundreds of thousands) | 300 / day |
 | R07 | project_member | 10k | 10 / day |
 | R08 | post | 10k | 30 / day |
-| R09 | reply | 100k | 	200 / day |
+| R09 | reply | 100k | 200 / day |
 | R10 | favorited | 10k | 5 / day |
 | R11 | task_not | 50k | 50 / day |
 | R12 | invite_not | 1k | 5 / day |
@@ -199,7 +195,7 @@ This artifact defines the physical structure of the database, including indexes,
 
 > Indices proposed to improve performance of the identified queries.
 
------------------------------------------------------------------------------------
+---
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -211,12 +207,13 @@ This artifact defines the physical structure of the database, including indexes,
 | **Justification** | The task table will contain a large ammount of entries, with frequent filtering by project_id to retrieve tasks specific to a project. A clustered B-tree index on project_id improves performance for these queries as tasks within the same project are often accessed together. Update frequency is non existant and cardinality is medium so clustering is a good option. |
 
 **SQL code**
+
 ```sql
 CREATE INDEX idx_task_project ON task USING btree (project_id); 
 CLUSTER task USING idx_task_project;
 ```
 
------------------------------------------------------------------------------------
+---
 
 | **Index** | IDX02 |
 |-----------|-------|
@@ -228,11 +225,12 @@ CLUSTER task USING idx_task_project;
 | **Justification** | The email attribute in authenticated_user is unique and frequently used for looking up users, such as during login. A hash index is well-suited for exact match queries, providing quick access to user records based on email. |
 
 **SQL code**
+
 ```sql
 CREATE INDEX idx_user_email ON authenticated_user USING hash (email);
 ```
 
------------------------------------------------------------------------------------
+---
 
 | **Index** | IDX03 |
 |-----------|-------|
@@ -243,18 +241,19 @@ CREATE INDEX idx_user_email ON authenticated_user USING hash (email);
 | **Clustering** | No |
 | **Justification** | The created_at field in notifications is used to sort or filter notifications by date, such as when retrieving recent notifications. A B-tree index optimizes date range queries, allowing for efficient retrieval of notifications based on creation date. |
 
-**SQL code** 
+**SQL code**
+
 ```sql
 CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_at);
 ```
 
------------------------------------------------------------------------------------
+---
 
 #### 2.2. Full-text Search Indices
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
------------------------------------------------------------------------------------
+---
 
 | **Index** | IDX01 |
 |-----------|-------|
@@ -265,6 +264,7 @@ CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_
 | **Justification** | To provide full-text search capabilities on tasks by name and details. This allows users to quickly find tasks based on keywords. The index type is GIN as it supports efficient full-text search. |
 
 **SQL code**
+
 ```sql
 -- Add a column to task table to store computed ts_vectors for full-text search
 ALTER TABLE task
@@ -289,16 +289,62 @@ FOR EACH ROW EXECUTE FUNCTION update_ts_vector_task();
 CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 ```
 
------------------------------------------------------------------------------------
+---
 
 ### 3. Triggers
 
 > User-defined functions and trigger procedures that add control structures to the SQL language or perform complex computations, are identified and described to be trusted by the database server. Every kind of function (SQL functions, Stored procedures, Trigger procedures) can take base types, composite types, or combinations of these as arguments (parameters). In addition, every kind of function can return a base type or a composite type. Functions can also be defined to return sets of base or composite values.
 
-| **Trigger** | TRIGGER01 |
-|-------------|-----------|
-| **Description** | Trigger description, including reference to the business rules involved |
-| `SQL code` |  |
+<table>
+<tr>
+<th>
+
+**Trigger**
+</th>
+<th>TRIGGER01</th>
+</tr>
+<tr>
+<td>
+
+**Description**
+</td>
+<td>Automatically assigns a timestamp when a task is modified</td>
+</tr>
+<tr>
+<td>
+
+**Justification**
+</td>
+<td>
+
+This trigger ensures that the `updated_at` timestamp for each task is automatically refreshed to the current time whenever the task is updated. By maintaining an accurate record of when each task was last modified, the system enhances traceability and accountability, allowing users and administrators to track changes effectively and improve overall project management
+</td>
+</tr>
+<tr>
+<td>
+
+`SQL code`
+</td>
+<td>
+
+```sql
+CREATE FUNCTION update_task_timestamp() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    NEW.updated_at := CURRENT_TIMESTAMP;
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER update_task_timestamp_trigger
+BEFORE UPDATE ON task
+FOR EACH ROW
+EXECUTE PROCEDURE update_task_timestamp();
+```
+</td>
+</tr>
+</table>
 
 ### 4. Transactions
 
@@ -485,6 +531,7 @@ VALUES
 
 ...
 ```
+
 ---
 
 ## Revision history
