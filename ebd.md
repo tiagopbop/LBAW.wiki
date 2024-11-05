@@ -347,6 +347,30 @@ CREATE TRIGGER replace_user_on_delete
     EXECUTE PROCEDURE replace_deleted_user_with_anonymous();
 ```
 
+| **Trigger** | TRIGGER03 |
+|-------------|-----------|
+| **Description** | Automatically removes all replies associated with a post upon its deletion. |
+| **Justification** | This trigger ensures that when a post is deleted, all related replies are also removed, maintaining data integrity and preventing orphaned records. By cascading the deletion of replies, the application avoids displaying empty or irrelevant content, thus enhancing the user experience and keeping the data structure clean and consistent. |
+
+**SQL Code**
+
+```sql
+CREATE OR REPLACE FUNCTION delete_replies_on_post_deletion()
+RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    DELETE FROM reply WHERE post_id = OLD.post_id;
+    RETURN OLD;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER post_delete_trigger
+AFTER DELETE ON post
+FOR EACH ROW
+EXECUTE FUNCTION delete_replies_on_post_deletion();
+```
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.
