@@ -166,16 +166,16 @@ Legend:
 |------------------------|-------------------|------------------------|----------------------|
 | R01 | authenticated_user | 10k (tens of thousands) | 10 (tens) / day |
 | R02 | admin | 100 (hundreds) | 1 / month |
-| R03 | notifications | 50k (tens of thousands) | 50 / day |
+| R03 | notifications | 50k | 50 / day |
 | R04 | project | 1k (thousands) | 5 / day |
-| R05 | task | 10k (tens of thousands) | 100 / day |
+| R05 | task | 10k | 100 / day |
 | R06 | task_comments | 100k (hundreds of thousands) | 300 / day |
-| R07 | project_member | 10k (tens of thousands) | 10 / day |
-| R08 | post | 10k (tens of thousands) | 30 / day |
-| R09 | reply | 100k (hundreds of thousands) | 	200 / day |
-| R10 | favorited | 10k (tens of thousands) | 5 / day |
-| R11 | task_not | 50k (tens of thousands) | 50 / day |
-| R12 | invite_not | 1k (thousands) | 5 / day |
+| R07 | project_member | 10k | 10 / day |
+| R08 | post | 10k | 30 / day |
+| R09 | reply | 100k | 	200 / day |
+| R10 | favorited | 10k | 5 / day |
+| R11 | task_not | 50k | 50 / day |
+| R12 | invite_not | 1k | 5 / day |
 
 ### 2. Proposed Indices
 
