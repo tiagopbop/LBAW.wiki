@@ -271,8 +271,8 @@ DROP TYPE IF EXISTS status;
 ---------------------------------------------------------------
 
 CREATE TYPE priority AS ENUM ('High', 'Medium', 'Low');
-CREATE TYPE status AS ENUM ('Ongoing', 'On-hold', 'Finished');
 CREATE TYPE role AS ENUM ('Project member', 'Project manager', 'Project owner');
+CREATE TYPE status AS ENUM ('Ongoing', 'On-hold', 'Finished');
 
 ---------------------------------------------------------------
 
@@ -281,9 +281,8 @@ CREATE TABLE authenticated_user (
     username VARCHAR(255) UNIQUE NOT NULL,
     email VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
-    user_creation_date DATE NOT NULL,
-    created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    suspended_status BOOLEAN,
+    user_creation_date DATE DEFAULT CURRENT_DATE NOT NULL,
+    suspended_status BOOLEAN NOT NULL,
     pb VARCHAR(255),
     pronouns VARCHAR(50),
     bio TEXT,
@@ -301,13 +300,11 @@ CREATE TABLE notifications (
     notification_id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
-    email VARCHAR(255) REFERENCES authenticated_user(email),
     created_at DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE project (
     project_id SERIAL PRIMARY KEY,
-    id INT REFERENCES authenticated_user(id),
     availability BOOLEAN NOT NULL,
     project_creation_date DATE DEFAULT CURRENT_DATE NOT NULL,
     archived_status BOOLEAN NOT NULL
@@ -317,29 +314,28 @@ CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
     task_name VARCHAR(255) NOT NULL,
-    status BOOLEAN NOT NULL,
+    status Status NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
     assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
-    due_date DATE,
+    due_date DATE CHECK (due_date > created_at),
     priority Priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    updated_at DATE,
-    progress BOOLEAN,
-    CHECK (due_date > created_at)
+    updated_at DATE DEFAULT CURRENT_DATE,
+    progress BOOLEAN
 );
 
 CREATE TABLE task_comments (
     comment_id SERIAL PRIMARY KEY,
     id INT REFERENCES authenticated_user(id),
     task_id INT REFERENCES task(task_id),
-    comment TEXT NOT NULL,
+    comment TEXT CHECK (LENGTH(comment) < 500) NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE project_member (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    role Role NOT NULL,
+    role Role DEFAULT 'Project member' NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
@@ -353,9 +349,8 @@ CREATE TABLE post (
 
 CREATE TABLE reply (
     reply_id SERIAL PRIMARY KEY,
-    project_id INT REFERENCES project(project_id),
-    post_id INT REFERENCES post(post_id),
     id INT REFERENCES authenticated_user(id),
+    post_id INT REFERENCES post(post_id),
     content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
     reply_creation DATE DEFAULT CURRENT_DATE NOT NULL
 );
