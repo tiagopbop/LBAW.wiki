@@ -471,13 +471,13 @@ DROP TABLE IF EXISTS admin CASCADE;
 DROP TABLE IF EXISTS authenticated_user CASCADE;
 
 DROP TYPE IF EXISTS priority;
-DROP TYPE IF EXISTS role;
+DROP TYPE IF EXISTS "role";
 DROP TYPE IF EXISTS status;
 
 ---------------------------------------------------------------
 
 CREATE TYPE priority AS ENUM ('High', 'Medium', 'Low');
-CREATE TYPE role AS ENUM ('Project member', 'Project manager', 'Project owner');
+CREATE TYPE "role" AS ENUM ('Project member', 'Project manager', 'Project owner');
 CREATE TYPE status AS ENUM ('Ongoing', 'On-hold', 'Finished');
 
 ---------------------------------------------------------------
@@ -520,11 +520,11 @@ CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
     task_name VARCHAR(255) NOT NULL,
-    TYPE status NOT NULL,
+    status status NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
     assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
     due_date DATE CHECK (due_date > created_at),
-    TYPE priority DEFAULT 'Medium' NOT NULL,
+    priority priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
     updated_at DATE,
 );
@@ -540,7 +540,7 @@ CREATE TABLE task_comments (
 CREATE TABLE project_member (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    TYPE role DEFAULT 'Project member' NOT NULL,
+    "role" "role" DEFAULT 'Project member' NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
