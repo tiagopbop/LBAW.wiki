@@ -27,15 +27,15 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | authenticated_user(_id(PK)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF TODAY**), suspended_status, pb, pronouns, bio, country) |
+| R01 | authenticated_user(_id(PK)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status, pb, pronouns, bio, country) |
 | R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
-| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF TODAY**) |
+| R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) |
 | R04 | project(project_id(PK),id-\>authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
 | R05 | task(task_id(PK), project_id-\>project, task_name (**NN**),status, details (**NN CH**) length(details)\<500, assigned_to-\>authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress) |
-| R06 | task_comments(comment_id(PK), id-\>authenticated_user, task_id-\>task, comment (**NN**), created_at (**NN DF TODAY**)) |
-| R07 | project_member(id-\>authenticated_user, project_id-\>project, role **NN DF ROLE** ) |
+| R06 | task_comments(comment_id(PK), id-\>authenticated_user, task_id-\>task, comment (**NN**), created_at (**NN DF Today**)) |
+| R07 | project_member(id-\>authenticated_user, project_id-\>project, role **NN DF Role** ) |
 | R08 | post(post_id(PK), project_id-\>project,id-\>authenticated_user), content (**NN**), post_creation (**NN DF Today**)) |
-| R09 | reply(reply_id(PK), id-\>authenticated_user),post_id-\>post, content (**NN**), reply_creation (**NN DF TODAY**)) |
+| R09 | reply(reply_id(PK), id-\>authenticated_user),post_id-\>post, content (**NN**), reply_creation (**NN DF Today**)) |
 | R10 | favorited(id-\>authenticated_user, project_id-\>project, check (**NN**)) |
 | R11 | task_not(task_not_id(PK), notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(invite_not_id(PK), notification_id-\>notifications, project_id-\>project) |
