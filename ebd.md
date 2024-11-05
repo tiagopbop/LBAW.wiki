@@ -371,6 +371,71 @@ FOR EACH ROW
 EXECUTE FUNCTION delete_replies_on_post_deletion();
 ```
 
+| **Trigger** | TRIGGER04 |
+|-------------|-----------|
+| **Description** | Handles actions when a user is suspended, including archiving their projects, removing them from project memberships, and unassigning tasks. |
+| **Justification** | This trigger ensures that when a user is suspended, their associated projects are archived, and all references to the user within those projects (e.g., task assignments, project memberships) are appropriately removed. It maintains data integrity and ensures that the suspended user no longer has access or active participation in any projects, thus aligning with user status changes while preserving the project's state and task management. This helps prevent potential errors in task and project associations, improving the overall system's reliability. |
+
+**SQL Code**
+
+```sql
+CREATE FUNCTION suspend_user_actions() RETURNS TRIGGER AS
+$BODY$
+BEGIN
+    -- Step 1: Archive projects where the user is the owner
+    UPDATE project
+    SET archived_status = TRUE
+    WHERE project_id IN (
+        SELECT project_id
+        FROM project_member
+        WHERE id = OLD.id  -- The suspended user
+    );
+
+    -- Step 2: Remove everyone else from their projects and unassign tasks
+    DELETE FROM project_member
+    WHERE project_id IN (
+        SELECT project_id
+        FROM project_member
+        WHERE id = OLD.id
+    ) AND id != OLD.id;  -- Remove all except the suspended user
+
+    UPDATE task
+    SET assigned_to = NULL
+    WHERE project_id IN (
+        SELECT project_id
+        FROM project_member
+        WHERE id = OLD.id
+    );
+
+    -- Step 3: Remove the user from other people's projects
+    DELETE FROM project_member
+    WHERE project_id IN (
+        SELECT project_id
+        FROM project_member
+        WHERE id != OLD.id  -- Other members' projects
+    ) AND id = OLD.id;  -- Remove the suspended user
+
+    -- Step 4: Unassign tasks in those projects assigned to the user
+    UPDATE task
+    SET assigned_to = NULL
+    WHERE project_id IN (
+        SELECT project_id
+        FROM project_member
+        WHERE id != OLD.id
+    ) AND assigned_to = OLD.email;  -- Unassign tasks assigned to the suspended user
+
+    RETURN NEW;
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER suspend_user_trigger
+BEFORE UPDATE ON authenticated_user
+FOR EACH ROW
+WHEN (OLD.suspended_status IS FALSE AND NEW.suspended_status IS TRUE)
+EXECUTE PROCEDURE suspend_user_actions();
+```
+
 ### 4. Transactions
 
 > Transactions needed to assure the integrity of the data.
