@@ -207,7 +207,7 @@ This artifact defines the physical structure of the database, including indexes,
 | **Type** | B-tree |
 | **Cardinality** | Medium |
 | **Clustering** | Yes |
-| **Justification** | Justification for the proposed index |
+| **Justification** | The task table will contain a large ammount of entries, with frequent filtering by project_id to retrieve tasks specific to a project. A clustered B-tree index on project_id improves performance for these queries as tasks within the same project are often accessed together. Update frequency is non existant and cardinality is medium so clustering is a good option. |
 
 **SQL code**
 ```sql
@@ -224,7 +224,7 @@ CLUSTER task USING idx_task_project;
 | **Type** | Hash |
 | **Cardinality** | High |
 | **Clustering** | No |
-| **Justification** | Justification for the proposed index |
+| **Justification** | The email attribute in authenticated_user is unique and frequently used for looking up users, such as during login. A hash index is well-suited for exact match queries, providing quick access to user records based on email. |
 
 **SQL code**
 ```sql
@@ -240,7 +240,7 @@ CREATE INDEX idx_user_email ON authenticated_user USING hash (email);
 | **Type** | B-tree |
 | **Cardinality** | Medium |
 | **Clustering** | No |
-| **Justification** | Justification for the proposed index |
+| **Justification** | The created_at field in notifications is used to sort or filter notifications by date, such as when retrieving recent notifications. A B-tree index optimizes date range queries, allowing for efficient retrieval of notifications based on creation date. |
 
 **SQL code** 
 ```sql
