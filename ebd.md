@@ -453,40 +453,6 @@ COMMIT;
 
 ### A.1. Database schema
 
-### 4. Transactions
-
-> Transactions needed to assure the integrity of the data.
-
-| Transaction | TRAN1 |
-|-------------|-------|
-| Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions. |
-| Isolation level | Serializable |
-
-**Complete SQL Code**
-
-```sql
-BEGIN TRANSACTION;
-
--- Set the isolation level for the transaction
-SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
-
--- Step 1: Loop through each table that needs to be updated
-DO $$ 
-DECLARE 
-    table_name TEXT;
-BEGIN
-    -- Update related tables to replace the deleted user's ID with 0
-    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
-    LOOP
-        -- Execute dynamic SQL to update the user ID in each table
-        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
-    END LOOP;
-END;
-$$;
-
-COMMIT;
-```
-
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
