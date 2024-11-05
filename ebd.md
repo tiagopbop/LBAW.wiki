@@ -443,6 +443,75 @@ $$;
 COMMIT;
 ```
 
+### 4. Transactions
+
+> Transactions needed to assure the integrity of the data.
+
+| Transaction | TRAN01 |
+|-------------|-------|
+| Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions |
+| Isolation level | Serializable |
+
+**Complete SQL Code**
+
+```sql
+BEGIN TRANSACTION;
+
+-- Set the isolation level for the transaction
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
+
+-- Step 1: Loop through each table that needs to be updated
+DO $$ 
+DECLARE 
+    table_name TEXT;
+BEGIN
+    -- Update related tables to replace the deleted user's ID with 0
+    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
+    LOOP
+        -- Execute dynamic SQL to update the user ID in each table
+        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
+    END LOOP;
+END;
+$$;
+
+COMMIT;
+```
+
+| Transaction | TRAN02 |
+|-------------|-------|
+| Justification | This transaction ensures that the deletion of a project is handled atomically, removing all related data across multiple tables to maintain data integrity. By using the SERIALIZABLE isolation level, it prevents race conditions and guarantees that all changes are applied consistently, avoiding orphaned records and ensuring a clean data state |
+| Isolation level | Serializable |
+
+**Complete SQL Code**
+
+```sql
+BEGIN TRANSACTION;
+
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+
+-- Step 1: Delete all tasks related to the project
+DELETE FROM task 
+WHERE project_id = $id;  -- Assuming $id is the project_id of the project being deleted
+
+-- Step 2: Delete all comments related to those tasks
+DELETE FROM task_comments 
+WHERE task_id IN (SELECT task_id FROM task WHERE project_id = $id);
+
+-- Step 3: Delete all posts associated with the project
+DELETE FROM post 
+WHERE project_id = $id;
+
+-- Step 4: Delete all replies associated with posts in the project
+DELETE FROM reply 
+WHERE post_id IN (SELECT post_id FROM post WHERE project_id = $id);
+
+-- Step 5: Finally, delete the project itself
+DELETE FROM project 
+WHERE project_id = $id;
+
+COMMIT;
+```
+
 ## Annex A. SQL Code
 
 > The database scripts are included in this annex to the EBD component.
