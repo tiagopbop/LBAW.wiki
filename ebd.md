@@ -164,8 +164,7 @@ Legend:
 | **NORMAL FORM** | BCNF |
 
 
-> If necessary, description of the changes necessary to convert the schema to BCNF.\
-> Justification of the BCNF.
+Since all the relations are already in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, it does not need to be further normalized.
 
 ---
 
