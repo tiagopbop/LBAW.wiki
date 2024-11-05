@@ -320,7 +320,7 @@ CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 
 ### A.1. Database schema
 
-```sql
+```postgresql
 ---------------------------------------------------------------
 
 DROP TABLE IF EXISTS user_task CASCADE;
@@ -462,7 +462,7 @@ CREATE TABLE user_task (
 
 ### A.2. Database population
 
-```sql
+```postgresql
 -- Populate authenticated_user table
 INSERT INTO authenticated_user (username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
 VALUES
