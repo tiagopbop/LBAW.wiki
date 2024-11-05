@@ -196,6 +196,8 @@ This artifact defines the physical structure of the database, including indexes,
 
 > Indices proposed to improve performance of the identified queries.
 
+-----------------------------------------------------------------------------------
+
 | **Index** | IDX01 |
 |-----------|-------|
 | **Relation** | task |
@@ -211,6 +213,8 @@ CREATE INDEX idx_task_project ON task USING btree (project_id);
 CLUSTER task USING idx_task_project;
 ```
 
+-----------------------------------------------------------------------------------
+
 | **Index** | IDX02 |
 |-----------|-------|
 | **Relation** | authenticated_user |
@@ -225,6 +229,8 @@ CLUSTER task USING idx_task_project;
 CREATE INDEX idx_user_email ON authenticated_user USING hash (email);
 ```
 
+-----------------------------------------------------------------------------------
+
 | **Index** | IDX03 |
 |-----------|-------|
 | **Relation** | notification |
@@ -238,6 +244,8 @@ CREATE INDEX idx_user_email ON authenticated_user USING hash (email);
 ```sql
 CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_at);
 ```
+
+-----------------------------------------------------------------------------------
 
 #### 2.2. Full-text Search Indices
 
