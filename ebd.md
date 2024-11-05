@@ -38,7 +38,7 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
-| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
+| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, check (**NN**)) |
 | R11 | task_not(_task_not_id(**PK**)_, notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(_invite_not_id(**PK**)_, notification_id-\>notifications, project_id-\>project) |
 | R13 | authenticated_user_notifications(_id-\>authenticated_user(**PK**)_, _notification_id-\>notifications(**PK**)_) |
@@ -136,7 +136,7 @@ Legend:
 |---------------|------------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, project_id) → checks |
+| FD0101 | (id, project_id) → check |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | Task_Not |
@@ -306,8 +306,9 @@ CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 CREATE FUNCTION update_task_timestamp() RETURNS TRIGGER AS
 $BODY$
 BEGIN
+    -- Set the updated_at field to the current timestamp when the task is modified
     NEW.updated_at := CURRENT_TIMESTAMP;
-    RETURN NEW;
+    RETURN NEW;  -- Return the modified row
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -327,12 +328,14 @@ EXECUTE PROCEDURE update_task_timestamp();
 ```sql
 CREATE FUNCTION replace_deleted_user_with_anonymous() RETURNS TRIGGER AS
 $BODY$
-DECLARE
+DECLARE  -- Declare a variable to hold the table name
     table_name TEXT;
 BEGIN
+    -- Loop through each table that needs to be updated
     FOREACH table_name IN ARRAY 
         ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
     LOOP
+        -- Execute dynamic SQL to update the id in each table to 0 for the deleted user
         EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
     END LOOP;
 
@@ -359,8 +362,9 @@ CREATE OR REPLACE FUNCTION delete_replies_on_post_deletion()
 RETURNS TRIGGER AS
 $BODY$
 BEGIN
+    -- Delete all replies associated with the post being deleted
     DELETE FROM reply WHERE post_id = OLD.post_id;
-    RETURN OLD;
+    RETURN OLD; 
 END
 $BODY$
 LANGUAGE plpgsql;
@@ -382,20 +386,22 @@ EXECUTE FUNCTION delete_replies_on_post_deletion();
 CREATE FUNCTION suspend_user_actions() RETURNS TRIGGER AS
 $BODY$
 BEGIN
+    -- Step 1: Archive projects where the user is the owner
     UPDATE project
     SET archived_status = TRUE
     WHERE project_id IN (
         SELECT project_id
         FROM project_member
-        WHERE id = OLD.id
+        WHERE id = OLD.id  -- The suspended user
     );
 
+    -- Step 2: Remove everyone else from their projects and unassign tasks
     DELETE FROM project_member
     WHERE project_id IN (
         SELECT project_id
         FROM project_member
         WHERE id = OLD.id
-    ) AND id != OLD.id;
+    ) AND id != OLD.id;  -- Remove all except the suspended user
 
     UPDATE task
     SET assigned_to = NULL
@@ -405,20 +411,22 @@ BEGIN
         WHERE id = OLD.id
     );
 
+    -- Step 3: Remove the user from other people's projects
     DELETE FROM project_member
     WHERE project_id IN (
         SELECT project_id
         FROM project_member
-        WHERE id != OLD.id
-    ) AND id = OLD.id;
+        WHERE id != OLD.id  -- Other members' projects
+    ) AND id = OLD.id;  -- Remove the suspended user
 
+    -- Step 4: Unassign tasks in those projects assigned to the user
     UPDATE task
     SET assigned_to = NULL
     WHERE project_id IN (
         SELECT project_id
         FROM project_member
         WHERE id != OLD.id
-    ) AND assigned_to = OLD.email;
+    ) AND assigned_to = OLD.email;  -- Unassign tasks assigned to the suspended user
 
     RETURN NEW;
 END
@@ -431,6 +439,28 @@ FOR EACH ROW
 WHEN (OLD.suspended_status IS FALSE AND NEW.suspended_status IS TRUE)
 EXECUTE PROCEDURE suspend_user_actions();
 ```
+
+### 4. Transactions
+
+> Transactions needed to assure the integrity of the data.
+
+| SQL Reference | Transaction Name |
+|---------------|------------------|
+| Justification | Justification for the transaction. |
+| Isolation level | Isolation level of the transaction. |
+| `Complete SQL Code` |  |
+
+## Annex A. SQL Code
+
+> The database scripts are included in this annex to the EBD component.
+>
+> The database creation script and the population script should be presented as separate elements. The creation script includes the code necessary to build (and rebuild) the database. The population script includes an amount of tuples suitable for testing and with plausible values for the fields of the database.
+>
+> The complete code of each script must be included in the group's git repository and links added here.
+
+### A.1. Database schema
+
+```sql
 
 ### 4. Transactions
 
@@ -471,13 +501,13 @@ DROP TABLE IF EXISTS admin CASCADE;
 DROP TABLE IF EXISTS authenticated_user CASCADE;
 
 DROP TYPE IF EXISTS priority;
-DROP TYPE IF EXISTS "role";
+DROP TYPE IF EXISTS role;
 DROP TYPE IF EXISTS status;
 
 ---------------------------------------------------------------
 
 CREATE TYPE priority AS ENUM ('High', 'Medium', 'Low');
-CREATE TYPE "role" AS ENUM ('Project member', 'Project manager', 'Project owner');
+CREATE TYPE role AS ENUM ('Project member', 'Project manager', 'Project owner');
 CREATE TYPE status AS ENUM ('Ongoing', 'On-hold', 'Finished');
 
 ---------------------------------------------------------------
@@ -520,13 +550,13 @@ CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
     task_name VARCHAR(255) NOT NULL,
-    status status NOT NULL,
+    TYPE status NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
     assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
     due_date DATE CHECK (due_date > created_at),
-    priority priority DEFAULT 'Medium' NOT NULL,
+    TYPE priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    updated_at DATE
+    updated_at DATE,
 );
 
 CREATE TABLE task_comments (
@@ -540,7 +570,7 @@ CREATE TABLE task_comments (
 CREATE TABLE project_member (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    "role" "role" DEFAULT 'Project member' NOT NULL,
+    TYPE role DEFAULT 'Project member' NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
@@ -563,7 +593,7 @@ CREATE TABLE reply (
 CREATE TABLE favourited (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    checks BOOLEAN NOT NULL,
+    check BOOLEAN NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
