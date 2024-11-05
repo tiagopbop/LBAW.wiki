@@ -26,7 +26,7 @@ This artifact contains the specification of the actors and their user stories, s
 
 > Diagram identifying actors and their relationships.
 
-![actors.png](uploads/36c57609fd71cddcfbb397bff52703a9/actors.png){width="618" height="525"}
+![image](uploads/9547b2ba326280e594edb03c43ce2191/image.png){width=280 height=412}
 
 > ManageMe actors.
 
