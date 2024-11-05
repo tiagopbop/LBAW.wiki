@@ -336,7 +336,7 @@ BEGIN
         EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
     END LOOP;
 
-    RETURN OLD;  -- Return the old record for deletion
+    RETURN OLD;
 END
 $BODY$
 LANGUAGE plpgsql;
