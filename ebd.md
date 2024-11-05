@@ -300,12 +300,7 @@ CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 | **Description** | Automatically assigns a timestamp when a task is modified |
 | **Justification** | This trigger ensures that the `updated_at` timestamp for each task is automatically refreshed to the current time whenever the task is updated. By maintaining an accurate record of when each task was last modified, the system enhances traceability and accountability, allowing users and administrators to track changes effectively and improve overall project management |
 
-<table>
-<tr>
-<th>SQL Code</th>
-</tr>
-<tr>
-<td>
+**SQL Code**
 
 ```sql
 CREATE FUNCTION update_task_timestamp() RETURNS TRIGGER AS
@@ -322,9 +317,35 @@ BEFORE UPDATE ON task
 FOR EACH ROW
 EXECUTE PROCEDURE update_task_timestamp();
 ```
-</td>
-</tr>
-</table>
+
+| **Trigger** | TRIGGER02 |
+|-------------|-----------|
+| **Description** | Replacing deleted authenticated user with default anonymous account |
+| **Justification** | This trigger ensures data integrity by maintaining relationships across various tables when a user is deleted. By replacing the user ID with a default anonymous identifier, we prevent orphaned records and ensure that related data remains consistent, allowing the application to continue functioning properly without losing historical references |
+
+**SQL Code**
+```sql
+CREATE FUNCTION replace_deleted_user_with_anonymous() RETURNS TRIGGER AS
+$BODY$
+DECLARE
+    table_name TEXT;
+BEGIN
+    FOREACH table_name IN ARRAY 
+        ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
+    LOOP
+        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
+    END LOOP;
+
+    RETURN OLD;  -- Return the old record for deletion
+END
+$BODY$
+LANGUAGE plpgsql;
+
+CREATE TRIGGER replace_user_on_delete
+    BEFORE DELETE ON authenticated_user
+    FOR EACH ROW
+    EXECUTE PROCEDURE replace_deleted_user_with_anonymous();
+```
 
 ### 4. Transactions
 
