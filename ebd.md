@@ -156,7 +156,7 @@ Legend:
 
 ## A6: Indexes, triggers, transactions and database population
 
-> Brief presentation of the artifact goals.
+This artifact defines the physical structure of the database, including indexes, triggers, transactions, and data population, to guarantee integrity and performance.
 
 ### 1. Database Workload
 
