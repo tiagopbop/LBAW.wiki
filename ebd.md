@@ -32,7 +32,7 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pb, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id-\>authenticated_user_notifications) |
-| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**), updated_at) |
+| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
 | R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date\>created_at), updated_at) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)\<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
@@ -94,7 +94,7 @@ Legend:
 |---------------|---------|
 | **Keys** | { project_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | project_id → {id, availability, project_creation_date, archived_status, updated_at} |
+| FD0101 | project_id → {id, availability, project_creation_date, archived_status} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R05** | Task |
@@ -325,6 +325,7 @@ EXECUTE PROCEDURE update_task_timestamp();
 | **Justification** | This trigger ensures data integrity by maintaining relationships across various tables when a user is deleted. By replacing the user ID with a default anonymous identifier, we prevent orphaned records and ensure that related data remains consistent, allowing the application to continue functioning properly without losing historical references |
 
 **SQL Code**
+
 ```sql
 CREATE FUNCTION replace_deleted_user_with_anonymous() RETURNS TRIGGER AS
 $BODY$
@@ -459,8 +460,6 @@ EXECUTE PROCEDURE suspend_user_actions();
 > The complete code of each script must be included in the group's git repository and links added here.
 
 ### A.1. Database schema
-
-```sql
 
 ### 4. Transactions
 
@@ -620,7 +619,7 @@ CREATE TABLE user_task (
     task_id INT REFERENCES task(task_id) ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (id, task_id)
 );
-```
+````
 
 ### A.2. Database population
 
