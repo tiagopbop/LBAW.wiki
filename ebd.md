@@ -386,23 +386,23 @@ CREATE TABLE authenticated_user_notifications (
 ```sql
 -- Populate authenticated_user table
 INSERT INTO authenticated_user (username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
-VALUES 
-('john_doe', 'john@example.com', 'password123', '2024-01-01', FALSE, 'profile1.jpg', 'he/him', 'Project manager with 5 years experience', 'USA'),
-('jane_smith', 'jane@example.com', 'password456', '2024-01-02', FALSE, 'profile2.jpg', 'she/her', 'Frontend developer', 'Canada'),
-('alex_jones', 'alex@example.com', 'password789', '2024-01-03', TRUE, 'profile3.jpg', 'they/them', 'Backend engineer and tech enthusiast', 'UK');
+VALUES
+    ('john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
+    ('jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
+    ('alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
 
 -- Populate admin table
 INSERT INTO admin (admin_tag, admin_username, password)
-VALUES 
-('super_admin', 'admin1', 'adminpass1'),
-('content_admin', 'admin2', 'adminpass2');
+VALUES
+    ('admin01', 'admin_john', 'adminpass1'),
+    ('admin02', 'admin_jane', 'adminpass2');
 
 -- Populate notifications table
-INSERT INTO notifications (title, content, email)
-VALUES 
-('Welcome', 'Welcome to our project management tool!', 'john@example.com'),
-('New Task Assigned', 'You have been assigned a new task', 'jane@example.com'),
-('Account Suspended', 'Your account has been temporarily suspended', 'alex@example.com');
+INSERT INTO notifications (title, content, created_at)
+VALUES
+    ('Project Update', 'New changes have been made to your project.', CURRENT_DATE),
+    ('Task Assignment', 'You have been assigned a new task.', CURRENT_DATE),
+    ('Reminder', 'Your task deadline is approaching.', CURRENT_DATE);
 
 ...
 ```
