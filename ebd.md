@@ -30,7 +30,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 | R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pb, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) |
-| R04 | project(_project_id(**PK**)_,id-\>authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
+| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
 | R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date>created_at), updated_at(**DF Today**)) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
