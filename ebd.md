@@ -31,7 +31,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 | R02 | admin(admin_id(PK) , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(notification_id (PK), title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF TODAY**) |
 | R04 | project(project_id(PK),id-\>authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
-| R05 | task(task_id(PK), project_id-\>project, task_name (**NN**),status, details (**NN CH**) length(details)\<500, assigned_to-\>authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at, progress) |
+| R05 | task(task_id(PK), project_id-\>project, task_name (**NN**),status, details (**NN CH**) length(details)\<500, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at) |
 | R06 | task_comments(comment_id(PK), id-\>authenticated_user, task_id-\>task, comment (**NN**), created_at (**NN DF TODAY**)) |
 | R07 | project_member(id-\>authenticated_user, project_id-\>project, role **NN DF ROLE** ) |
 | R08 | post(post_id(PK), project_id-\>project,id-\>authenticated_user), content (**NN**), post_creation (**NN DF Today**)) |
@@ -57,6 +57,7 @@ Legend:
 |-------------|----------------------|
 | Today | DATE DEFAULT CURRENT_DATE |
 | Priority | ENUM ('High', 'Medium', 'Low') |
+| Status | ENUM ('Ongoing', 'On-Hold', 'Finished') |
 | Role | ENUM ('Project member', 'Project manager', 'Project owner') |
 
 ### 3. Schema validation
@@ -98,7 +99,7 @@ Legend:
 |---------------|------|
 | **Keys** | { project_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | project_id → {task_id, task_name, status, details, due_date,priority, created_at, updated_at, progress } |
+| FD0101 | project_id → {task_id, task_name, status, details, due_date,priority, created_at, updated_at} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R06** | Task_Comments |
