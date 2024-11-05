@@ -277,6 +277,7 @@ CREATE TABLE authenticated_user (
     email VARCHAR(255) UNIQUE NOT NULL,
     password VARCHAR(255) NOT NULL,
     user_creation_date DATE NOT NULL,
+    created_at DATE DEFAULT CURRENT_DATE NOT NULL,
     suspended_status BOOLEAN,
     pb VARCHAR(255),
     pronouns VARCHAR(50),
@@ -295,7 +296,8 @@ CREATE TABLE notifications (
     notification_id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
-    email VARCHAR(255) REFERENCES authenticated_user(email)
+    email VARCHAR(255) REFERENCES authenticated_user(email),
+    created_at DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE project (
@@ -310,14 +312,15 @@ CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
     task_name VARCHAR(255) NOT NULL,
-    status BOOLEAN,
+    status BOOLEAN NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
     assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
     due_date DATE,
-    priority INT DEFAULT 0 NOT NULL,
+    priority Priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
     updated_at DATE,
-    progress BOOLEAN
+    progress BOOLEAN,
+    CHECK (due_date > created_at)
 );
 
 CREATE TABLE task_comments (
@@ -331,21 +334,24 @@ CREATE TABLE task_comments (
 CREATE TABLE project_member (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    role INT CHECK (role >= 0 AND role <= 3) NOT NULL,
+    role Role NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
 CREATE TABLE post (
     post_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
-    content TEXT NOT NULL,
+    id INT REFERENCES authenticated_user(id),
+    content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
     post_creation DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE reply (
     reply_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
-    content TEXT NOT NULL,
+    post_id INT REFERENCES post(post_id),
+    id INT REFERENCES authenticated_user(id),
+    content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
     reply_creation DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
@@ -366,6 +372,12 @@ CREATE TABLE invite_not (
     invite_not_id SERIAL PRIMARY KEY,
     notification_id INT REFERENCES notifications(notification_id),
     project_id INT REFERENCES project(project_id)
+);
+
+CREATE TABLE authenticated_user_notifications (
+    id INTEGER NOT NULL REFERENCES authenticated_user(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    notification_id INTEGER NOT NULL REFERENCES notifications(notification_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    PRIMARY KEY (id, notification_id)
 );
 ```
 
