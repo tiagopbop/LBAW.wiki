@@ -323,6 +323,7 @@ CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
 ```sql
 ---------------------------------------------------------------
 
+DROP TABLE IF EXISTS user_task CASCADE;
 DROP TABLE IF EXISTS authenticated_user_notifications CASCADE;
 DROP TABLE IF EXISTS invite_not CASCADE;
 DROP TABLE IF EXISTS task_not CASCADE;
@@ -450,6 +451,12 @@ CREATE TABLE authenticated_user_notifications (
     id INTEGER NOT NULL REFERENCES authenticated_user(id) ON UPDATE CASCADE ON DELETE CASCADE,
     notification_id INTEGER NOT NULL REFERENCES notifications(notification_id) ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (id, notification_id)
+);
+
+CREATE TABLE user_task (
+    id INT REFERENCES authenticated_user(id) ON UPDATE CASCADE ON DELETE CASCADE,
+    task_id INT REFERENCES task(task_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    PRIMARY KEY (id, task_id)
 );
 ```
 
