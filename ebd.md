@@ -31,7 +31,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 | R02 | admin(_admin_id(PK)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(_notification_id (PK)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) |
 | R04 | project(_project_id(PK)_,id-\>authenticated_user, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
-| R05 | task(_task_id(PK)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, assigned_to-\>authenticated_user.email, due_date, priority(**NN DF Priority**), created_at(**NN DF Today**) , updated_at(**DF Today**)) |
+| R05 | task(_task_id(PK)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date>created_at), updated_at(**DF Today**)) |
 | R06 | task_comments(_comment_id(PK)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(id-\>authenticated_user, project_id-\>project, role (**NN DF Role** )) |
 | R08 | post(_post_id(PK)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
@@ -58,6 +58,7 @@ Legend:
 |-------------|----------------------|
 | Today | DATE DEFAULT CURRENT_DATE |
 | Priority | ENUM ('High', 'Medium', 'Low') |
+| Status | ENUM ('Ongoing', 'On-hold', 'Finished') |
 | Role | ENUM ('Project member', 'Project manager', 'Project owner') |
 
 ### 3. Schema validation
