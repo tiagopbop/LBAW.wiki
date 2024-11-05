@@ -32,13 +32,13 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pb, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
 | R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id-\>authenticated_user_notifications) |
-| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)) |
+| R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)), project_title (**NN**), project_description (**CH** length(project_description )\<500) |
 | R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date\>created_at), updated_at) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)\<500 , created_at (**NN DF Today**)) |
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
-| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, check (**NN**)) |
+| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
 | R11 | task_not(_task_not_id(**PK**)_, notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(_invite_not_id(**PK**)_, notification_id-\>notifications, project_id-\>project) |
 | R13 | authenticated_user_notifications(_id-\>authenticated_user(**PK**)_, _notification_id-\>notifications(**PK**)_) |
@@ -94,7 +94,7 @@ Legend:
 |---------------|---------|
 | **Keys** | { project_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | project_id → {id, availability, project_creation_date, archived_status} |
+| FD0101 | project_id → {id, availability, project_creation_date, archived_status, project_title, project_description} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R05** | Task |
@@ -136,7 +136,7 @@ Legend:
 |---------------|------------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, project_id) → check |
+| FD0101 | (id, project_id) → checks |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | Task_Not |
@@ -559,7 +559,11 @@ CREATE TABLE project (
     project_id SERIAL PRIMARY KEY,
     availability BOOLEAN NOT NULL,
     project_creation_date DATE DEFAULT CURRENT_DATE NOT NULL,
-    archived_status BOOLEAN NOT NULL
+    archived_status BOOLEAN NOT NULL,
+    updated_at DATE,
+    project_title VARCHAR(50) NOT NULL,
+    project_description TEXT CHECK (LENGTH(project_description) < 500)
+
 );
 
 CREATE TABLE task (
@@ -572,7 +576,7 @@ CREATE TABLE task (
     due_date DATE CHECK (due_date > created_at),
     TYPE priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    updated_at DATE,
+    updated_at DATE
 );
 
 CREATE TABLE task_comments (
@@ -609,7 +613,7 @@ CREATE TABLE reply (
 CREATE TABLE favourited (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    check BOOLEAN NOT NULL,
+    checks BOOLEAN NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
@@ -642,11 +646,11 @@ CREATE TABLE user_task (
 
 ```sql
 -- Populate authenticated_user table
-INSERT INTO authenticated_user (username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
+INSERT INTO authenticated_user (id, username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
 VALUES
-    ('john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
-    ('jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
-    ('alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
+    (1,'john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
+    (2,'jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
+    (3,'alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
 
 -- Populate admin table
 INSERT INTO admin (admin_tag, admin_username, password)
