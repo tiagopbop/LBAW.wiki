@@ -38,7 +38,7 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
-| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, check (**NN**)) |
+| R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
 | R11 | task_not(_task_not_id(**PK**)_, notification_id-\>notifications, task_id-\>task) |
 | R12 | invite_not(_invite_not_id(**PK**)_, notification_id-\>notifications, project_id-\>project) |
 | R13 | authenticated_user_notifications(_id-\>authenticated_user(**PK**)_, _notification_id-\>notifications(**PK**)_) |
@@ -136,7 +136,7 @@ Legend:
 |---------------|------------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, project_id) → check |
+| FD0101 | (id, project_id) → checks |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R11** | Task_Not |
@@ -526,7 +526,7 @@ CREATE TABLE task (
     due_date DATE CHECK (due_date > created_at),
     priority priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
-    updated_at DATE,
+    updated_at DATE
 );
 
 CREATE TABLE task_comments (
@@ -563,7 +563,7 @@ CREATE TABLE reply (
 CREATE TABLE favourited (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    check BOOLEAN NOT NULL,
+    checks BOOLEAN NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
