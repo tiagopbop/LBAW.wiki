@@ -558,11 +558,11 @@ CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
     project_id INT REFERENCES project(project_id),
     task_name VARCHAR(255) NOT NULL,
-    TYPE status NOT NULL,
+    status status NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
     assigned_to VARCHAR(255) REFERENCES authenticated_user(email),
     due_date DATE CHECK (due_date > created_at),
-    TYPE priority DEFAULT 'Medium' NOT NULL,
+    priority priority DEFAULT 'Medium' NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL,
     updated_at DATE
 );
@@ -578,7 +578,7 @@ CREATE TABLE task_comments (
 CREATE TABLE project_member (
     id INT REFERENCES authenticated_user(id),
     project_id INT REFERENCES project(project_id),
-    TYPE role DEFAULT 'Project member' NOT NULL,
+    "role" "role" DEFAULT 'Project member' NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
@@ -628,6 +628,7 @@ CREATE TABLE user_task (
     task_id INT REFERENCES task(task_id) ON UPDATE CASCADE ON DELETE CASCADE,
     PRIMARY KEY (id, task_id)
 );
+
 ```
 
 ### A.2. Database population
