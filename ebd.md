@@ -254,6 +254,23 @@ This artifact defines the physical structure of the database, including indexes,
 ```
 ---------------------------------------------------------------
 
+DROP TABLE IF EXISTS invite_not CASCADE;
+DROP TABLE IF EXISTS task_not CASCADE;
+DROP TABLE IF EXISTS favourited CASCADE;
+DROP TABLE IF EXISTS reply CASCADE;
+DROP TABLE IF EXISTS post CASCADE;
+DROP TABLE IF EXISTS project_member CASCADE;
+DROP TABLE IF EXISTS task_comments CASCADE;
+DROP TABLE IF EXISTS task CASCADE;
+DROP TABLE IF EXISTS project CASCADE;
+DROP TABLE IF EXISTS notifications CASCADE;
+DROP TABLE IF EXISTS admin CASCADE;
+DROP TABLE IF EXISTS authenticated_user CASCADE;
+
+DROP TYPE IF EXISTS media;
+
+---------------------------------------------------------------
+
 CREATE TYPE media AS ENUM ('Today', 'Priority', 'Role');
 
 ---------------------------------------------------------------
