@@ -186,7 +186,7 @@ This artifact defines the physical structure of the database, including indexes,
 | R10 | favorited | 10k | 5 / day |
 | R11 | task_not | 50k | 50 / day |
 | R12 | invite_not | 1k | 5 / day |
-| R13 | authenticated_user_notifications | 50k | 50 / day |
+| R13 | authenticated_user_notifications | 55k | 50 / day |
 
 ### 2. Proposed Indices
 
