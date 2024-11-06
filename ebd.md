@@ -447,29 +447,33 @@ BEGIN TRANSACTION;
 
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
--- Step 1: Delete all notifications associated with tasks in the project
-DELETE FROM task_not
-WHERE task_id IN (SELECT task_id FROM task WHERE project_id = $id);
+-- Remove project notifications
+DELETE FROM invite_not
+WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
 
--- Step 2: Delete all user-task associations related to the project tasks
-DELETE FROM user_task
-WHERE task_id IN (SELECT task_id FROM task WHERE project_id = $id);
+-- Remove project tasks
+DELETE FROM task
+WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
 
--- Step 3: Delete all tasks associated with the project
-DELETE FROM task 
-WHERE project_id = $id;
+-- Remove project comments
+DELETE FROM task_comments
+WHERE task_id IN (SELECT task_id FROM task WHERE project_id = OLD.id);
 
--- Step 4: Delete all posts associated with the project
-DELETE FROM post 
-WHERE project_id = $id;
+-- Remove project posts
+DELETE FROM post
+WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
 
--- Step 5: Remove all project members associated with the project
-DELETE FROM project_member 
-WHERE project_id = $id;
+-- Remove project replies
+DELETE FROM reply
+WHERE post_id IN (SELECT post_id FROM post WHERE project_id = OLD.id);
 
--- Step 6: Finally, delete the project itself
-DELETE FROM project 
-WHERE project_id = $id;
+-- Remove project members
+DELETE FROM project_member
+WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
+
+-- Finally, delete the projects themselves
+DELETE FROM project
+WHERE id = OLD.id;
 
 COMMIT;
 ```
