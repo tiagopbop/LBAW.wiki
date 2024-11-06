@@ -426,8 +426,8 @@ COMMIT;
 
 | Transaction | TRAN02 |
 |-------------|-------|
-| Description | Deletes a project along with all associated tasks, comments and posts |
-| Justification | This transaction ensures that the deletion of a project is handled atomically, removing all related data across multiple tables to maintain data integrity. By using the SERIALIZABLE isolation level, it prevents race conditions and guarantees that all changes are applied consistently, avoiding orphaned records and ensuring a clean data state. The replies will already be deleted from the post because of TRIGGER03 |
+| Description | Deletes a project along with all associated tasks, task notifications, posts and project members |
+| Justification | This transaction ensures that the deletion of a project is handled atomically, removing all related data across multiple tables to maintain data integrity. By using the SERIALIZABLE isolation level, it prevents race conditions and guarantees that all changes are applied consistently, avoiding orphaned records and ensuring a clean data state |
 | Isolation level | Serializable |
 
 **Complete SQL Code**
@@ -437,19 +437,27 @@ BEGIN TRANSACTION;
 
 SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
 
--- Step 1: Delete all tasks related to the project
-DELETE FROM task 
-WHERE project_id = $id;  -- Assuming $id is the project_id of the project being deleted
-
--- Step 2: Delete all comments related to those tasks
-DELETE FROM task_comments 
+-- Step 1: Delete all notifications associated with tasks in the project
+DELETE FROM task_not
 WHERE task_id IN (SELECT task_id FROM task WHERE project_id = $id);
 
--- Step 3: Delete all posts associated with the project
+-- Step 2: Delete all user-task associations related to the project tasks
+DELETE FROM user_task
+WHERE task_id IN (SELECT task_id FROM task WHERE project_id = $id);
+
+-- Step 3: Delete all tasks associated with the project
+DELETE FROM task 
+WHERE project_id = $id;
+
+-- Step 4: Delete all posts associated with the project
 DELETE FROM post 
 WHERE project_id = $id;
 
--- Step 5: Finally, delete the project itself
+-- Step 5: Remove all project members associated with the project
+DELETE FROM project_member 
+WHERE project_id = $id;
+
+-- Step 6: Finally, delete the project itself
 DELETE FROM project 
 WHERE project_id = $id;
 
