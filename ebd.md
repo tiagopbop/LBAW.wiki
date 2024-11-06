@@ -160,6 +160,13 @@ Legend:
 | FD0101 | (id, notification_id) → { } |
 | **NORMAL FORM** | BCNF |
 
+| **TABLE R14** | user_task|
+|---------------|---------------------------------|
+| **Keys** | { id, task_id } |
+| **Functional Dependencies:** |  |
+| FD0101 | (id, task_id) → { } |
+| **NORMAL FORM** | BCNF |
+
 Since all the relations are already in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, it does not need to be further normalized.
 
 ---
