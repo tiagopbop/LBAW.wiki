@@ -358,7 +358,7 @@ BEGIN
 END
 $BODY$
 LANGUAGE plpgsql;
--- Step 2: Create the trigger for task table to notify on task updates
+
 CREATE TRIGGER TRIGGER_TASK_UPDATE_NOTIFY
 AFTER UPDATE ON task
 FOR EACH ROW
@@ -393,7 +393,6 @@ END
 $BODY$
 LANGUAGE plpgsql;
 
--- Step 2: Create the trigger for user_task table to notify on task assignment
 CREATE TRIGGER TRIGGER_TASK_ASSIGN_NOTIFY
 AFTER INSERT ON user_task
 FOR EACH ROW
