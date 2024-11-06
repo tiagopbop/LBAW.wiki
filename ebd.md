@@ -328,7 +328,9 @@ EXECUTE PROCEDURE update_task_and_project_timestamp();
 |-------------------|---------------------------------------------------------------------|
 | **Description** | Sends a notification to all assigned users when a task is updated |
 | **Justification** | Keeps assigned users informed of any updates to their tasks |
+
 **SQL Code**
+
 ```sql
 -- Step 1: Create the function to notify users on task update
 CREATE FUNCTION notify_task_update() RETURNS TRIGGER AS $$
@@ -363,7 +365,9 @@ EXECUTE PROCEDURE notify_task_update();
 |-------------------|--------------------------------------------------------------------|
 | **Description** | Sends a notification when a user is assigned a new task |
 | **Justification** | Keeps users informed about tasks assigned to them |
+
 **SQL Code**
+
 ```sql
 -- Step 1: Create the function to notify user on task assignment
 CREATE FUNCTION notify_task_assignment() RETURNS TRIGGER AS $$
