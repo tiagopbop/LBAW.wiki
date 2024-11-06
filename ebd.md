@@ -270,14 +270,16 @@ ALTER TABLE project
 ADD COLUMN ts_vector_title_description TSVECTOR;
 
 -- Create a function to automatically update ts_vector_title_description
-CREATE FUNCTION update_ts_vector_project() RETURNS TRIGGER AS $$
+CREATE FUNCTION update_ts_vector_project() RETURNS TRIGGER AS
+$BODY$
 BEGIN
     NEW.ts_vector_title_description := 
         setweight(to_tsvector('english', NEW.project_title), 'A') ||
         setweight(to_tsvector('english', NEW.project_description), 'B');
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql;
+$BODY$
+LANGUAGE plpgsql;
 
 -- Create the trigger to call the function on insert or update
 CREATE TRIGGER ts_vector_update_project
@@ -333,7 +335,8 @@ EXECUTE PROCEDURE update_task_and_project_timestamp();
 
 ```sql
 -- Step 1: Create the function to notify users on task update
-CREATE FUNCTION notify_task_update() RETURNS TRIGGER AS $$
+CREATE FUNCTION notify_task_update() RETURNS TRIGGER AS
+$BODY$
 DECLARE
     notification_title VARCHAR(255) := 'Task Updated';
     notification_content TEXT := 'A task you are assigned to has been updated. Please review the latest changes.';
@@ -353,7 +356,8 @@ BEGIN
     END LOOP;
     RETURN NEW;
 END
-$$ LANGUAGE plpgsql;
+$BODY$
+LANGUAGE plpgsql;
 -- Step 2: Create the trigger for task table to notify on task updates
 CREATE TRIGGER TRIGGER_TASK_UPDATE_NOTIFY
 AFTER UPDATE ON task
@@ -370,7 +374,8 @@ EXECUTE PROCEDURE notify_task_update();
 
 ```sql
 -- Step 1: Create the function to notify user on task assignment
-CREATE FUNCTION notify_task_assignment() RETURNS TRIGGER AS $$
+CREATE FUNCTION notify_task_assignment() RETURNS TRIGGER AS
+$BODY$
 DECLARE
     notification_title VARCHAR(255) := 'New Task Assignment';
     notification_content TEXT := 'You have been assigned a new task. Please review and start working on it as soon as possible.';
@@ -385,7 +390,9 @@ BEGIN
     INSERT INTO authenticated_user_notifications (id, notification_id) VALUES (NEW.id, new_notification_id);
     RETURN NEW;
 END
-$$ LANGUAGE plpgsql;
+$BODY$
+LANGUAGE plpgsql;
+
 -- Step 2: Create the trigger for user_task table to notify on task assignment
 CREATE TRIGGER TRIGGER_TASK_ASSIGN_NOTIFY
 AFTER INSERT ON user_task
