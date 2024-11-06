@@ -29,13 +29,13 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 
 | Relation reference | Relation Compact Notation |
 |--------------------|---------------------------|
-| R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pb, pronouns, bio, country) |
+| R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pfp, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
-| R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) user_not_id-\>authenticated_user_notifications) |
+| R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) |
 | R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)), project_title (**NN**), project_description (**CH** length(project_description )\<500) |
 | R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date\>created_at), updated_at) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)\<500 , created_at (**NN DF Today**)) |
-| R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, role (**NN DF Role** )) |
+| R07 | project_member(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, "role" (**NN DF Role** )) |
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
 | R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
@@ -59,8 +59,8 @@ Legend:
 |-------------|----------------------|
 | Today | DATE DEFAULT CURRENT_DATE |
 | Priority | ENUM ('High', 'Medium', 'Low') |
-| Status | ENUM ('Ongoing', 'On-hold', 'Finished') |
-| Role | ENUM ('Project member', 'Project manager', 'Project owner') |
+| Status | ENUM ('ongoing', 'on-hold', 'finished') |
+| "Role" | ENUM ('Project member', 'Project manager', 'Project owner') |
 
 ### 3. Schema validation
 
@@ -70,9 +70,9 @@ Legend:
 |---------------|--------------------|
 | **Keys** | { id }, { email }, {username} |
 | **Functional Dependencies:** |  |
-| FD0101 | id → {username,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
-| FD0102 | email → {id,username,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
-| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pb, pronouns, bio, country} |
+| FD0101 | id → {username,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
+| FD0102 | email → {id,username,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
 
 | **TABLE R02** | Admin |
 |---------------|-------|
@@ -115,7 +115,7 @@ Legend:
 |---------------|----------------|
 | **Keys** | { id, project_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, project_id) → role |
+| FD0101 | (id, project_id) → "role" |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R08** | Post |
@@ -510,13 +510,13 @@ DROP TABLE IF EXISTS admin CASCADE;
 DROP TABLE IF EXISTS authenticated_user CASCADE;
 
 DROP TYPE IF EXISTS priority;
-DROP TYPE IF EXISTS role;
+DROP TYPE IF EXISTS "role";
 DROP TYPE IF EXISTS status;
 
 ---------------------------------------------------------------
 
 CREATE TYPE priority AS ENUM ('High', 'Medium', 'Low');
-CREATE TYPE role AS ENUM ('Project member', 'Project manager', 'Project owner');
+CREATE TYPE "role" AS ENUM ('Project member', 'Project manager', 'Project owner');
 CREATE TYPE status AS ENUM ('Ongoing', 'On-hold', 'Finished');
 
 ---------------------------------------------------------------
@@ -528,7 +528,7 @@ CREATE TABLE authenticated_user (
     password VARCHAR(255) NOT NULL,
     user_creation_date DATE DEFAULT CURRENT_DATE NOT NULL,
     suspended_status BOOLEAN NOT NULL,
-    pb VARCHAR(255),
+    pfp VARCHAR(255),
     pronouns VARCHAR(50),
     bio TEXT,
     country VARCHAR(100)
@@ -640,7 +640,7 @@ CREATE TABLE user_task (
 
 ```sql
 -- Populate authenticated_user table
-INSERT INTO authenticated_user (id, username, email, password, user_creation_date, suspended_status, pb, pronouns, bio, country)
+INSERT INTO authenticated_user (id, username, email, password, user_creation_date, suspended_status, pfp, pronouns, bio, country)
 VALUES
     (1,'john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
     (2,'jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
