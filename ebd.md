@@ -557,7 +557,7 @@ CREATE TABLE project (
 
 CREATE TABLE task (
     task_id SERIAL PRIMARY KEY,
-    project_id INT REFERENCES project(project_id),
+    project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE,
     task_name VARCHAR(255) NOT NULL,
     status status NOT NULL,
     details TEXT CHECK (LENGTH(details) < 500),
@@ -569,52 +569,52 @@ CREATE TABLE task (
 
 CREATE TABLE task_comments (
     comment_id SERIAL PRIMARY KEY,
-    id INT REFERENCES authenticated_user(id),
-    task_id INT REFERENCES task(task_id),
+    id INT REFERENCES authenticated_user(id)ON UPDATE CASCADE ON DELETE CASCADE,
+    task_id INT REFERENCES task(task_id)ON UPDATE CASCADE ON DELETE CASCADE,
     comment TEXT CHECK (LENGTH(comment) < 500) NOT NULL,
     created_at DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE project_member (
-    id INT REFERENCES authenticated_user(id),
-    project_id INT REFERENCES project(project_id),
+    id INT REFERENCES authenticated_user(id)ON UPDATE CASCADE ON DELETE CASCADE,
+    project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE,
     "role" "role" DEFAULT 'Project member' NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
 CREATE TABLE post (
     post_id SERIAL PRIMARY KEY,
-    project_id INT REFERENCES project(project_id),
-    id INT REFERENCES authenticated_user(id),
+    project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE,
+    id INT REFERENCES authenticated_user(id)ON UPDATE CASCADE ON DELETE CASCADE,
     content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
     post_creation DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE reply (
     reply_id SERIAL PRIMARY KEY,
-    id INT REFERENCES authenticated_user(id),
-    post_id INT REFERENCES post(post_id),
+    id INT REFERENCES authenticated_user(id)ON UPDATE CASCADE ON DELETE CASCADE,
+    post_id INT REFERENCES post(post_id) ON UPDATE CASCADE ON DELETE CASCADE,
     content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
     reply_creation DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
 CREATE TABLE favourited (
-    id INT REFERENCES authenticated_user(id),
-    project_id INT REFERENCES project(project_id),
+    id INT REFERENCES authenticated_user(id)ON UPDATE CASCADE ON DELETE CASCADE,
+    project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE,
     checks BOOLEAN NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
 CREATE TABLE task_not (
     task_not_id SERIAL PRIMARY KEY,
-    notification_id INT REFERENCES notifications(notification_id),
-    task_id INT REFERENCES task(task_id)
+    notification_id INT REFERENCES notifications(notification_id)ON UPDATE CASCADE ON DELETE CASCADE,
+    task_id INT REFERENCES task(task_id)ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE invite_not (
     invite_not_id SERIAL PRIMARY KEY,
-    notification_id INT REFERENCES notifications(notification_id),
-    project_id INT REFERENCES project(project_id)
+    notification_id INT REFERENCES notifications(notification_id)ON UPDATE CASCADE ON DELETE CASCADE,
+    project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE
 );
 
 CREATE TABLE authenticated_user_notifications (
