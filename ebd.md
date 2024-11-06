@@ -199,35 +199,34 @@ This artifact defines the physical structure of the database, including indexes,
 
 | **Index** | IDX01 |
 |-----------|-------|
-| **Relation** | task |
-| **Attribute** | project_id |
+| **Relation** | post |
+| **Attribute** | post_creation |
 | **Type** | B-tree |
 | **Cardinality** | Medium |
-| **Clustering** | Yes |
-| **Justification** | The task table will contain a large ammount of entries, with frequent filtering by project_id to retrieve tasks specific to a project. A clustered B-tree index on project_id improves performance for these queries as tasks within the same project are often accessed together. Update frequency is non existant and cardinality is medium so clustering is a good option. |
+| **Clustering** | No |
+| **Justification** | The post_creation field in the post table will be used to filter posts by their creation date. A B-tree index is well-suited for range queries and allows us to obtain results efficiently and even in chronological order. |
 
 **SQL code**
 
 ```sql
-CREATE INDEX idx_task_project ON task USING btree (project_id); 
-CLUSTER task USING idx_task_project;
+CREATE INDEX idx_post_creation_date ON post USING btree (post_creation);
 ```
 
 ---
 
 | **Index** | IDX02 |
 |-----------|-------|
-| **Relation** | authenticated_user |
-| **Attribute** | email |
-| **Type** | Hash |
-| **Cardinality** | High |
+| **Relation** | project |
+| **Attribute** | archived_status |
+| **Type** | B-tree |
+| **Cardinality** | Low |
 | **Clustering** | No |
-| **Justification** | The email attribute in authenticated_user is unique and frequently used for looking up users, such as during login. A hash index is well-suited for exact match queries, providing quick access to user records based on email. |
+| **Justification** | The archived_status field in the project table will be used to filter active projects from every project archived or not. A B-tree index optimizes queries that filter by this status, making it faster to search and obtain active projects. |
 
 **SQL code**
 
 ```sql
-CREATE INDEX idx_user_email ON authenticated_user USING hash (email);
+CREATE INDEX idx_project_archived_status ON project USING btree (archived_status);
 ```
 
 ---
