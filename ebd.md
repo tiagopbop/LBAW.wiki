@@ -325,93 +325,68 @@ EXECUTE PROCEDURE update_task_and_project_timestamp();
 ```
 
 | **Trigger** | TRIGGER02 |
-|-------------|-----------|
-| **Description** | Automatically removes all replies associated with a post upon its deletion. |
-| **Justification** | This trigger ensures that when a post is deleted, all related replies are also removed, maintaining data integrity and preventing orphaned records. By cascading the deletion of replies, the application avoids displaying empty or irrelevant content, thus enhancing the user experience and keeping the data structure clean and consistent. |
-
+|-------------------|---------------------------------------------------------------------|
+| **Description** | Sends a notification to all assigned users when a task is updated |
+| **Justification** | Keeps assigned users informed of any updates to their tasks |
 **SQL Code**
-
 ```sql
-CREATE OR REPLACE FUNCTION delete_replies_on_post_deletion()
-RETURNS TRIGGER AS
-$BODY$
+-- Step 1: Create the function to notify users on task update
+CREATE FUNCTION notify_task_update() RETURNS TRIGGER AS $$
+DECLARE
+    notification_title VARCHAR(255) := 'Task Updated';
+    notification_content TEXT := 'A task you are assigned to has been updated. Please review the latest changes.';
+    new_notification_id INT;
 BEGIN
-    -- Delete all replies associated with the post being deleted
-    DELETE FROM reply WHERE post_id = OLD.post_id;
-    RETURN OLD; 
+    -- Insert notification into notifications table
+    INSERT INTO notifications (title, content, created_at)
+    VALUES (notification_title, notification_content, CURRENT_DATE)
+    RETURNING notification_id INTO new_notification_id;
+    -- Loop through each user assigned to the task and send a notification
+    FOR user_row IN
+        SELECT id FROM user_task WHERE task_id = NEW.task_id
+    LOOP
+        -- Link the notification to the task and each user
+        INSERT INTO task_not (notification_id, task_id) VALUES (new_notification_id, NEW.task_id);
+        INSERT INTO authenticated_user_notifications (id, notification_id) VALUES (user_row.id, new_notification_id);
+    END LOOP;
+    RETURN NEW;
 END
-$BODY$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER post_delete_trigger
-AFTER DELETE ON post
+$$ LANGUAGE plpgsql;
+-- Step 2: Create the trigger for task table to notify on task updates
+CREATE TRIGGER TRIGGER_TASK_UPDATE_NOTIFY
+AFTER UPDATE ON task
 FOR EACH ROW
-EXECUTE FUNCTION delete_replies_on_post_deletion();
+EXECUTE PROCEDURE notify_task_update();
 ```
 
 | **Trigger** | TRIGGER03 |
-|-------------|-----------|
-| **Description** | Handles actions when a user is suspended, including archiving their projects, removing them from project memberships, and unassigning tasks. |
-| **Justification** | This trigger ensures that when a user is suspended, their associated projects are archived, and all references to the user within those projects (e.g., task assignments, project memberships) are appropriately removed. It maintains data integrity and ensures that the suspended user no longer has access or active participation in any projects, thus aligning with user status changes while preserving the project's state and task management. This helps prevent potential errors in task and project associations, improving the overall system's reliability. |
-
+|-------------------|--------------------------------------------------------------------|
+| **Description** | Sends a notification when a user is assigned a new task |
+| **Justification** | Keeps users informed about tasks assigned to them |
 **SQL Code**
-
 ```sql
-CREATE FUNCTION suspend_user_actions() RETURNS TRIGGER AS
-$BODY$
+-- Step 1: Create the function to notify user on task assignment
+CREATE FUNCTION notify_task_assignment() RETURNS TRIGGER AS $$
+DECLARE
+    notification_title VARCHAR(255) := 'New Task Assignment';
+    notification_content TEXT := 'You have been assigned a new task. Please review and start working on it as soon as possible.';
+    new_notification_id INT;
 BEGIN
-    -- Step 1: Archive projects where the user is the owner
-    UPDATE project
-    SET archived_status = TRUE
-    WHERE project_id IN (
-        SELECT project_id
-        FROM project_member
-        WHERE id = OLD.id  -- The suspended user
-    );
-
-    -- Step 2: Remove everyone else from their projects and unassign tasks
-    DELETE FROM project_member
-    WHERE project_id IN (
-        SELECT project_id
-        FROM project_member
-        WHERE id = OLD.id
-    ) AND id != OLD.id;  -- Remove all except the suspended user
-
-    UPDATE task
-    SET assigned_to = NULL
-    WHERE project_id IN (
-        SELECT project_id
-        FROM project_member
-        WHERE id = OLD.id
-    );
-
-    -- Step 3: Remove the user from other people's projects
-    DELETE FROM project_member
-    WHERE project_id IN (
-        SELECT project_id
-        FROM project_member
-        WHERE id != OLD.id  -- Other members' projects
-    ) AND id = OLD.id;  -- Remove the suspended user
-
-    -- Step 4: Unassign tasks in those projects assigned to the user
-    UPDATE task
-    SET assigned_to = NULL
-    WHERE project_id IN (
-        SELECT project_id
-        FROM project_member
-        WHERE id != OLD.id
-    ) AND assigned_to = OLD.email;  -- Unassign tasks assigned to the suspended user
-
+    -- Insert notification into notifications table
+    INSERT INTO notifications (title, content, created_at)
+    VALUES (notification_title, notification_content, CURRENT_DATE)
+    RETURNING notification_id INTO new_notification_id;
+    -- Link the notification to the task and user
+    INSERT INTO task_not (notification_id, task_id) VALUES (new_notification_id, NEW.task_id);
+    INSERT INTO authenticated_user_notifications (id, notification_id) VALUES (NEW.id, new_notification_id);
     RETURN NEW;
 END
-$BODY$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER suspend_user_trigger
-BEFORE UPDATE ON authenticated_user
+$$ LANGUAGE plpgsql;
+-- Step 2: Create the trigger for user_task table to notify on task assignment
+CREATE TRIGGER TRIGGER_TASK_ASSIGN_NOTIFY
+AFTER INSERT ON user_task
 FOR EACH ROW
-WHEN (OLD.suspended_status IS FALSE AND NEW.suspended_status IS TRUE)
-EXECUTE PROCEDURE suspend_user_actions();
+EXECUTE PROCEDURE notify_task_assignment();
 ```
 
 ### 4. Transactions
