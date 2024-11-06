@@ -189,11 +189,11 @@ This artifact defines the physical structure of the database, including indexes,
 | R13 | authenticated_user_notifications | 55k | 50 / day |
 | R14 | user_task | 12k | 120 / day |
 
-### 2. Proposed Indices
+### 2. Proposed Indexes
 
-#### 2.1. Performance Indices
+#### 2.1. Performance Indexes
 
-> Indices proposed to improve performance of the identified queries.
+> Indexes proposed to improve performance of the identified queries.
 
 ---
 
@@ -248,7 +248,7 @@ CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_
 
 ---
 
-#### 2.2. Full-text Search Indices
+#### 2.2. Full-text Search Indexes
 
 > The system being developed must provide full-text search features supported by PostgreSQL. Thus, it is necessary to specify the fields where full-text search will be available and the associated setup, namely all necessary configurations, indexes definitions and other relevant details.
 
@@ -256,36 +256,36 @@ CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_
 
 | **Index** | IDX01 |
 |-----------|-------|
-| **Relation** | task |
-| **Attribute** | task_name, details |
+| **Relation** | project |
+| **Attribute** | project_title, project_description |
 | **Type** | GIN |
 | **Clustering** | No |
-| **Justification** | To provide full-text search capabilities on tasks by name and details. This allows users to quickly find tasks based on keywords. The index type is GIN as it supports efficient full-text search. |
+| **Justification** | To provide full-text search capabilities on projects by title and description. This enables users to search for projects based on relevant keywords quickly. The GIN index type is used as it supports efficient full-text search. |
 
 **SQL code**
 
 ```sql
--- Add a column to task table to store computed ts_vectors for full-text search
-ALTER TABLE task
-ADD COLUMN ts_vector_name_details TSVECTOR;
+-- Add a column to the project table to store computed ts_vectors for full-text search
+ALTER TABLE project
+ADD COLUMN ts_vector_title_description TSVECTOR;
 
--- Create a function to automatically update ts_vector_name_details
-CREATE FUNCTION update_ts_vector_task() RETURNS TRIGGER AS $$
+-- Create a function to automatically update ts_vector_title_description
+CREATE FUNCTION update_ts_vector_project() RETURNS TRIGGER AS $$
 BEGIN
-    NEW.ts_vector_name_details := 
-        setweight(to_tsvector('english', NEW.task_name), 'A') ||
-        setweight(to_tsvector('english', NEW.details), 'B');
+    NEW.ts_vector_title_description := 
+        setweight(to_tsvector('english', NEW.project_title), 'A') ||
+        setweight(to_tsvector('english', NEW.project_description), 'B');
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
--- Create trigger to update ts_vector_name_details on insert and update
-CREATE TRIGGER trigger_update_ts_vector_task
-BEFORE INSERT OR UPDATE ON task
-FOR EACH ROW EXECUTE FUNCTION update_ts_vector_task();
+-- Create the trigger to call the function on insert or update
+CREATE TRIGGER ts_vector_update_project
+BEFORE INSERT OR UPDATE ON project
+FOR EACH ROW EXECUTE FUNCTION update_ts_vector_project();
 
--- Create GIN index on the computed ts_vector column
-CREATE INDEX idx_task_fulltext ON task USING gin(ts_vector_name_details);
+-- Create the GIN index for full-text search on the computed ts_vector column
+CREATE INDEX idx_project_title_description ON project USING GIN (ts_vector_title_description);
 ```
 
 ---
