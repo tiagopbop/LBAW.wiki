@@ -366,39 +366,39 @@ EXECUTE PROCEDURE notify_task_assignment();
 
 For both of the following transactions, the following function for deleting a project is needed:
 ```sql
-BEGIN TRANSACTION;
-
--- Set the isolation level for the transaction
-SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
-
--- Step 1: Loop through each table that needs to be updated
-DO $$ 
-DECLARE 
-    table_name TEXT;
-    project_id INT;
+CREATE OR REPLACE FUNCTION delete_project(project_id INT) RETURNS VOID AS
+$BODY$
 BEGIN
-    -- Update related tables to replace the deleted user's ID with 0
-    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
-    LOOP
-        -- Execute dynamic SQL to update the user ID in each table
-        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
-    END LOOP;
-    
-    -- Step 2: Remove the user from all projects they are part of
-    DELETE FROM project_member WHERE id = OLD.id;
+    -- Remove project notifications
+    DELETE FROM invite_not
+    WHERE project_id = project_id;
 
-    -- Step 3: Loop through the user's projects and delete them
-    FOR project_id IN
-        SELECT project_id FROM project_member WHERE id = OLD.id
-    LOOP
-        -- Call the project deletion function
-        PERFORM delete_project(project_id);
-    END LOOP;
+    -- Remove project tasks
+    DELETE FROM task
+    WHERE project_id = project_id;
 
+    -- Remove project comments
+    DELETE FROM task_comments
+    WHERE task_id IN (SELECT task_id FROM task WHERE project_id = project_id);
+
+    -- Remove project posts
+    DELETE FROM post
+    WHERE project_id = project_id;
+
+    -- Remove project replies
+    DELETE FROM reply
+    WHERE post_id IN (SELECT post_id FROM post WHERE project_id = project_id);
+
+    -- Remove project members
+    DELETE FROM project_member
+    WHERE project_id = project_id;
+
+    -- Finally, delete the project
+    DELETE FROM project
+    WHERE project_id = project_id;
 END;
-$$;
-
-COMMIT;
+$BODY$
+LANGUAGE plpgsql;
 ```
 
 | Transaction | TRAN01 |
