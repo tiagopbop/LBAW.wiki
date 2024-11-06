@@ -327,45 +327,6 @@ EXECUTE PROCEDURE update_task_and_project_timestamp();
 ```
 
 | **Trigger** | TRIGGER02 |
-|-------------------|---------------------------------------------------------------------|
-| **Description** | Sends a notification to all assigned users when a task is updated |
-| **Justification** | Keeps assigned users informed of any updates to their tasks |
-
-**SQL Code**
-
-```sql
--- Step 1: Create the function to notify users on task update
-CREATE FUNCTION notify_task_update() RETURNS TRIGGER AS
-$BODY$
-DECLARE
-    notification_title VARCHAR(255) := 'Task Updated';
-    notification_content TEXT := 'A task you are assigned to has been updated. Please review the latest changes.';
-    new_notification_id INT;
-BEGIN
-    -- Insert notification into notifications table
-    INSERT INTO notifications (title, content, created_at)
-    VALUES (notification_title, notification_content, CURRENT_DATE)
-    RETURNING notification_id INTO new_notification_id;
-    -- Loop through each user assigned to the task and send a notification
-    FOR user_row IN
-        SELECT id FROM user_task WHERE task_id = NEW.task_id
-    LOOP
-        -- Link the notification to the task and each user
-        INSERT INTO task_not (notification_id, task_id) VALUES (new_notification_id, NEW.task_id);
-        INSERT INTO authenticated_user_notifications (id, notification_id) VALUES (user_row.id, new_notification_id);
-    END LOOP;
-    RETURN NEW;
-END
-$BODY$
-LANGUAGE plpgsql;
-
-CREATE TRIGGER TRIGGER_TASK_UPDATE_NOTIFY
-AFTER UPDATE ON task
-FOR EACH ROW
-EXECUTE PROCEDURE notify_task_update();
-```
-
-| **Trigger** | TRIGGER03 |
 |-------------------|--------------------------------------------------------------------|
 | **Description** | Sends a notification when a user is assigned a new task |
 | **Justification** | Keeps users informed about tasks assigned to them |
@@ -403,10 +364,47 @@ EXECUTE PROCEDURE notify_task_assignment();
 
 > Transactions needed to assure the integrity of the data.
 
+For both of the following transactions, the following function for deleting a project is needed:
+```sql
+BEGIN TRANSACTION;
+
+-- Set the isolation level for the transaction
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
+
+-- Step 1: Loop through each table that needs to be updated
+DO $$ 
+DECLARE 
+    table_name TEXT;
+    project_id INT;
+BEGIN
+    -- Update related tables to replace the deleted user's ID with 0
+    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
+    LOOP
+        -- Execute dynamic SQL to update the user ID in each table
+        EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
+    END LOOP;
+    
+    -- Step 2: Remove the user from all projects they are part of
+    DELETE FROM project_member WHERE id = OLD.id;
+
+    -- Step 3: Loop through the user's projects and delete them
+    FOR project_id IN
+        SELECT project_id FROM project_member WHERE id = OLD.id
+    LOOP
+        -- Call the project deletion function
+        PERFORM delete_project(project_id);
+    END LOOP;
+
+END;
+$$;
+
+COMMIT;
+```
+
 | Transaction | TRAN01 |
 |-------------|-------|
-| Description | This transaction ensures that whenever a user is deleted, their id is replaced by 0 in multiple related tables. The user’s ID is updated to an anonymous or default value (e.g., 0) to maintain data integrity and prevent orphaned records |
-| Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions |
+| Description | Replaces a deleted user's ID with 0 (Anonymous) in related tables and removes their projects |
+| Justification | This transaction ensures that when an authenticated user is deleted, their related records are updated consistently across all relevant tables by setting their ID to a default value, also deletes their projects and removes them from projects they were part of. It maintains data integrity by using an atomic operation, ensuring all changes are applied together or not at all, and prevents orphaned records. The `SERIALIZABLE` isolation level ensures the process is free from race conditions |
 | Isolation level | Serializable |
 
 **Complete SQL Code**
@@ -421,6 +419,7 @@ SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
 DO $$ 
 DECLARE 
     table_name TEXT;
+    project_id INT;
 BEGIN
     -- Update related tables to replace the deleted user's ID with 0
     FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
@@ -428,6 +427,18 @@ BEGIN
         -- Execute dynamic SQL to update the user ID in each table
         EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
     END LOOP;
+    
+    -- Step 2: Remove the user from all projects they are part of
+    DELETE FROM project_member WHERE id = OLD.id;
+
+    -- Step 3: Loop through the user's projects and delete them
+    FOR project_id IN
+        SELECT project_id FROM project_member WHERE id = OLD.id
+    LOOP
+        -- Call the project deletion function
+        PERFORM delete_project(project_id);
+    END LOOP;
+
 END;
 $$;
 
@@ -445,35 +456,23 @@ COMMIT;
 ```sql
 BEGIN TRANSACTION;
 
-SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+-- Set the isolation level for the transaction
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE READ WRITE;
 
--- Remove project notifications
-DELETE FROM invite_not
-WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
-
--- Remove project tasks
-DELETE FROM task
-WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
-
--- Remove project comments
-DELETE FROM task_comments
-WHERE task_id IN (SELECT task_id FROM task WHERE project_id = OLD.id);
-
--- Remove project posts
-DELETE FROM post
-WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
-
--- Remove project replies
-DELETE FROM reply
-WHERE post_id IN (SELECT post_id FROM post WHERE project_id = OLD.id);
-
--- Remove project members
-DELETE FROM project_member
-WHERE project_id IN (SELECT project_id FROM project WHERE id = OLD.id);
-
--- Finally, delete the projects themselves
-DELETE FROM project
-WHERE id = OLD.id;
+-- Step 1: Loop through each project and delete its associated data using the delete_project function
+DO $$ 
+DECLARE 
+    project_id INT;
+BEGIN
+    -- Loop through all projects to delete them
+    FOR project_id IN 
+        SELECT project_id FROM project
+    LOOP
+        -- Call the delete_project function for each project
+        PERFORM delete_project(project_id);
+    END LOOP;
+END;
+$$;
 
 COMMIT;
 ```
