@@ -4,15 +4,30 @@
 
 ## A7: Web Resources Specification
 
-> Brief presentation of the artifact's goals.
+> This document outlines the architecture of the web application to be developed, detailing the resource catalog, the attributes of each resource, and the structure of JSON responses. It follows the OpenAPI specification and is written in YAML format.
 
 ### 1. Overview
 
-> Identify and overview the modules that will be part of the application.
+> This section provides an overview of the entire web application to be implemented, identifying and briefly describing the modules. The web resources included in the vertical prototype are specified in detail within the individual documentation for each module in the OpenAPI specification.
+
+|----|----|
+|M01: | hehe |
+|M02: | hehe |
+|M03: | hehe |
+|M04: | hehe |
+|M05: | hehe |
+
 
 ### 2. Permissions
 
-> Define the permissions used by each module, necessary to access its data and features.
+> This section defines the permissions used by each module, necessary to access its data and features.
+|----|----|----|
+|**PUB** | Public | User without privileges|
+|**USR** | Authenticated_User | Authenticated User|
+|**OWN** | Owner | User that owns information (e.g. profile, project,...)|
+|**ADM** | Admin | System admin|
+
+
 
 ### 3. OpenAPI Specification
 
