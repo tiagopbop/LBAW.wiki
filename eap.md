@@ -26,7 +26,9 @@
 |-|-|-|
 |**PUB** | Public | User without privileges|
 |**USR** | Authenticated_User | Authenticated User|
-|**OWN** | Owner | User that owns information (e.g. profile, project,...)|
+|**MBR**| Project_member | Authenticated User that is a member of a project|
+|**MAN**|Project_manager| Authenticated User that is a manager of a project|
+|**OWN** | Project_Owner |Authenticated User that is the owner of a project|
 |**ADM** | Admin | System admin|
 
 
