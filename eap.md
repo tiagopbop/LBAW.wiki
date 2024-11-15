@@ -17,6 +17,7 @@
 |M03: | hehe |
 |M04: | hehe |
 |M05: | hehe |
+
 ...
 
 ### 2. Permissions
@@ -29,6 +30,7 @@
 |**USR** | Authenticated_User | Authenticated User|
 |**OWN** | Owner | User that owns information (e.g. profile, project,...)|
 |**ADM** | Admin | System admin|
+
 ...
 
 
