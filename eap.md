@@ -13,7 +13,7 @@
 |||
 |-|-|
 |M01: Authentication and Individual Profile | hehe |
-|M02: Work | search review favourited projects(edit etc) |
+|M02: Projects | Web resources associated with the project catalog. search, review, favourite projects(edit etc) |
 |M03: Posts and replies | hehe |
 |M04: Favourited projects| hehe |
 |M05: User Administration and Static pages | hehe |
