@@ -22,8 +22,8 @@
 ### 2. Permissions
 
 > This section defines the permissions used by each module, necessary to access its data and features.
-| | | |
-|----|----|----|
+||||
+|-|-|-|
 |**PUB** | Public | User without privileges|
 |**USR** | Authenticated_User | Authenticated User|
 |**OWN** | Owner | User that owns information (e.g. profile, project,...)|
