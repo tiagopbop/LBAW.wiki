@@ -12,11 +12,11 @@
 
 |||
 |-|-|
-|M01: | hehe |
-|M02: | hehe |
-|M03: | hehe |
-|M04: | hehe |
-|M05: | hehe |
+|M01: Authentication and Individual Profile | hehe |
+|M02: Work | search review favourited projects(edit etc) |
+|M03: Posts and replies | hehe |
+|M04: Favourited projects| hehe |
+|M05: User Administration and Static pages | hehe |
 
 ### 2. Permissions
 
