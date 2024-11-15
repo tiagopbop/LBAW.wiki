@@ -18,8 +18,6 @@
 |M04: | hehe |
 |M05: | hehe |
 
-...
-
 ### 2. Permissions
 
 > This section defines the permissions used by each module, necessary to access its data and features.
@@ -30,8 +28,6 @@
 |**USR** | Authenticated_User | Authenticated User|
 |**OWN** | Owner | User that owns information (e.g. profile, project,...)|
 |**ADM** | Admin | System admin|
-
-...
 
 
 ### 3. OpenAPI Specification
