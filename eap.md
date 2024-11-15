@@ -22,6 +22,7 @@
 ### 2. Permissions
 
 > This section defines the permissions used by each module, necessary to access its data and features.
+
 ||||
 |-|-|-|
 |**PUB** | Public | User without privileges|
