@@ -11,7 +11,6 @@
 > This section provides an overview of the entire web application to be implemented, identifying and briefly describing the modules. The web resources included in the vertical prototype are specified in detail within the individual documentation for each module in the OpenAPI specification.
 
 |||
-|----|----|
 |M01: | hehe |
 |M02: | hehe |
 |M03: | hehe |
