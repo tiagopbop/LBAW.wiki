@@ -11,6 +11,7 @@
 > This section provides an overview of the entire web application to be implemented, identifying and briefly describing the modules. The web resources included in the vertical prototype are specified in detail within the individual documentation for each module in the OpenAPI specification.
 
 |||
+|-|-|
 |M01: | hehe |
 |M02: | hehe |
 |M03: | hehe |
@@ -21,6 +22,7 @@
 ### 2. Permissions
 
 > This section defines the permissions used by each module, necessary to access its data and features.
+| | | |
 |----|----|----|
 |**PUB** | Public | User without privileges|
 |**USR** | Authenticated_User | Authenticated User|
