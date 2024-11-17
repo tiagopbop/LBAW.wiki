@@ -10,27 +10,25 @@
 
 > This section provides an overview of the entire web application to be implemented, identifying and briefly describing the modules. The web resources included in the vertical prototype are specified in detail within the individual documentation for each module in the OpenAPI specification.
 
-|||
-|-|-|
-|M01: Authentication and Individual Profile | hehe |
-|M02: Projects | Web resources associated with the project catalog. search, review, favourite projects(edit etc) |
-|M03: Posts and replies | hehe |
-|M04: Favourited projects| hehe |
-|M05: User Administration and Static pages | hehe |
+|  |  |
+|--|--|
+| M01: Authentication and Individual Profile | Web resources associated with user authentication and profile management. Includes the following system features: user registration, login/logout, credential recovery, and the ability to view and edit personal profile information. |
+| M02: Projects and Tasks | Web resources dedicated to managing the project catalog. This includes features for creating, searching, and filtering projects, as well as viewing detailed project information. Users can edit project details, review projects, and add projects to their list of favorites. |
+| M03: Posts and replies | Web resources related to discussions within projects. Includes features for creating posts, replying to posts, editing replies, and managing forum-like interactions among project members. |
+| M04: User Administration and Static pages | Web resources associated with user management and static content. Includes features to search and suspend user accounts and projects and access static pages such as dashboard, about, contact, and FAQ. |
 
 ### 2. Permissions
 
 > This section defines the permissions used by each module, necessary to access its data and features.
 
-||||
-|-|-|-|
-|**PUB** | Public | User without privileges|
-|**USR** | Authenticated_User | Authenticated User|
-|**MBR**| Project_member | Authenticated User that is a member of a project|
-|**MAN**|Project_manager| Authenticated User that is a manager of a project|
-|**OWN** | Project_Owner |Authenticated User that is the owner of a project|
-|**ADM** | Admin | System admin|
-
+|  |  |  |
+|--|--|--|
+| **PUB** | Public | User without privileges |
+| **USR** | Authenticated_User | Authenticated User |
+| **MBR** | Project_member | Authenticated User that is a member of a project |
+| **MNG** | Project_manager | Authenticated User that is a manager of a project |
+| **OWN** | Project_Owner | Authenticated User that is the owner of a project |
+| **ADM** | Admin | System admin |
 
 ### 3. OpenAPI Specification
 
