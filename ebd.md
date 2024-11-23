@@ -31,7 +31,7 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 |--------------------|---------------------------|
 | R01 | authenticated_user(_id(**PK**)_ , username (**UK NN**), email (**UK NN**), password(**NN**), user_creation_date (**NN DF Today**), suspended_status(**NN**), pfp, pronouns, bio, country) |
 | R02 | admin(_admin_id(**PK**)_ , admin_tag (**UK NN**), admin_username (**UK NN**), password(**NN**)) |
-| R03 | notifications(_notification_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) |
+| R03 | notif(_notif_id (**PK**)_, title (**NN**), content(**NN CH** length(content)\<500), created_at (**NN DF Today**) |
 | R04 | project(_project_id(**PK**)_, availability(**NN**), project_creation_date(**NN DF Today**), archived_status(**NN**)),updated_at DATE, project_title (**NN**), project_description (**CH** length(project_description )\<500) |
 | R05 | task(_task_id(**PK**)_, project_id-\>project, task_name (**NN**),status(**NN DF Status**), details (**NN CH**) length(details)\<500, priority(**NN DF Priority**), created_at(**NN DF Today**) , due_date (**CH**) (due_date\>created_at), updated_at) |
 | R06 | task_comments(_comment_id(**PK**)_, id-\>authenticated_user, task_id-\>task, comment (**NN CH**) length(comment)\<500 , created_at (**NN DF Today**)) |
@@ -39,9 +39,9 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R08 | post(_post_id(**PK**)_, project_id-\>project,id-\>authenticated_user), content (**NN CH**) length(content)\<500, post_creation (**NN DF Today**)) |
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
 | R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
-| R11 | task_not(_task_not_id(**PK**)_, notification_id-\>notifications, task_id-\>task) |
-| R12 | invite_not(_invite_not_id(**PK**)_, notification_id-\>notifications, project_id-\>project) |
-| R13 | authenticated_user_notifications(_id-\>authenticated_user(**PK**)_, _notification_id-\>notifications(**PK**)_) |
+| R11 | task_notif(_task_notif_id(**PK**)_, notif_id-\>notif, task_id-\>task) |
+| R12 | invite_notif(_invite_notif_id(**PK**)_, notif_id-\>notif, project_id-\>project) |
+| R13 | authenticated_user_notif(_id-\>authenticated_user(**PK**)_, _notif_id-\>notif(**PK**)_) |
 | R14 | user_task(_id-\>authenticated_user(**PK**)_, _task_id-\>task(**PK**)_) |
 
 Legend:
@@ -74,6 +74,14 @@ Legend:
 | FD0102 | email → {id,username,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
 | FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
 
+| **TABLE R01** | Authenticated_User |
+|---------------|--------------------|
+| **Keys** | { id }, { email }, {username} |
+| **Functional Dependencies:** |  |
+| FD0101 | id → {username,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
+| FD0102 | email → {id,username,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
+
 | **TABLE R02** | Admin |
 |---------------|-------|
 | **Keys** | { admin_id }, { admin_tag }, { admin_username } |
@@ -83,11 +91,11 @@ Legend:
 | FD0103 | admin_username → {admin_id, admin_tag, password} |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R03** | Notifications |
+| **TABLE R03** | Notif |
 |---------------|---------------|
-| **Keys** | { notification_id } |
+| **Keys** | { notif_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | notification_id → {title, content, id} |
+| FD0101 | notif_id → {title, content, id} |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R04** | Project |
@@ -132,35 +140,35 @@ Legend:
 | FD0101 | reply_id → { project_id, content, reply_creation } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R10** | Favourited |
+| **TABLE R10** | favorited |
 |---------------|------------|
 | **Keys** | { id }, { email } |
 | **Functional Dependencies:** |  |
 | FD0101 | (id, project_id) → checks |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R11** | Task_Not |
+| **TABLE R11** | Task_Notif |
 |---------------|----------|
-| **Keys** | { task_not_id } |
+| **Keys** | { task_notif_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | task_not_id → { notification_id, task_id } |
+| FD0101 | task_notif_id → { notif_id, task_id } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R12** | Invite_Not |
+| **TABLE R12** | Invite_Notif |
 |---------------|------------|
-| **Keys** | { invite_not_id } |
+| **Keys** | { invite_notif_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | invite_not_id → { notification_id, project_id } |
+| FD0101 | invite_notif_id → { notif_id, project_id } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R13** | Authenticated_UserNotifications |
+| **TABLE R13** | Authenticated_User_Notif |
 |---------------|---------------------------------|
-| **Keys** | { id, notification_id } |
+| **Keys** | { id, notif_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, notification_id) → { } |
+| FD0101 | (id, notif_id) → { } |
 | **NORMAL FORM** | BCNF |
 
-| **TABLE R14** | user_task|
+| **TABLE R14** | user_task |
 |---------------|---------------------------------|
 | **Keys** | { id, task_id } |
 | **Functional Dependencies:** |  |
@@ -183,7 +191,7 @@ This artifact defines the physical structure of the database, including indexes,
 |------------------------|-------------------|------------------------|----------------------|
 | R01 | authenticated_user | 10k (tens of thousands) | 10 (tens) / day |
 | R02 | admin | 100 (hundreds) | 1 / month |
-| R03 | notifications | 50k | 50 / day |
+| R03 | notif | 50k | 50 / day |
 | R04 | project | 1k (thousands) | 5 / day |
 | R05 | task | 10k | 100 / day |
 | R06 | task_comments | 100k (hundreds of thousands) | 300 / day |
@@ -191,9 +199,9 @@ This artifact defines the physical structure of the database, including indexes,
 | R08 | post | 10k | 30 / day |
 | R09 | reply | 100k | 200 / day |
 | R10 | favorited | 10k | 5 / day |
-| R11 | task_not | 50k | 50 / day |
-| R12 | invite_not | 1k | 5 / day |
-| R13 | authenticated_user_notifications | 55k | 50 / day |
+| R11 | task_notif | 50k | 50 / day |
+| R12 | invite_notif | 1k | 5 / day |
+| R13 | authenticated_user_notif | 55k | 50 / day |
 | R14 | user_task | 12k | 120 / day |
 
 ### 2. Proposed Indexes
@@ -240,17 +248,17 @@ CREATE INDEX idx_project_archived_status ON project USING btree (archived_status
 
 | **Index** | IDX03 |
 |-----------|-------|
-| **Relation** | notification |
+| **Relation** | notif |
 | **Attribute** | created_at |
 | **Type** | B-tree |
 | **Cardinality** | Medium |
 | **Clustering** | No |
-| **Justification** | The created_at field in notifications is used to sort or filter notifications by date, such as when retrieving recent notifications. A B-tree index optimizes date range queries, allowing for efficient retrieval of notifications based on creation date. |
+| **Justification** | The created_at field in notif is used to sort or filter notif by date, such as when retrieving recent notif. A B-tree index optimizes date range queries, allowing for efficient retrieval of notif based on creation date. |
 
 **SQL code**
 
 ```sql
-CREATE INDEX idx_notifications_created_at ON notifications USING btree (created_at);
+CREATE INDEX idx_notif_created_at ON notif USING btree (created_at);
 ```
 
 ---
@@ -335,7 +343,7 @@ EXECUTE PROCEDURE update_task_and_project_timestamp();
 
 | **Trigger** | TRIGGER02 |
 |-------------------|--------------------------------------------------------------------|
-| **Description** | Sends a notification when a user is assigned a new task |
+| **Description** | Sends a notif when a user is assigned a new task |
 | **Justification** | Keeps users informed about tasks assigned to them |
 
 **SQL Code**
@@ -345,17 +353,17 @@ EXECUTE PROCEDURE update_task_and_project_timestamp();
 CREATE FUNCTION notify_task_assignment() RETURNS TRIGGER AS
 $BODY$
 DECLARE
-    notification_title VARCHAR(255) := 'New Task Assignment';
-    notification_content TEXT := 'You have been assigned a new task. Please review and start working on it as soon as possible.';
-    new_notification_id INT;
+    notif_title VARCHAR(255) := 'New Task Assignment';
+    notif_content TEXT := 'You have been assigned a new task. Please review and start working on it as soon as possible.';
+    new_notif_id INT;
 BEGIN
-    -- Insert notification into notifications table
-    INSERT INTO notifications (title, content, created_at)
-    VALUES (notification_title, notification_content, CURRENT_DATE)
-    RETURNING notification_id INTO new_notification_id;
-    -- Link the notification to the task and user
-    INSERT INTO task_not (notification_id, task_id) VALUES (new_notification_id, NEW.task_id);
-    INSERT INTO authenticated_user_notifications (id, notification_id) VALUES (NEW.id, new_notification_id);
+    -- Insert notif into notif table
+    INSERT INTO notif (title, content, created_at)
+    VALUES (notif_title, notif_content, CURRENT_DATE)
+    RETURNING notif_id INTO new_notif_id;
+    -- Link the notif to the task and user
+    INSERT INTO task_notif (notif_id, task_id) VALUES (new_notif_id, NEW.task_id);
+    INSERT INTO authenticated_user_notif (id, notif_id) VALUES (NEW.id, new_notif_id);
     RETURN NEW;
 END
 $BODY$
@@ -376,8 +384,8 @@ For both of the following transactions, the following function for deleting a pr
 CREATE OR REPLACE FUNCTION delete_project(project_id INT) RETURNS VOID AS
 $BODY$
 BEGIN
-    -- Remove project notifications
-    DELETE FROM invite_not
+    -- Remove project notif
+    DELETE FROM invite_notif
     WHERE project_id = project_id;
 
     -- Remove project tasks
@@ -429,7 +437,7 @@ DECLARE
     project_id INT;
 BEGIN
     -- Update related tables to replace the deleted user's ID with 0
-    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favourited', 'user_task', 'authenticated_user_notifications']
+    FOREACH table_name IN ARRAY ['project_member', 'task_comments', 'post', 'reply', 'favorited', 'user_task', 'authenticated_user_notif']
     LOOP
         -- Execute dynamic SQL to update the user ID in each table
         EXECUTE format('UPDATE %I SET id = 0 WHERE id = %L', table_name, OLD.id);
@@ -497,18 +505,23 @@ COMMIT;
 ```sql
 ---------------------------------------------------------------
 
+DROP TRIGGER IF EXISTS update_task_and_project_timestamp_trigger ON task;
+DROP FUNCTION IF EXISTS update_task_and_project_timestamp;
+DROP TRIGGER IF EXISTS TRIGGER_TASK_ASSIGN_notifY ON user_task;
+DROP FUNCTION IF EXISTS notify_task_assignment;
+
 DROP TABLE IF EXISTS user_task CASCADE;
-DROP TABLE IF EXISTS authenticated_user_notifications CASCADE;
-DROP TABLE IF EXISTS invite_not CASCADE;
-DROP TABLE IF EXISTS task_not CASCADE;
-DROP TABLE IF EXISTS favourited CASCADE;
+DROP TABLE IF EXISTS authenticated_user_notif CASCADE;
+DROP TABLE IF EXISTS invite_notif CASCADE;
+DROP TABLE IF EXISTS task_notif CASCADE;
+DROP TABLE IF EXISTS favorited CASCADE;
 DROP TABLE IF EXISTS reply CASCADE;
 DROP TABLE IF EXISTS post CASCADE;
 DROP TABLE IF EXISTS project_member CASCADE;
 DROP TABLE IF EXISTS task_comments CASCADE;
 DROP TABLE IF EXISTS task CASCADE;
 DROP TABLE IF EXISTS project CASCADE;
-DROP TABLE IF EXISTS notifications CASCADE;
+DROP TABLE IF EXISTS notif CASCADE;
 DROP TABLE IF EXISTS admin CASCADE;
 DROP TABLE IF EXISTS authenticated_user CASCADE;
 
@@ -544,11 +557,11 @@ CREATE TABLE admin (
     password VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE notifications (
-    notification_id SERIAL PRIMARY KEY,
+CREATE TABLE notif (
+    notif_id SERIAL PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     content TEXT CHECK (LENGTH(content) < 500) NOT NULL,
-    created_at DATE DEFAULT CURRENT_DATE NOT NULL
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
 
 CREATE TABLE project (
@@ -605,29 +618,29 @@ CREATE TABLE reply (
     reply_creation DATE DEFAULT CURRENT_DATE NOT NULL
 );
 
-CREATE TABLE favourited (
+CREATE TABLE favorited (
     id INT REFERENCES authenticated_user(id)ON UPDATE CASCADE ON DELETE CASCADE,
     project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE,
     checks BOOLEAN NOT NULL,
     PRIMARY KEY (id, project_id)
 );
 
-CREATE TABLE task_not (
-    task_not_id SERIAL PRIMARY KEY,
-    notification_id INT REFERENCES notifications(notification_id)ON UPDATE CASCADE ON DELETE CASCADE,
+CREATE TABLE task_notif (
+    task_notif_id SERIAL PRIMARY KEY,
+    notif_id INT REFERENCES notif(notif_id)ON UPDATE CASCADE ON DELETE CASCADE,
     task_id INT REFERENCES task(task_id)ON UPDATE CASCADE ON DELETE CASCADE
 );
 
-CREATE TABLE invite_not (
-    invite_not_id SERIAL PRIMARY KEY,
-    notification_id INT REFERENCES notifications(notification_id)ON UPDATE CASCADE ON DELETE CASCADE,
+CREATE TABLE invite_notif (
+    invite_notif_id SERIAL PRIMARY KEY,
+    notif_id INT REFERENCES notif(notif_id)ON UPDATE CASCADE ON DELETE CASCADE,
     project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE
 );
 
-CREATE TABLE authenticated_user_notifications (
+CREATE TABLE authenticated_user_notif (
     id INTEGER NOT NULL REFERENCES authenticated_user(id) ON UPDATE CASCADE ON DELETE CASCADE,
-    notification_id INTEGER NOT NULL REFERENCES notifications(notification_id) ON UPDATE CASCADE ON DELETE CASCADE,
-    PRIMARY KEY (id, notification_id)
+    notif_id INTEGER NOT NULL REFERENCES notif(notif_id) ON UPDATE CASCADE ON DELETE CASCADE,
+    PRIMARY KEY (id, notif_id)
 );
 
 CREATE TABLE user_task (
@@ -636,17 +649,15 @@ CREATE TABLE user_task (
     PRIMARY KEY (id, task_id)
 );
 
-```
-
 ### A.2. Database population
 
 ```sql
 -- Populate authenticated_user table
 INSERT INTO authenticated_user (id, username, email, password, user_creation_date, suspended_status, pfp, pronouns, bio, country)
 VALUES
-    (1,'john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
-    (2,'jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
-    (3,'alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
+    (1, 'john_doe', 'john@example.com', 'password123', CURRENT_DATE, FALSE, 'profile1.jpg', 'he/him', 'Software Developer', 'USA'),
+    (2, 'jane_smith', 'jane@example.com', 'password456', CURRENT_DATE, FALSE, 'profile2.jpg', 'she/her', 'Project Manager', 'UK'),
+    (3, 'alice_wong', 'alice@example.com', 'password789', CURRENT_DATE, TRUE, 'profile3.jpg', 'they/them', 'Designer', 'Canada');
 
 -- Populate admin table
 INSERT INTO admin (admin_tag, admin_username, password)
@@ -654,12 +665,87 @@ VALUES
     ('admin01', 'admin_john', 'adminpass1'),
     ('admin02', 'admin_jane', 'adminpass2');
 
--- Populate notifications table
-INSERT INTO notifications (title, content, created_at)
+-- Populate notif table
+INSERT INTO notif (title, content, created_at)
 VALUES
     ('Project Update', 'New changes have been made to your project.', CURRENT_DATE),
     ('Task Assignment', 'You have been assigned a new task.', CURRENT_DATE),
     ('Reminder', 'Your task deadline is approaching.', CURRENT_DATE);
+
+-- Populate project table
+INSERT INTO project (project_id, availability, project_creation_date, archived_status, project_title, project_description)
+VALUES
+    (1, TRUE, CURRENT_DATE, FALSE, 'Ovelha', 'Branco'),
+    (2, TRUE, CURRENT_DATE, FALSE, 'Abelha', 'Amarelo'),
+    (3, FALSE, CURRENT_DATE, TRUE, 'Àrvore', 'Castanho');
+
+-- Populate task table
+INSERT INTO task (project_id, task_name, status, details, due_date, priority, created_at, updated_at)
+VALUES
+    (1, 'Design Homepage', 'Ongoing', 'Create the homepage layout', CURRENT_DATE + INTERVAL '5 days', 'High', CURRENT_DATE, CURRENT_DATE),
+    (2, 'Develop Backend', 'On-hold', 'Set up the backend structure', CURRENT_DATE + INTERVAL '10 days', 'Medium', CURRENT_DATE, CURRENT_DATE),
+    (3, 'Testing', 'Finished', 'Test the application thoroughly', CURRENT_DATE + INTERVAL '15 days', 'Low', CURRENT_DATE, CURRENT_DATE);
+
+-- Populate task_comments table
+INSERT INTO task_comments (id, task_id, comment, created_at)
+VALUES
+    (1, 1, 'Started working on the homepage design.', CURRENT_DATE),
+    (2, 1, 'Initial layout created.', CURRENT_DATE),
+    (2, 2, 'Backend setup is pending.', CURRENT_DATE);
+
+-- Populate project_member table
+INSERT INTO project_member (id, project_id, "role")
+VALUES
+    (1, 1, 'Project manager'),
+    (2, 1, 'Project member'),
+    (3, 2, 'Project owner');
+
+-- Populate post table
+INSERT INTO post (project_id, id, content, post_creation)
+VALUES
+    (1, 1, 'Kick-off meeting scheduled for tomorrow.', CURRENT_DATE),
+    (2, 2, 'Project scope finalized.', CURRENT_DATE);
+
+-- Populate reply table
+INSERT INTO reply (id, post_id, content, reply_creation)
+VALUES
+    (2, 1, 'Looking forward to the meeting!', CURRENT_DATE),
+    (3, 2, 'Great, let’s get started!', CURRENT_DATE);
+
+-- Populate favorited table
+INSERT INTO favorited (id, project_id, checks)
+VALUES
+    (1, 1, TRUE),
+    (2, 2, TRUE);
+
+-- Populate task_notif table
+INSERT INTO task_notif (notif_id, task_id)
+VALUES
+    (1, 1),
+    (2, 2),
+    (3, 3);
+
+-- Populate invite_notif table
+INSERT INTO invite_notif (notif_id, project_id)
+VALUES
+    (1, 1),
+    (2, 2);
+
+-- Populate authenticated_user_notif table
+INSERT INTO authenticated_user_notif (id, notif_id)
+VALUES
+    (1, 1),
+    (2, 2),
+    (3, 3);
+
+-- Populate user_task table
+INSERT INTO user_task (id, task_id)
+VALUES
+    (1, 1),  -- User with id=1 assigned to Task with task_id=1
+    (1, 2),  -- User with id=1 assigned to Task with task_id=2
+    (2, 3),  -- User with id=2 assigned to Task with task_id=3
+    (3, 1),  -- User with id=3 assigned to Task with task_id=1
+    (2, 2);  -- User with id=2 assigned to Task with task_id=2
 
 ...
 ```
