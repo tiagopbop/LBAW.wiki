@@ -633,6 +633,7 @@ CREATE TABLE task_notif (
 
 CREATE TABLE invite_notif (
     invite_notif_id SERIAL PRIMARY KEY,
+    accepted BOOLEAN NOT NULL,
     notif_id INT REFERENCES notif(notif_id)ON UPDATE CASCADE ON DELETE CASCADE,
     project_id INT REFERENCES project(project_id)ON UPDATE CASCADE ON DELETE CASCADE
 );
@@ -726,10 +727,10 @@ VALUES
     (3, 3);
 
 -- Populate invite_notif table
-INSERT INTO invite_notif (notif_id, project_id)
+INSERT INTO invite_notif (accepted,notif_id, project_id)
 VALUES
-    (1, 1),
-    (2, 2);
+    (TRUE, 1, 1),
+    (FALSE, 2, 2);
 
 -- Populate authenticated_user_notif table
 INSERT INTO authenticated_user_notif (id, notif_id)
