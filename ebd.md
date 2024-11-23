@@ -40,7 +40,7 @@ Como existem dois tipos diferentes de notificações que estão ligadas a classe
 | R09 | reply(_reply_id(**PK**)_, id-\>authenticated_user,post_id-\>post, content (**NN CH**) length(content)\<500, reply_creation (**NN DF Today**)) |
 | R10 | favorited(_id-\>authenticated_user(**PK**)_, _project_id-\>project(**PK**)_, checks (**NN**)) |
 | R11 | task_notif(_task_notif_id(**PK**)_, notif_id-\>notif, task_id-\>task) |
-| R12 | invite_notif(_invite_notif_id(**PK**)_, notif_id-\>notif, project_id-\>project) |
+| R12 | invite_notif(_invite_notif_id(**PK**)_,accepted(**NN**), notif_id-\>notif, project_id-\>project) |
 | R13 | authenticated_user_notif(_auth_user_id-\>authenticated_user(**PK**)_, _notif_id-\>notif(**PK**)_) |
 | R14 | user_task(_auth_user_id-\>authenticated_user(**PK**)_, _task_id-\>task(**PK**)_) |
 
