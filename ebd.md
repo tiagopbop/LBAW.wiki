@@ -158,21 +158,21 @@ Legend:
 |---------------|------------|
 | **Keys** | { invite_notif_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | invite_notif_id → { notif_id, project_id } |
+| FD0101 | invite_notif_id → { accepted,notif_id, project_id } |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R13** | Authenticated_User_Notif |
 |---------------|---------------------------------|
-| **Keys** | { id, notif_id } |
+| **Keys** | { auth_user_id, notif_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, notif_id) → { } |
+| FD0101 | (auth_user_id, notif_id) → { } |
 | **NORMAL FORM** | BCNF |
 
 | **TABLE R14** | user_task |
 |---------------|---------------------------------|
-| **Keys** | { id, task_id } |
+| **Keys** | { auth_user_id, task_id } |
 | **Functional Dependencies:** |  |
-| FD0101 | (id, task_id) → { } |
+| FD0101 | (auth_user_id, task_id) → { } |
 | **NORMAL FORM** | BCNF |
 
 Since all the relations are already in the Boyce–Codd Normal Form (BCNF), the relational schema is also in the BCNF and, therefore, it does not need to be further normalized.
