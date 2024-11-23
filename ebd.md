@@ -72,15 +72,8 @@ Legend:
 | **Functional Dependencies:** |  |
 | FD0101 | id → {username,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
 | FD0102 | email → {id,username,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
-| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
-
-| **TABLE R01** | Authenticated_User |
-|---------------|--------------------|
-| **Keys** | { id }, { email }, {username} |
-| **Functional Dependencies:** |  |
-| FD0101 | id → {username,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
-| FD0102 | email → {id,username,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
-| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country} |
+| FD0103 | username→ {id,email,password, user_creation_date,suspended_status, pfp, pronouns, bio, country}|
+|**NORMAL FORM** | BCNF |
 
 | **TABLE R02** | Admin |
 |---------------|-------|
