@@ -8,7 +8,7 @@ The Conceptual Data Model outlines and describes the entities and relationships 
 
 ### 1. Class diagram
 
-![image](uploads/f876112d8783fd05c666c3763aaa760d/image.png){width=508 height=578}
+![image](uploads/26c888e946aa3cefd1b0dbc5455fbe02/image.png){width=527 height=577}
 
 Como existem dois tipos diferentes de notificações que estão ligadas a classes diferentes foi utilizada uma generalização para representar as notificações
 
