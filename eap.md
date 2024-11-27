@@ -56,7 +56,14 @@ openapi: 3.0.0
 
 | User Story reference | Name | Priority | Responsible | Description |
 |----------------------|------|----------|-------------|-------------|
-| US01 | Name of the user story | Priority of the user story | Main responsible by the implementation | Description of the user story |
+| US01 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects and users related to what I’m looking for. | Rafael |
+| US02 | Registration | High | As a Visitor, I want to register myself into the system, so that I can authenticate myself. | Tiago Pinheiro |
+| US03 | Login | High | As a Visitor, I want to authenticate into the system, so that I can create and join projects. | Tiago Pinheiro |
+| US04 | Logout | High | As a Authenticated User, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further. | Diogo |
+| US05 | Create a project | High | As an Authenticated User, I want to be able to create a new project, so that I can start working on it and perhaps invite people to the workspace. | Diogo |
+| US06 | View my profile | High | As an Authenticated User, I want to be able to visualize my own profile, so that I can check if it’s presentable and how I want it to be. | Diogo |
+| US07 | Check my projects | High | As an Authenticated User, I want to be able to check the projects I own or am a part of, so that I can organize myself and keep up with the projects I have ahead of myself. | Diogo |
+| US08 | Edit my profile | High | As an Authenticated User, I want to be able to edit my profile, so that I can change it in case I don’t like how it currently is. | Rafael |
 
 ...
 
