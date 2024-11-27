@@ -52,8 +52,6 @@ The Vertical Prototype includes the implementation of the high priority features
 
 #### 1.1. Implemented User Stories
 
-> Identify the user stories that were implemented in the prototype.
-
 | Identifier | Name | Priority | Description | Assigned |
 |----------------------|------|----------|-------------|-------------|
 | US01 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects and users related to what I’m looking for. | Rafael |
