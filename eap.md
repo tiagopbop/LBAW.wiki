@@ -50,6 +50,8 @@ The Vertical Prototype includes the implementation of the high priority features
 
 ### 1. Implemented Features
 
+ All high priority user stories were implemented
+
 #### 1.1. Implemented User Stories
 
 | Identifier | Name | Priority | Description | Assigned |
