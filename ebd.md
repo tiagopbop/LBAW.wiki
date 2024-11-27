@@ -750,8 +750,11 @@ VALUES
 
 Changes made to the first submission:
 
-1. Item 1
-2. ..
+1. Added accepted attribute to invite_notif.
+2. Changed all length abreviations to Len for consistency.
+3. Added extra comments to relations that were not self-explanatory
+4. Used more general terms in the uml for clarity.
+5. Spaced the classes out more for clarity.
 
 ---
 
