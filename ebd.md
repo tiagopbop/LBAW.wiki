@@ -758,6 +758,8 @@ Changes made to the first submission:
 
 ---
 
+## Team
+
 GROUP24146, 11/10/2024
 
 * Diogo Paulo Gomes Dias Leite Neves, up202108460@fe.up.pt
