@@ -54,7 +54,7 @@ The Vertical Prototype includes the implementation of the high priority features
 
 | Identifier | Name | Priority | Description | Assigned |
 |----------------------|------|----------|-------------|-------------|
-| US01 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects and users related to what I’m looking for. | Rafael |
+| US01 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects related to what I’m looking for. | Rafael |
 | US02 | Registration | High | As a Visitor, I want to register myself into the system, so that I can authenticate myself. | Tiago Pinheiro |
 | US03 | Login | High | As a Visitor, I want to authenticate into the system, so that I can create and join projects. | Tiago Pinheiro |
 | US04 | Logout | High | As a Authenticated User, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further. | Diogo |
