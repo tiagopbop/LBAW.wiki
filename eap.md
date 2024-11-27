@@ -54,7 +54,7 @@ openapi: 3.0.0
 
 > Identify the user stories that were implemented in the prototype.
 
-| User Story reference | Name | Priority | Responsible | Description |
+| Identifier | Name | Priority | Description | Assigned |
 |----------------------|------|----------|-------------|-------------|
 | US01 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects and users related to what I’m looking for. | Rafael |
 | US02 | Registration | High | As a Visitor, I want to register myself into the system, so that I can authenticate myself. | Tiago Pinheiro |
