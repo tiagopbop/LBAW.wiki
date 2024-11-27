@@ -73,6 +73,7 @@ openapi: 3.0.0
 | US15 | Manage tasks | High | As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated. | Rafael |
 | US16 | Delete an owned project | High | As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects. | Tiago Pinheiro |
 | US17 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and authenticated users, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |
+| US18 | Administer User accounts | High | As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts. | Tiago Pinheiro |
 
 ...
 
