@@ -1,6 +1,6 @@
 # EAP: Architecture Specification and Prototype
 
-> Project vision.
+ManageMe aims to provide a simple, intuitive platform that empowers individuals and teams to effectively manage projects, organize tasks, and collaborate seamlessly across devices.
 
 ## A7: Web Resources Specification
 
