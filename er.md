@@ -50,7 +50,8 @@ This artifact contains the specification of the actors and their user stories, s
 
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
-| US001 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects and users related to what I’m looking for. | Rafael |
+| US001 | Full-Text search projects | High | As a User, I want to have access to a full-text search option so that I can search for projects related to what I’m looking for. | Rafael |
+| US001 | Full-Text search users | Medium | As a User, I want to have access to a full-text search option so that I can search for users related to what I’m looking for. | Rafael |
 | US002 | Search over Multiple Attributes | Medium | As a User, I want to search over multiple attributes so that I can select all of the project categories that might interest me. | Rafael |
 | US003 | Search Filters | Medium | As a User, I want to have search filters so that I can narrow down the results that appear to fit my desires. | Rafael |
 | US004 | See Home | Medium | As a User, I want to access the home page so that I can have an organized and easy way to access anything. | Tiago Rocha |
