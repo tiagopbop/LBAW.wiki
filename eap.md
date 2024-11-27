@@ -46,7 +46,7 @@ openapi: 3.0.0
 
 ## A8: Vertical prototype
 
-> Brief presentation of the artifact goals.
+The Vertical Prototype includes the implementation of the high priority features, with the objective of presenting a functional prototype, while letting us become more familiar with the laravel code structure.
 
 ### 1. Implemented Features
 
