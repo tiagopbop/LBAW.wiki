@@ -73,23 +73,47 @@ The Vertical Prototype includes the implementation of the high priority features
 | US17 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and authenticated users, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |
 | US18 | Administer User accounts | High | As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts. | Tiago Pinheiro |
 
-...
+
 
 #### 1.2. Implemented Web Resources
 
-> Identify the web resources that were implemented in the prototype.
 
-> Module M01: Module Name
+> Module M01: Authentication and Individual Profile
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-| R01: Web resource name | URL to access the web resource |
+|R101: Login Form |GET /login |
+|R102: Login Action |POST /login|
+|R103: Logout Action| POST /logout|
+|R104: Register Form |GET /register |
+|R105: Register Action |POST /register|
+|R106: View Profile |GET /users/{id} |
+|R107: Edit Profile Form |GET /users/{id}/edit |
+|R108: Edit Profile Action |POST /users/{id}/edit|
 
-...
+### PROVAVELMENTE PRECISA DE SER ALTERADO
 
-> Module M02: Module Name
 
-...
+> Module M02: Projects and Tasks
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+
+
+
+> Module M03: Posts and replies
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+
+
+
+
+>Module M04: User Administration and Static pages
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+
 
 ### 2. Prototype
 
