@@ -226,6 +226,7 @@ Changes made to the first submission:
 3. Added breadcrumbs to wireframes
 4. Changed "suspend" to "block" on US215
 5. Removed "following projects" feature, replaced with the usage of "Favorite"
+6. Split FTS user story into 2 to further granularity.
 
 ---
 
