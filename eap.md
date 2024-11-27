@@ -50,9 +50,31 @@ The Vertical Prototype includes the implementation of the high priority features
 
 ### 1. Implemented Features
 
- All high priority user stories were implemented
+#### 1.1 High priority user stories
 
-#### 1.1. Implemented User Stories
+| Identifier | Name | Priority | Description | Assigned |Status|
+|----------------------|------|----------|-------------|-------------|------|
+| US01 | Full-Text search | High | As a User, I want to have access to a full-text search option so that I can search for projects related to what I’m looking for. | Rafael |implemented|
+| US02 | Registration | High | As a Visitor, I want to register myself into the system, so that I can authenticate myself. | Tiago Pinheiro |implemented|
+| US03 | Login | High | As a Visitor, I want to authenticate into the system, so that I can create and join projects. | Tiago Pinheiro |implemented|
+| US04 | Logout | High | As a Authenticated User, I want to be able to logout of my currently authenticated account, so that I can login with a different one or to simply protect my account further. | Diogo |implemented|
+| US05 | Create a project | High | As an Authenticated User, I want to be able to create a new project, so that I can start working on it and perhaps invite people to the workspace. | Diogo |implemented|
+| US06 | View my profile | High | As an Authenticated User, I want to be able to visualize my own profile, so that I can check if it’s presentable and how I want it to be. | Diogo |implemented|
+| US07 | Check my projects | High | As an Authenticated User, I want to be able to check the projects I own or am a part of, so that I can organize myself and keep up with the projects I have ahead of myself. | Diogo |implemented|
+| US08 | Edit my profile | High | As an Authenticated User, I want to be able to edit my profile, so that I can change it in case I don’t like how it currently is. | Rafael |implemented|
+| US09 | View tasks’ details | High | As a Project Member, I want to be able to check on active tasks’ details, so that I can know what to expect and what to do for the project. | Rafael |implemented|
+| US10 | Submit assigned task as complete | High | As a Project Member, I want to be able to submit a task I was assigned, so that a member of the project managers team or the owner can review my work and set the task officially as complete. | Rafael |implemented|
+| US11 | Search and browse tasks | High | As a Project Member, I want to be able to browse and search the active tasks, so that I can know what’s going on with the project outside of the tasks assigned to me. | Rafael |implemented|
+| US12 | Invite/Add user to project | High | As a Project Manager, I want to be able to invite new people to the project, so that I can distribute tasks among the members and get work done. | Tiago Pinheiro |
+| US13 | Complete assigned tasks | High | As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete. | Tiago Pinheiro |implemented|
+| US14 | Create task | High | As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members. | Rafael |implemented|
+| US15 | Manage tasks | High | As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated. | Rafael |implemented|
+| US16 | Delete an owned project | High | As a Project Owner, I want to be able to delete one of my projects, so that I can organize myself and dispose of abandoned/failed projects. | Tiago Pinheiro |implemented|
+| US17 | Administrator accounts | High | As an Administrator, I want to be able to have an account distinguished from Visitors and authenticated users, so that I can make myself known as an administrator and ease my administration of the site. | Tiago Pinheiro |implemented|
+| US18 | Administer User accounts | High | As an Administrator, I want to be able to have full control over user accounts, so that I can check them and control potential offensive or disrupting accounts. | Tiago Pinheiro |implemented|
+ 
+
+#### 1.2. Implemented User Stories
 
 | Identifier | Name | Priority | Description | Assigned |
 |----------------------|------|----------|-------------|-------------|
@@ -77,7 +99,7 @@ The Vertical Prototype includes the implementation of the high priority features
 
 
 
-#### 1.2. Implemented Web Resources
+#### 1.3. Implemented Web Resources
 
 
 > Module M01: Authentication and Individual Profile
