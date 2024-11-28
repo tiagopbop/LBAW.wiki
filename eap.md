@@ -152,8 +152,11 @@ The Vertical Prototype includes the implementation of the high priority features
  Command to start the Docker image:
  
 login:
+
 docker login gitlab.up.pt::5050
+
 run:
+
 docker run -d --name lbaw24146 -p 8001:80
  
   
