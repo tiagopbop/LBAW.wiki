@@ -8,7 +8,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ### 1. Overview
 
-> This section provides an overview of the entire web application to be implemented, identifying and briefly describing the modules. The web resources included in the vertical prototype are specified in detail within the individual documentation for each module in the OpenAPI specification.
+> This section provides an overview of the entire web application developed, identifying and briefly describing the modules. The web resources included in the vertical prototype are specified in detail within the individual documentation for each module in the OpenAPI specification.
 
 |  |  |
 |--|--|
@@ -33,7 +33,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 > OpenAPI specification in YAML format to describe the vertical prototype's web resources.
 
-> Link to the `a7_openapi.yaml` file in the group's repository.
+> https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/up202208602-main-patch-52530/a7_openapi.yaml?ref_type=heads
 
 ```yaml
 openapi: 3.0.0
@@ -282,191 +282,6 @@ paths:
       responses:
         '201':
           description: 'Project created'
-
-  /projects/{project}:
-    get:
-      operationId: 'R202'
-      summary: 'R202: View project'
-      description: 'Displays details of a specific project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: project
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: 'Project details displayed'
-    delete:
-      operationId: 'R203'
-      summary: 'R203: Delete project'
-      description: 'Deletes a specific project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: project
-          required: true
-          schema:
-            type: integer
-      responses:
-        '204':
-          description: 'Project deleted'
-
-  /projects/create:
-    get:
-      operationId: 'R204'
-      summary: 'R204: Create project form'
-      description: 'Displays the form to create a new project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      responses:
-        '200':
-          description: 'Project creation form displayed'
-
-  /projects/{project}/tasks:
-    get:
-      operationId: 'R205'
-      summary: 'R205: View tasks'
-      description: 'Displays tasks under a project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: project
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: 'Tasks displayed'
-    post:
-      operationId: 'R206'
-      summary: 'R206: Create task'
-      description: 'Adds a new task to the project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: project
-          required: true
-          schema:
-            type: integer
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                title:
-                  type: string
-                description:
-                  type: string
-      responses:
-        '201':
-          description: 'Task created'
-
-  /projects/{project}/tasks/create:
-    get:
-      operationId: 'R207'
-      summary: 'R207: Create task form'
-      description: 'Displays the form to create a new task under a project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: project
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: 'Task creation form displayed'
-
-  /my-projects:
-    get:
-      operationId: 'R208'
-      summary: 'R208: My projects'
-      description: 'Displays the projects owned by the authenticated user.'
-      tags:
-        - 'M02: Projects and Tasks'
-      responses:
-        '200':
-          description: 'User projects displayed'
-
-  /search-projects:
-    get:
-      operationId: 'R209'
-      summary: 'R209: Search projects'
-      description: 'Search for projects based on criteria.'
-      tags:
-        - 'M02: Projects and Tasks'
-      responses:
-        '200':
-          description: 'Search results displayed'
-
-  /tasks/{task}:
-    put:
-      operationId: 'R210'
-      summary: 'R210: Update task'
-      description: 'Updates details of a task.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: task
-          required: true
-          schema:
-            type: integer
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                title:
-                  type: string
-                description:
-                  type: string
-      responses:
-        '200':
-          description: 'Task updated'
-    delete:
-      operationId: 'R211'
-      summary: 'R211: Delete task'
-      description: 'Deletes a task from the project.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: task
-          required: true
-          schema:
-            type: integer
-      responses:
-        '204':
-          description: 'Task deleted'
-
-  /tasks/{task}/edit:
-    get:
-      operationId: 'R212'
-      summary: 'R212: Edit task form'
-      description: 'Displays the form to edit a task.'
-      tags:
-        - 'M02: Projects and Tasks'
-      parameters:
-        - in: path
-          name: task
-          required: true
-          schema:
-            type: integer
-      responses:
-        '200':
-          description: 'Task edit form displayed'
 ```
 
 ---
