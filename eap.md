@@ -269,6 +269,12 @@ nasus@gmail.com
 user password:
 Boom123_
 
+admin login: localhost/supersecretlogin
+
+user:admin123
+password:password123
+
+
 Link to the source code:
 https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/tree/laravel-code?ref_type=heads
 
