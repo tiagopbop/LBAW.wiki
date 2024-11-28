@@ -198,53 +198,66 @@ The Vertical Prototype includes the implementation of the high priority features
 #### 1.3. Implemented Web Resources
 
 
-> Module M01: Authentication and Individual Profile
+> Module M01: Home
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-|R101: Login Form |GET /login |
-|R102: Authenticate user |POST /login|
-|R103: Logout user| GET /logout|
-|R104: Logout user| POST /logout|
-|R105: Register Form |GET /register |
-|R106: Register Action |POST /register|
-|R107: View Profile |GET /users/{id} |
-|R108: Update Profile |PUT/profile/update|
-|R109: remove profile image|DELETE/ Profile/remove-image|
-|R110: Show user details|GET/home|
+| R101: Show user details | GET /home |
 
-
-
-
-> Module M02: Projects and Tasks
+> Module M02: Admin
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-|R201:create new project|POST/projects|
-|R202:view project|GET/projects/{project}|
-|R203:delete project|DELETE/projects/{project}|
-|R204:create project form|GET/projects/create|
-|R205:view tasks|GET/projects/{project}/tasks|
-|R206:create task|POST/projects/{project}/tasks|
-|R207:create task form|GET/projects/{project}/tasks/create|
-|R208:my projects|GET/my-projects|
-|R209:search projects|GETsearch-projects|
-|R210:update task|PUT/tasks/{task}|
-|R211:delete task|DELETE/tasks/{task}|
-|R212:edit task form|GET/tasks/{task}/edit|
+| R201: Unsuspended users | GET /admin/unsuspended_users |
+| R202: Suspended users | GET /admin/suspended_users |
+| R203: Pleas dashboard | GET /admin/pleas_dashboard |
+| R204: Admin login form | GET /supersecretlogin |
+| R205: Admin login | POST /supersecretlogin |
+| R206: Admin logout | POST /admin/logout |
+| R207: Suspend user | PATCH /admin/user/{id}/suspend |
 
-
-
-
-
->Module M03: User Administration and Static pages
+> Module M03: Profile
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-|R301:admin dashboard|GET/admin/dashboard|
-|R302:admin login form|GET/supersecretlogin|
-|R303:admin login|POST/supersecretlogin|
-|R304:admin logout|POST/adimn/logout|
+| R301: Show profile | GET /profile |
+| R302: Update profile | PUT /profile/update |
+| R303: Remove profile image | DELETE /profile/remove-image |
+
+> Module M04: Authentication
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R401: Login form | GET /login |
+| R402: Authenticate user | POST /login |
+| R403: Logout user | GET /logout |
+| R404: Logout user | POST /logout |
+| R405: Show registration form | GET /register |
+| R406: Register user | POST /register |
+
+> Module M05: Projects
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R501: Create project form | GET /projects/create |
+| R502: Create new project | POST /projects |
+| R503: View project | GET /projects/{project} |
+| R504: Delete project | DELETE /projects/{project} |
+| R505: My projects | GET /my-projects |
+| R506: Search projects | GET /search-projects |
+| R507: Invite to project | POST /projects/{project}/invite |
+
+> Module M06: Tasks
+
+| Web Resource Reference | URL |
+|------------------------|-----|
+| R601: View tasks | GET /projects/{project}/tasks |
+| R602: Create task | POST /projects/{project}/tasks |
+| R603: Create task form | GET /projects/{project}/tasks/create |
+| R604: Update task | PUT /tasks/{task} |
+| R605: Delete task | DELETE /tasks/{task} |
+| R606: Edit task form | GET /tasks/{task}/edit |
+| R607: Search tasks | GET /tasks/search |
 
 
 ### 2. Prototype
