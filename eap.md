@@ -4,7 +4,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ## A7: Web Resources Specification
 
-> This document outlines the architecture of the web application developed, detailing the resource catalog, the attributes of each resource, and the structure of JSON responses. It follows the OpenAPI specification and is written in YAML format.
+> This document outlines the architecture of the web application to be developed, detailing the resource catalog, the attributes of each resource, and the structure of JSON responses. It follows the OpenAPI specification and is written in YAML format.
 
 ### 1. Overview
 
