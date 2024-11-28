@@ -4,7 +4,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ## A7: Web Resources Specification
 
-> This document outlines the architecture of the web application developed, detailing the resource catalog, the attributes of each resource, and the structure of JSON responses. It follows the OpenAPI specification and is written in YAML format.
+> This document outlines the architecture of the web application to be developed, detailing the resource catalog, the attributes of each resource, and the structure of JSON responses. It follows the OpenAPI specification and is written in YAML format.
 
 ### 1. Overview
 
@@ -12,10 +12,9 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 |  |  |
 |--|--|
-| M01: Authentication and Individual Profile | Web resources associated with user authentication and profile management. Includes the following system features: user registration, login/logout, credential recovery, and the ability to view and edit personal profile information. |
-| M02: Projects and Tasks | Web resources dedicated to managing the project catalog. This includes features for creating, searching, and filtering projects, as well as viewing detailed project information. Users can edit project details, review projects, and add projects to their list of favorites. |
-| M03: Posts and replies | Web resources related to discussions within projects. Includes features for creating posts, replying to posts, editing replies, and managing forum-like interactions among project members. |
-| M04: User Administration and Static pages | Web resources associated with user management and static content. Includes features to search and suspend user accounts and projects and access static pages such as dashboard, about, contact, and FAQ. |
+| M01: Authentication and User Management | Web resources for user authentication and profile management. Includes user registration, login/logout, credential recovery, and the ability to view and edit personal profile details. |
+| M02: Projects and Tasks | Web resources for project and task management. Includes features for creating projects, viewing project details, managing tasks within projects, and performing searches for projects. |
+| M03: Administration | Web resources for administrative functionalities. Includes admin login/logout, admin dashboard, and tools for managing system-level features. |
 
 ### 2. Permissions
 
@@ -34,7 +33,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 > OpenAPI specification in YAML format to describe the vertical prototype's web resources.
 
-> https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/up202208602-main-patch-52530/a7_openapi.yaml?ref_type=heads
+> Link to the `a7_openapi.yaml` file in the group's repository.
 
 ```yaml
 openapi: 3.0.0
