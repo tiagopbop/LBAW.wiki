@@ -155,6 +155,10 @@ login:
 
 docker login gitlab.up.pt::5050
 
+upload:
+
+./upload_image.sh
+
 run:
 
 docker run -d --name lbaw24146 -p 8001:80
