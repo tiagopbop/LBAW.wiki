@@ -110,35 +110,45 @@ The Vertical Prototype includes the implementation of the high priority features
 |R102: Authenticate user |POST /login|
 |R103: Logout user| GET /logout|
 |R104: Logout user| POST /logout|
-|R104: Register Form |GET /register |
-|R105: Register Action |POST /register|
-|R106: View Profile |GET /users/{id} |
-|R106: Update Profile |PUT/profile/update|
+|R105: Register Form |GET /register |
+|R106: Register Action |POST /register|
+|R107: View Profile |GET /users/{id} |
+|R108: Update Profile |PUT/profile/update|
 |R109: remove profile image|DELETE/ Profile/remove-image|
+|R110: Show user details|GET/home|
 
 
-### PROVAVELMENTE PRECISA DE SER ALTERADO
 
 
 > Module M02: Projects and Tasks
 
 | Web Resource Reference | URL |
 |------------------------|-----|
+|R201:create new project|POST/projects|
+|R202:view project|GET/projects/{project}|
+|R203:delete project|DELETE/projects/{project}|
+|R204:create project form|GET/projects/create|
+|R205:view tasks|GET/projects/{project}/tasks|
+|R206:create task|POST/projects/{project}/tasks|
+|R207:create task form|GET/projects/{project}/tasks/create|
+|R208:my projects|GET/my-projects|
+|R209:search projects|GETsearch-projects|
+|R210:update task|PUT/tasks/{task}|
+|R211:delete task|DELETE/tasks/{task}|
+|R212:edit task form|GET/tasks/{task}/edit|
 
 
 
-> Module M03: Posts and replies
+
+
+>Module M03: User Administration and Static pages
 
 | Web Resource Reference | URL |
 |------------------------|-----|
-
-
-
-
->Module M04: User Administration and Static pages
-
-| Web Resource Reference | URL |
-|------------------------|-----|
+|R301:admin dashboard|GET/admin/dashboard|
+|R302:admin login form|GET/supersecretlogin|
+|R303:admin login|POST/supersecretlogin|
+|R304:admin logout|POST/adimn/logout|
 
 
 ### 2. Prototype
