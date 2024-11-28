@@ -48,186 +48,74 @@ servers:
     description: Production server
 
 tags:
-  - name: 'M01: Authentication and User Management'
-  - name: 'M02: Projects and Tasks'
-  - name: 'M03: Administration'
+  - name: 'M01: Home'
+  - name: 'M02: Admin'
+  - name: 'M03: Profile'
+  - name: 'M04: Authentication'
+  - name: 'M05: Projects'
+  - name: 'M06: Tasks'
 
 paths:
-  /login:
-    get:
-      operationId: 'R101'
-      summary: 'R101: Login form'
-      description: 'Displays the login form for users.'
-      tags:
-        - 'M01: Authentication and User Management'
-      responses:
-        '200':
-          description: 'Login form displayed'
-    post:
-      operationId: 'R102'
-      summary: 'R102: Authenticate user'
-      description: 'Authenticates the user and starts a session.'
-      tags:
-        - 'M01: Authentication and User Management'
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                email:
-                  type: string
-                  format: email
-                password:
-                  type: string
-                  format: password
-              required:
-                - email
-                - password
-      responses:
-        '200':
-          description: 'User authenticated'
-        '401':
-          description: 'The provided credentials do not match our records'
-
-  /logout:
-    get:
-      operationId: 'R103'
-      summary: 'R103: Logout user'
-      description: 'Ends the user session.'
-      tags:
-        - 'M01: Authentication and User Management'
-      responses:
-        '200':
-          description: 'User logged out'
-    post:
-      operationId: 'R104'
-      summary: 'R104: Logout user'
-      description: 'Ends the user session.'
-      tags:
-        - 'M01: Authentication and User Management'
-      responses:
-        '200':
-          description: 'User logged out'
-
-  /register:
-    get:
-      operationId: 'R105'
-      summary: 'R105: Show registration form'
-      description: 'Displays the registration form for new users.'
-      tags:
-        - 'M01: Authentication and User Management'
-      responses:
-        '200':
-          description: 'Registration form displayed'
-    post:
-      operationId: 'R106'
-      summary: 'R106: Register user'
-      description: 'Registers a new user.'
-      tags:
-        - 'M01: Authentication and User Management'
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                email:
-                  type: string
-                password:
-                  type: string
-      responses:
-        '201':
-          description: 'User registered'
-        '400':
-          description: 'Invalid input'
-
-  /profile:
-    get:
-      operationId: 'R107'
-      summary: 'R107: Show profile'
-      description: 'Displays user profile information.'
-      tags:
-        - 'M01: Authentication and User Management'
-      responses:
-        '200':
-          description: 'Profile displayed'
-
-  /profile/update:
-    put:
-      operationId: 'R108'
-      summary: 'R108: Update profile'
-      description: 'Updates user profile details.'
-      tags:
-        - 'M01: Authentication and User Management'
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                email:
-                  type: string
-      responses:
-        '200':
-          description: 'Profile updated'
-
-  /profile/remove-image:
-    delete:
-      operationId: 'R109'
-      summary: 'R109: Remove profile image'
-      description: 'Deletes the user profile image.'
-      tags:
-        - 'M01: Authentication and User Management'
-      responses:
-        '204':
-          description: 'Profile image removed'
-  
   /home:
     get:
-      operationId: 'R110'
-      summary: 'R110: Show user details'
+      operationId: 'R101'
+      summary: 'R101: Show user details'
       description: 'Displays the user details (username and email).'
       tags:
-        - 'M01: Authentication and User Management'
+        - 'M01: Home'
       responses:
         '200':
           description: 'User details displayed'
 
-  /admin/dashboard:
+  /admin/unsuspended_users:
     get:
-      operationId: 'R301'
-      summary: 'R301: Admin dashboard'
-      description: 'Displays the admin dashboard.'
+      operationId: 'R201'
+      summary: 'R201: Unsuspended users'
+      description: 'Displays a list of unsuspended users.'
       tags:
-        - 'M03: Administration'
+        - 'M02: Admin'
       responses:
         '200':
-          description: 'Admin dashboard displayed'
+          description: 'List of unsuspended users displayed'
+
+  /admin/suspended_users:
+    get:
+      operationId: 'R202'
+      summary: 'R202: Suspended users'
+      description: 'Displays a list of suspended users.'
+      tags:
+        - 'M02: Admin'
+      responses:
+        '200':
+          description: 'List of suspended users displayed'
+
+  /admin/pleas_dashboard:
+    get:
+      operationId: 'R203'
+      summary: 'R203: Pleas dashboard'
+      description: 'Displays the pleas dashboard.'
+      tags:
+        - 'M02: Admin'
+      responses:
+        '200':
+          description: 'Pleas dashboard displayed'
 
   /supersecretlogin:
     get:
-      operationId: 'R302'
-      summary: 'R302: Admin login form'
+      operationId: 'R204'
+      summary: 'R204: Admin login form'
       description: 'Displays the admin login form.'
       tags:
-        - 'M03: Administration'
+        - 'M02: Admin'
       responses:
         '200':
           description: 'Admin login form displayed'
     post:
-      operationId: 'R303'
-      summary: 'R303: Admin login'
+      operationId: 'R205'
+      summary: 'R205: Admin login'
       description: 'Authenticates the admin user.'
       tags:
-        - 'M03: Administration'
+        - 'M02: Admin'
       requestBody:
         required: true
         content:
@@ -249,39 +137,6 @@ paths:
           description: 'Admin authenticated'
         '401':
           description: 'The provided credentials do not match our records'
-
-  /admin/logout:
-    post:
-      operationId: 'R304'
-      summary: 'R304: Admin logout'
-      description: 'Ends the admin user session.'
-      tags:
-        - 'M03: Administration'
-      responses:
-        '200':
-          description: 'Admin logged out'
-
-  /projects:
-    post:
-      operationId: 'R201'
-      summary: 'R201: Create new project'
-      description: 'Stores a new project in the system.'
-      tags:
-        - 'M02: Projects and Tasks'
-      requestBody:
-        required: true
-        content:
-          application/x-www-form-urlencoded:
-            schema:
-              type: object
-              properties:
-                title:
-                  type: string
-                description:
-                  type: string
-      responses:
-        '201':
-          description: 'Project created'
 ```
 
 ---
