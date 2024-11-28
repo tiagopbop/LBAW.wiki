@@ -107,13 +107,15 @@ The Vertical Prototype includes the implementation of the high priority features
 | Web Resource Reference | URL |
 |------------------------|-----|
 |R101: Login Form |GET /login |
-|R102: Login Action |POST /login|
-|R103: Logout Action| POST /logout|
+|R102: Authenticate user |POST /login|
+|R103: Logout user| GET /logout|
+|R104: Logout user| POST /logout|
 |R104: Register Form |GET /register |
 |R105: Register Action |POST /register|
 |R106: View Profile |GET /users/{id} |
-|R107: Edit Profile Form |GET /users/{id}/edit |
-|R108: Edit Profile Action |POST /users/{id}/edit|
+|R106: Update Profile |PUT/profile/update|
+|R109: remove profile image|DELETE/ Profile/remove-image|
+
 
 ### PROVAVELMENTE PRECISA DE SER ALTERADO
 
