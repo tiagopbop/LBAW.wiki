@@ -99,8 +99,8 @@ This artifact contains the specification of the actors and their user stories, s
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
 | US301 | View tasks’ details | High | As a Project Member, I want to be able to check on active tasks’ details, so that I can know what to expect and what to do for the project. | Rafael |
-| US302 | Submit assigned task as complete | High | As a Project Member, I want to be able to submit a task I was assigned, so that a member of the project managers team or the owner can review my work and set the task officially as complete. | Rafael |
-| US303 | Search and browse tasks | High | As a Project Member, I want to be able to browse and search the active tasks, so that I can know what’s going on with the project outside of the tasks assigned to me. | Rafael |
+| US302 | Search and browse tasks | High | As a Project Member, I want to be able to browse and search the active tasks, so that I can know what’s going on with the project outside of the tasks assigned to me. | Rafael |
+| US303 | Submit assigned task as complete | Medium | As a Project Member, I want to be able to submit a task I was assigned, so that a member of the project managers team or the owner can review my work and set the task officially as complete. | Rafael |
 | US304 | Leave project | Medium | As a Project Member, I want to be able to leave the project, so that I can stop working on it and organize which projects I want to belong to. | Tiago Pinheiro |
 | US305 | View project team | Medium | As a Project Member, I want to be able to check the current members of the project, so that I can know who I will be working with. | Tiago Pinheiro |
 | US306 | View project team’s members profiles | Medium | As a Project Member, I want to be able to check the current project members’ profile, so that I can further know who I am working with. | Tiago Pinheiro |
@@ -120,9 +120,9 @@ This artifact contains the specification of the actors and their user stories, s
 | Identifier | Name | Priority | Description | Assigned |
 |------------|------|----------|-------------|----------|
 | US401 | Invite/Add user to project | High | As a Project Manager, I want to be able to invite new people to the project, so that I can distribute tasks among the members and get work done. | Tiago Pinheiro |
-| US402 | Complete assigned tasks | High | As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete. | Tiago Pinheiro |
-| US403 | Create task | High | As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members. | Rafael |
-| US404 | Manage tasks | High | As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated. | Rafael |
+| US402 | Create task | High | As a Project Manager, I want to be able to create new tasks, so that the other project managers or myself can assign them to members. | Rafael |
+| US403 | Manage tasks | High | As a Project Manager, I want to be able to manage the different created tasks, so that the tasks’ information can always be organized and updated. | Rafael |
+| US404 | Complete assigned tasks | Medium | As a Project Manager, I want to be able to review submitted tasks by the assigned members, so that I can review their work and determine if it’s correct and set the task as complete. | Tiago Pinheiro |
 | US405 | Edit project details | Medium | As a Project Manager, I want to be able to edit the project’s details, so that I can update it in case some information is outdated or does not seem appropriate anymore. | Tiago Rocha |
 | US406 | Assign tasks to members | Medium | As a Project Manager, I want to be able to assign new tasks to members, so that the team can get to work on new steps of the project in an organized and efficient way. | Rafael |
 | US407 | Notification - Accepted invite to project | Medium | As a Project Manager, I want to be able to receive a notification when a previously invited person accepts the invite and joins the team, so that I can greet them and talk to them about the project and future work. | Tiago Rocha |
