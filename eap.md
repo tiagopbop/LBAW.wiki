@@ -141,8 +141,11 @@ The Vertical Prototype includes the implementation of the high priority features
 
 ### 2. Prototype
 
-> Command to start the Docker image: 
-
+ Command to start the Docker image:
+ 
+login:
+docker login gitlab.up.pt::5050
+run:
 docker run -d --name lbaw24146 -p 8001:80
  
   
@@ -152,7 +155,7 @@ username:
 nasus@gmail.com
 
 user password:
-Boom_123
+Boom123_
 
 Link to the source code:
 https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/tree/laravel-code?ref_type=heads
