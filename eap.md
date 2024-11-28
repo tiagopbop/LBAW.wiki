@@ -253,9 +253,9 @@ The Vertical Prototype includes the implementation of the high priority features
 |------------------------|-----|
 | R601: View tasks | GET /projects/{project}/tasks |
 | R602: Create task | POST /projects/{project}/tasks |
-| R603: Create task form | GET /projects/{project}/tasks/create |
-| R604: Update task | PUT /tasks/{task} |
-| R605: Delete task | DELETE /tasks/{task} |
+| R603: Update task | PUT /tasks/{task} |
+| R604: Delete task | DELETE /tasks/{task} |
+| R605: Create task form | GET /projects/{project}/tasks/create |
 | R606: Edit task form | GET /tasks/{task}/edit |
 | R607: Search tasks | GET /tasks/search |
 
