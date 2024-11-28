@@ -12,9 +12,12 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 |  |  |
 |--|--|
-| M01: Authentication and User Management | Web resources for user authentication and profile management. Includes user registration, login/logout, credential recovery, and the ability to view and edit personal profile details. |
-| M02: Projects and Tasks | Web resources for project and task management. Includes features for creating projects, viewing project details, managing tasks within projects, and performing searches for projects. |
-| M03: Administration | Web resources for administrative functionalities. Includes admin login/logout, admin dashboard, and tools for managing system-level features. |
+| M01: Home | Web resources for displaying user details. |
+| M02: Admin | Web resources for administrative functionalities. Includes admin login/logout, admin dashboard, and tools for managing system-level features. |
+| M03: Profile | Web resources for user profile management. Includes the ability to view and edit personal profile details. |
+| M04: Authentication | Web resources for user authentication. Includes user registration, login/logout, and credential recovery. |
+| M05: Projects | Web resources for project management. Includes features for creating projects, viewing project details, and performing searches for projects. |
+| M06: Tasks | Web resources for task management. Includes features for creating tasks, viewing task details, and performing searches for tasks. |
 
 ### 2. Permissions
 
