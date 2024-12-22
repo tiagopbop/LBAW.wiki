@@ -40,7 +40,7 @@ When someone tries to register or login with an email that doesn't have an @, fo
 
 ### 5. Check Accessibility and Usability
 
- Accessibility: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20acessibilidade.pdf<br>
+ Accessibility(not available): https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20acessibilidade.pdf<br>
  Usability: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20usabilidade.pdf
 
 ### 6. HTML & CSS Validation
