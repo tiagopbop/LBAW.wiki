@@ -15,7 +15,7 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 #### 2.1. Administration Credentials
 
-> Administration URL: localhost8001/supersecretlogin
+Administration URL: localhost8001/supersecretlogin
 
 | Username | Password |
 |----------|----------|
@@ -25,16 +25,18 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 | Type | Username | Password |
 |------|----------|----------|
-| basic account | user 1 | password |
-| news editor | user 1 | password |
+| owner of 5 projects | user 1 | password |
+| member of 5 projects | user 1 | password |
 
 ### 3. Application Help
 
-> Describe where help has been implemented, pointing to working examples.
+We have a F.A.Q page with various frequently asked questions that help the user navigate the website.
 
 ### 4. Input Validation
 
 > Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.
+
+When someone tries to register or login with an email that doesn't have an @, for example, an error pops up asking the user to include it.(client-side)?
 
 ### 5. Check Accessibility and Usability
 
