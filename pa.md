@@ -45,10 +45,8 @@ When someone tries to register or login with an email that doesn't have an @, fo
 
 ### 6. HTML & CSS Validation
 
-> Provide the results of the validation of the HTML and CSS code using the following tools. Include the results as PDF files in the group's repository. Add individual links to those files here.
->
-> HTML: https://validator.w3.org/nu/\
-> CSS: https://jigsaw.w3.org/css-validator/
+ HTML: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/valida%C3%A7%C3%A3o%20de%20html.pdf?ref_type=heads
+ CSS: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Valida%C3%A7%C3%A3o%20de%20css.pdf?ref_type=heads
 
 ### 7. Revisions to the Project
 
