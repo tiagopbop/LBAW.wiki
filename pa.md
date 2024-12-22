@@ -13,15 +13,15 @@ https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/tree/PA_component_delievery?ref_t
 Command to start the Docker image:<br>
 login:
 
-docker login gitlab.up.pt::5050
+`docker login gitlab.up.pt::5050`
 
 upload:
 
-./upload_image.sh
+`./upload_image.sh`
 
 run:
 
-docker run -d --name lbaw24146 -p 8001:80
+`docker run -d --name lbaw24146 -p 8001:80`
 
 ### 2. Usage
 
