@@ -83,14 +83,14 @@ SCREENSHOT
 | US14 | Delete an owned project | Module|High |  **Tiago Pinheiro** |implemented|
 | US15 | Administrator accounts | Module|High |  **Tiago Pinheiro** |implemented|
 | US16 | Administer User accounts | Module|High | **Tiago Pinheiro** |implemented|
-| US001 | Full-Text search users | Module|Medium | ** Rafael ** |implemented|
+| US001 | Full-Text search users | Module|Medium | **Rafael** |implemented|
 | US002 | Search over Multiple Attributes | Module|Medium |  **Rafael** |implemented|
 | US003 | Search Filters | Module|Medium |  **Rafael** |implemented|
 | US004 | See Home | Module|Medium |  **Tiago Rocha** |implemented|
 | US005 | See about | Module|Medium |  **Tiago Rocha** |implemented|
 | US006 | Consult Contacts | Module|Medium |  **Tiago Rocha** |implemented|
 | US007 | Consult FAQ | Module|Medium |  **Tiago Rocha** |implemented|
-| US008 | Placeholders in Form Inputs | Module|Medium | ** Rafael** |implemented|
+| US008 | Placeholders in Form Inputs | Module|Medium | **Rafael** |implemented|
 | US009 | Contextual Error Messages | Module|Medium |  **Diogo** |implemented|
 | US010 | Contextual Help | Module|Medium |  **Diogo** |implemented|
 | US103 | Recover Password | Module|Medium |  **Tiago Pinheiro** |implemented|
