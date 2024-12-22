@@ -8,7 +8,7 @@ We built a project management website called ManageMe. With this site you are ab
 
 ### 1. Installation
 
-> Link to the release with the final version of the source code in the group's Git repository.\
+https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/tree/PA_component_delievery?ref_type=tags
 
 Command to start the Docker image:<br>
 login:
