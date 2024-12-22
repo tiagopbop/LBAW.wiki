@@ -48,7 +48,7 @@ We have a F.A.Q page with various frequently asked questions that help the user 
 
 > Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.
 
-When someone tries to register or login with an email that doesn't have an @, for example, an error pops up asking the user to include it.(client-side)?
+When someone tries to register or login with an email that doesn't have an @, for example, an error pops up asking the user to include it.(client-side)
 
 ### 5. Check Accessibility and Usability
 
