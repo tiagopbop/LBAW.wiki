@@ -4,12 +4,24 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 ## A9: Product
 
-> Brief presentation of the product developed.
+We built a project management website called ManageMe. With this site you are able to colaborate with others seamlessly and look at other peoples' projects if they choose to make them public.
 
 ### 1. Installation
 
 > Link to the release with the final version of the source code in the group's Git repository.\
-> Include the full Docker command to start the image available at the group's GitLab Container Registry using the production database.
+
+Command to start the Docker image:<br>
+login:
+
+docker login gitlab.up.pt::5050
+
+upload:
+
+./upload_image.sh
+
+run:
+
+docker run -d --name lbaw24146 -p 8001:80
 
 ### 2. Usage
 
