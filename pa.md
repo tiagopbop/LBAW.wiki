@@ -48,10 +48,10 @@ We have a F.A.Q page with various frequently asked questions that help the user 
 
 > Describe how input data was validated, and provide examples to scenarios using both client-side and server-side validation.
 
-When someone tries to register or login with an email that doesn't have an @, for example, an error pops up asking the user to include it.(client-side)
-![image](uploads/1621514c214c96d62a11efe69fe14362/image.png)
-When someone tries to add an authenticated user that is already part of the project an error pops up(server-side).
-![image](uploads/7e2f41f938e6f135f3b5284b7927e886/image.png)
+When someone tries to register or login with an email that doesn't have an @, for example, an error pops up asking the user to include it.(client-side)<br>
+![image](uploads/1621514c214c96d62a11efe69fe14362/image.png)<br>
+When someone tries to add an authenticated user that is already part of the project an error pops up(server-side).<br>
+![image](uploads/7e2f41f938e6f135f3b5284b7927e886/image.png)<br>
 
 ### 5. Check Accessibility and Usability
 
