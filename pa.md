@@ -48,7 +48,7 @@ When someone tries to add an authenticated user that is already part of the proj
 
 ### 5. Check Accessibility and Usability
 
-Accessibility: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20acessibilidade.pdf\
+Accessibility: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20acessibilidade.pdf\<br>
 Usability: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20usabilidade.pdf
 
 ### 6. HTML & CSS Validation
