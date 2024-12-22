@@ -49,7 +49,7 @@ When someone tries to register or login with an email that doesn't have an @, fo
  CSS: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Valida%C3%A7%C3%A3o%20de%20css.pdf?ref_type=heads
 
 ### 7. Revisions to the Project
-   1-search users was change to medium priority.
+   1-search users was change to medium priority (was high).
 
 
 
@@ -58,13 +58,9 @@ When someone tries to register or login with an email that doesn't have an @, fo
 #### 8.1. Libraries Used
 
 The only library used was bootstrap that was used to make the website look better.
-SCREENSHOT
+
 
 #### 8.2 User Stories
-
-> This subsection should include all high and medium priority user stories, sorted by order of implementation. Implementation should be sequential according to the order identified below.
->
-> If there are new user stories, also include them in this table. The owner of the user story should have the name in **bold**. This table should be updated when a user story is completed and another one started.
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 |---------------|------|--------|----------|--------------|-------|
