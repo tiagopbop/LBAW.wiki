@@ -45,7 +45,7 @@ When someone tries to register or login with an email that doesn't have an @, fo
 
 ### 6. HTML & CSS Validation
 
- HTML: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/valida%C3%A7%C3%A3o%20de%20html.pdf?ref_type=heads
+ HTML: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/valida%C3%A7%C3%A3o%20de%20html.pdf?ref_type=heads<br>
  CSS: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Valida%C3%A7%C3%A3o%20de%20css.pdf?ref_type=heads
 
 ### 7. Revisions to the Project
