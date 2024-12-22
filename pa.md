@@ -40,10 +40,8 @@ When someone tries to register or login with an email that doesn't have an @, fo
 
 ### 5. Check Accessibility and Usability
 
-> Provide the results of accessibility and usability tests using the following checklists. Include the results as PDF files in the group's repository. Add individual links to those files here.
->
-> Accessibility: https://ux.sapo.pt/checklists/acessibilidade/\
-> Usability: https://ux.sapo.pt/checklists/usabilidade/
+ Accessibility: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20acessibilidade.pdf<br>
+ Usability: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Teste%20de%20usabilidade.pdf
 
 ### 6. HTML & CSS Validation
 
