@@ -15,11 +15,11 @@ ManageMe aims to provide a simple, intuitive platform that empowers individuals 
 
 #### 2.1. Administration Credentials
 
-> Administration URL: URL
+> Administration URL: localhost8001/supersecretlogin
 
 | Username | Password |
 |----------|----------|
-| admin | password |
+| admin123 | password123 |
 
 #### 2.2. User Credentials
 
