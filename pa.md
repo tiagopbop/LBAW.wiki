@@ -117,6 +117,7 @@ Changes made to the first submission:
 
 GROUPYYgg, DD/MM/20YY
 
-* Group member 1 name, email (Editor)
-* Group member 2 name, email
-* ...
+* Tiago de Pinho Bastos de Oliveira Pinheiro, up202207890@fe.up.pt (Editor)
+* Diogo Paulo Gomes Dias Leite Neves, up202108460@fe.up.pt
+* Rafael Costa Pires, up202208602@fe.up.pt
+* Tiago Grilo Ribeiro Rocha, up202206232@fe.up.pt
