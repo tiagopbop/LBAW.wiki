@@ -35,10 +35,10 @@ Administration URL: localhost8001/supersecretlogin
 
 #### 2.2. User Credentials
 
-| Type | Username | Password |
+| Type | email | Password |
 |------|----------|----------|
-| owner of 5 projects | user 1 | password |
-| member of 5 projects | user 1 | password |
+| owner of 5 projects | nasus@gmail.com | Boom123_ |
+| member of 3 projects | pepe1@gmail.com | Boom123_ |
 
 ### 3. Application Help
 
