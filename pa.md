@@ -58,8 +58,8 @@ When someone tries to register or login with an email that doesn't have an @, fo
 
 #### 8.1. Libraries Used
 
-> Include reference to all the libraries and frameworks used in the product.\
-> Include library name and reference, description of the use, and link to the example where it's used in the product.
+The only library used was bootstrap that was used to make the website look better.
+SCREENSHOT
 
 #### 8.2 User Stories
 
@@ -69,12 +69,23 @@ When someone tries to register or login with an email that doesn't have an @, fo
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 |---------------|------|--------|----------|--------------|-------|
-| US01 | US Name 1 | Module A | High | **John Silva**, Ana Alice | 100% |
-| US02 | US Name 2 | Module A | Medium | **Ana Alice**, John Silva | 75% |
-| US03 | US Name 3 | Module B | Low | **Francisco Alves** | 5% |
-| US04 | US Name 4 | Module A | Low | \- | 0% |
+| US01 | Full-Text search | Module|High |  Rafael |implemented|
+| US02 | Registration | Module|High | Tiago Pinheiro |implemented|
+| US03 | Login | Module|High |  Tiago Pinheiro |implemented|
+| US04 | Logout | Module|High | Diogo |implemented|
+| US05 | Create a project | Module|High  | Diogo |implemented|
+| US06 | View my profile | Module|High |  Diogo |implemented|
+| US07 | Check my projects | Module|High |  Diogo |implemented|
+| US08 | Edit my profile | Module|High |  Rafael |implemented|
+| US09 | View tasks’ details | Module|High |  Rafael |implemented|
+| US10 | Search and browse tasks | Module|High |  Rafael |implemented|
+| US11 | Invite/Add user to project | Module|High |  Tiago Pinheiro |implemented|
+| US12 | Create task | Module|High |  Rafael |implemented|
+| US13 | Manage tasks | Module|High | Rafael |implemented|
+| US14 | Delete an owned project | Module|High |  Tiago Pinheiro |implemented|
+| US15 | Administrator accounts | Module|High |  Tiago Pinheiro |implemented|
+| US16 | Administer User accounts | Module|High | Tiago Pinheiro |implemented|
 
----
 
 ## A10: Presentation
 
