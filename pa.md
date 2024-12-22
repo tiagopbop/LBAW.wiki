@@ -95,45 +95,45 @@ The only library used was bootstrap that was used to make the website look bette
 | US14 | Delete an owned project | Module|High |  **Tiago Pinheiro** |implemented|
 | US15 | Administrator accounts | Module|High |  **Tiago Pinheiro** |implemented|
 | US16 | Administer User accounts | Module|High | **Tiago Pinheiro** |implemented|
-| US001 | Search users | Module|Medium | **Rafael** |implemented|
-| US002 | Search over Multiple Attributes | Module|Medium |  **Rafael** |implemented|
-| US003 | Search Filters | Module|Medium |  **Rafael** |implemented|
-| US004 | See Home | Module|Medium |  **Tiago Rocha** |implemented|
-| US005 | See about | Module|Medium |  **Tiago Rocha** |implemented|
-| US006 | Consult Contacts | Module|Medium |  **Tiago Rocha** |implemented|
-| US007 | Consult FAQ | Module|Medium |  **Tiago Rocha** |implemented|
-| US008 | Placeholders in Form Inputs | Module|Medium | **Rafael** |implemented|
-| US009 | Contextual Error Messages | Module|Medium |  **Diogo** |implemented|
-| US010 | Contextual Help | Module|Medium |  **Diogo** |implemented|
-| US103 | Recover Password | Module|Medium |  **Tiago Pinheiro** |implemented|
-| US206 | Delete account | Module|Medium |  **Tiago Pinheiro** |implemented|
-| US207 | Mark projects as favorites | Module|Medium |  **Tiago Rocha** |implemented|
-| US208 | Profile picture support |Module| Medium |  **Tiago Rocha** |implemented|
-| US209 | View personal notifications | Module|Medium |  **Diogo** |implemented|
-| US210 | Following |Module| Medium |  **Diogo** |implemented|
-| US211 | Follower | Module|Medium |  **Diogo** |implemented|
-| US212 | Unfollow | Module|Medium |  **Diogo** |implemented|
-| US303 | Submit assigned task as complete | Module|Medium |  **Rafael** |implemented|
-| US304 | Leave project | Module|Medium | **Tiago Pinheiro** |implemented|
-| US305 | View project team | Module|Medium | **Tiago Pinheiro** |implemented|
-| US306 | View project team’s members profiles | Module|Medium |  **Tiago Pinheiro** |implemented|
-| US307 | Notification - Assigned to task | Module|Medium |  **Tiago Rocha** |implemented|
-| US308 | Notification - Change in project manager’s team | Module|Medium |  **Tiago Rocha** |implemented|
-| US309 | Notification - Completed task | Module|Medium |  **Tiago Rocha** |implemented|
-| US310 | Comment on tasks | Module|Medium | **Tiago Rocha** |implemented|
-| US404 | Complete assigned tasks | Module|Medium |  **Tiago Pinheiro** |implemented|
-| US405 | Edit project details | Module|Medium |  **Tiago Rocha** |implemented|
-| US406 | Assign tasks to members | Module|Medium |  **Rafael** |implemented|
-| US407 | Notification - Accepted invite to project | Module|Medium |  **Tiago Rocha** |implemented|
-| US408 | Delete projects' forum messages | Module|Medium |  **Tiago Rocha** |implemented|
-| US502 | Assign new manager | Module|Medium | **Diogo** |implemented|
-| US503 | Remove members from the project | Module|Medium |  **Diogo** |implemented|
-| US603 | Delete user account | Module|Medium | **Tiago Pinheiro** |implemented|
-| US604 | Suspend and unsuspend user accounts | Module|Medium |  **Tiago Rocha** |implemented|
-| US605 | Browse projects | Module|Medium |  **Diogo** |implemented|
-| US606 | View project details | Module|Medium |  **Diogo** |implemented|
-| US607 | Suspend and unsuspend projects | Module|Medium |  **Tiago Rocha** |implemented|
-| US608 | Delete project | Module|Medium |  **Tiago Rocha** |implemented|
+| US17 | Search users | Module|Medium | **Rafael** |implemented|
+| US18 | Search over Multiple Attributes | Module|Medium |  **Rafael** |implemented|
+| US19 | Search Filters | Module|Medium |  **Rafael** |implemented|
+| US20| See Home | Module|Medium |  **Tiago Rocha** |implemented|
+| US21 | See about | Module|Medium |  **Tiago Rocha** |implemented|
+| US22 | Consult Contacts | Module|Medium |  **Tiago Rocha** |implemented|
+| US23 | Consult FAQ | Module|Medium |  **Tiago Rocha** |implemented|
+| US24 | Placeholders in Form Inputs | Module|Medium | **Rafael** |implemented|
+| US25| Contextual Error Messages | Module|Medium |  **Diogo** |implemented|
+| US26 | Contextual Help | Module|Medium |  **Diogo** |implemented|
+| US27 | Recover Password | Module|Medium |  **Tiago Pinheiro** |implemented|
+| US28 | Delete account | Module|Medium |  **Tiago Pinheiro** |implemented|
+| US29 | Mark projects as favorites | Module|Medium |  **Tiago Rocha** |implemented|
+| US30 | Profile picture support |Module| Medium |  **Tiago Rocha** |implemented|
+| US31 | View personal notifications | Module|Medium |  **Diogo** |implemented|
+| US32 | Following |Module| Medium |  **Diogo** |implemented|
+| US33 | Follower | Module|Medium |  **Diogo** |implemented|
+| US34 | Unfollow | Module|Medium |  **Diogo** |implemented|
+| US35 | Submit assigned task as complete | Module|Medium |  **Rafael** |implemented|
+| US36 | Leave project | Module|Medium | **Tiago Pinheiro** |implemented|
+| US37 | View project team | Module|Medium | **Tiago Pinheiro** |implemented|
+| US38 | View project team’s members profiles | Module|Medium |  **Tiago Pinheiro** |implemented|
+| US39 | Notification - Assigned to task | Module|Medium |  **Tiago Rocha** |implemented|
+| US40 | Notification - Change in project manager’s team | Module|Medium |  **Tiago Rocha** |implemented|
+| US41 | Notification - Completed task | Module|Medium |  **Tiago Rocha** |implemented|
+| US42 | Comment on tasks | Module|Medium | **Tiago Rocha** |implemented|
+| US43 | Complete assigned tasks | Module|Medium |  **Tiago Pinheiro** |implemented|
+| US44 | Edit project details | Module|Medium |  **Tiago Rocha** |implemented|
+| US45 | Assign tasks to members | Module|Medium |  **Rafael** |implemented|
+| US46 | Notification - Accepted invite to project | Module|Medium |  **Tiago Rocha** |implemented|
+| US47 | Delete projects' forum messages | Module|Medium |  **Tiago Rocha** |implemented|
+| US48 | Assign new manager | Module|Medium | **Diogo** |implemented|
+| US49 | Remove members from the project | Module|Medium |  **Diogo** |implemented|
+| US50 | Delete user account | Module|Medium | **Tiago Pinheiro** |implemented|
+| US51 | Suspend and unsuspend user accounts | Module|Medium |  **Tiago Rocha** |implemented|
+| US51 | Browse projects | Module|Medium |  **Diogo** |implemented|
+| US52 | View project details | Module|Medium |  **Diogo** |implemented|
+| US53 | Suspend and unsuspend projects | Module|Medium |  **Tiago Rocha** |implemented|
+| US54 | Delete project | Module|Medium |  **Tiago Rocha** |implemented|
 
 ## A10: Presentation
 
