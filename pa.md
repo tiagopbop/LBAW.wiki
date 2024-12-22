@@ -137,13 +137,13 @@ The only library used was bootstrap that was used to make the website look bette
 
 ## A10: Presentation
 
-> This artifact corresponds to the presentation of the product.
+This artifact contains the presentation and the video for the final delivery
 
 ### 1. Product presentation
 
-> Brief presentation of the product and its main features (2 paragraphs max).
->
-> Slides used during the presentation should be added, as a PDF file, to the group's repository and linked to here.
+ManageMe aims to provide a simple, intuitive platform that empowers individuals and teams to effectively manage projects, organize tasks, and collaborate seamlessly across devices.
+Some of its features include creating projects with tasks and a forum, changing your profile and following other users, notifications to keep you updated, browsing users and public projects and a forgotten password feature.<br>
+https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Apresenta%C3%A7%C3%A3o/Manage%20Me.pdf
 
 ### 2. Video presentation
 
@@ -158,8 +158,15 @@ The only library used was bootstrap that was used to make the website look bette
 
 Changes made to the first submission:
 
-1. Item 1
-2. ..
+1. implemented usage guide
+2. implemented sorted user stories
+3. Listed libraries
+4. Listed revisions to the Project
+5. Explained application Help
+6. Demonstrated input Validation
+7. Checked Accessibility and Usability
+8. Validated HTML & CSS 
+9. Product presentation done
 
 ---
 
