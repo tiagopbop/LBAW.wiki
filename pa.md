@@ -69,23 +69,61 @@ SCREENSHOT
 
 | US Identifier | Name | Module | Priority | Team Members | State |
 |---------------|------|--------|----------|--------------|-------|
-| US01 | Full-Text search | Module|High |  Rafael |implemented|
-| US02 | Registration | Module|High | Tiago Pinheiro |implemented|
-| US03 | Login | Module|High |  Tiago Pinheiro |implemented|
-| US04 | Logout | Module|High | Diogo |implemented|
-| US05 | Create a project | Module|High  | Diogo |implemented|
-| US06 | View my profile | Module|High |  Diogo |implemented|
-| US07 | Check my projects | Module|High |  Diogo |implemented|
-| US08 | Edit my profile | Module|High |  Rafael |implemented|
-| US09 | View tasks’ details | Module|High |  Rafael |implemented|
-| US10 | Search and browse tasks | Module|High |  Rafael |implemented|
-| US11 | Invite/Add user to project | Module|High |  Tiago Pinheiro |implemented|
-| US12 | Create task | Module|High |  Rafael |implemented|
-| US13 | Manage tasks | Module|High | Rafael |implemented|
-| US14 | Delete an owned project | Module|High |  Tiago Pinheiro |implemented|
-| US15 | Administrator accounts | Module|High |  Tiago Pinheiro |implemented|
-| US16 | Administer User accounts | Module|High | Tiago Pinheiro |implemented|
-
+| US01 | Full-Text search | Module|High |  **Rafael** |implemented|
+| US02 | Registration | Module|High | **Tiago Pinheiro** |implemented|
+| US03 | Login | Module|High |  **Tiago Pinheiro** |implemented|
+| US04 | Logout | Module|High | **Diogo** |implemented|
+| US05 | Create a project | Module|High  | **Tiago Rocha** |implemented|
+| US06 | View my profile | Module|High |  **Diogo** |implemented|
+| US07 | Check my projects | Module|High |  **Tiago Rocha** |implemented|
+| US08 | Edit my profile | Module|High |  **Rafael** |implemented|
+| US09 | View tasks’ details | Module|High |  **Tiago Rocha** |implemented|
+| US10 | Search and browse tasks | Module|High |  **Rafael** |implemented|
+| US11 | Invite/Add user to project | Module|High |  **Tiago Pinheiro** |implemented|
+| US12 | Create task | Module|High |  **Rafael** |implemented|
+| US13 | Manage tasks | Module|High | **Rafael** |implemented|
+| US14 | Delete an owned project | Module|High |  **Tiago Pinheiro** |implemented|
+| US15 | Administrator accounts | Module|High |  **Tiago Pinheiro** |implemented|
+| US16 | Administer User accounts | Module|High | **Tiago Pinheiro** |implemented|
+| US001 | Full-Text search users | Module|Medium |  Rafael |
+| US002 | Search over Multiple Attributes | Module|Medium |  Rafael |
+| US003 | Search Filters | Module|Medium |  Rafael |
+| US004 | See Home | Module|Medium |  Tiago Rocha |
+| US005 | See about | Module|Medium |  Tiago Rocha |
+| US006 | Consult Contacts | Module|Medium |  Tiago Rocha |
+| US007 | Consult FAQ | Module|Medium |  Tiago Rocha |
+| US008 | Placeholders in Form Inputs | Module|Medium |  Rafael |
+| US009 | Contextual Error Messages | Module|Medium |  Diogo |
+| US010 | Contextual Help | Module|Medium |  Diogo |
+| US103 | Recover Password | Module|Medium |  Tiago Pinheiro |
+| US206 | Delete account | Module|Medium |  Tiago Pinheiro |
+| US207 | Mark projects as favorites | Module|Medium |  Tiago Rocha |
+| US208 | Profile picture support |Module| Medium |  Tiago Rocha |
+| US209 | View personal notifications | Module|Medium |  Diogo |
+| US210 | Following |Module| Medium |  Diogo |
+| US211 | Follower | Module|Medium |  Diogo |
+| US212 | Unfollow | Module|Medium |  Diogo |
+| US303 | Submit assigned task as complete | Module|Medium |  Rafael |
+| US304 | Leave project | Module|Medium | Tiago Pinheiro |
+| US305 | View project team | Module|Medium | Tiago Pinheiro |
+| US306 | View project team’s members profiles | Module|Medium |  Tiago Pinheiro |
+| US307 | Notification - Assigned to task | Module|Medium |  Tiago Rocha |
+| US308 | Notification - Change in project manager’s team | Module|Medium |  Tiago Rocha |
+| US309 | Notification - Completed task | Module|Medium |  Tiago Rocha |
+| US310 | Comment on tasks | Module|Medium | Tiago Rocha |
+| US404 | Complete assigned tasks | Module|Medium |  Tiago Pinheiro |
+| US405 | Edit project details | Module|Medium |  Tiago Rocha |
+| US406 | Assign tasks to members | Module|Medium |  Rafael |
+| US407 | Notification - Accepted invite to project | Module|Medium |  Tiago Rocha |
+| US408 | Delete projects' forum messages | Module|Medium |  Tiago Rocha |
+| US502 | Assign new manager | Module|Medium | Diogo |
+| US503 | Remove members from the project | Module|Medium |  Diogo |
+| US603 | Delete user account | Module|Medium | Tiago Pinheiro |
+| US604 | Suspend and unsuspend user accounts | Module|Medium |  Tiago Rocha |
+| US605 | Browse projects | Module|Medium |  Diogo |
+| US606 | View project details | Module|Medium |  Diogo |
+| US607 | Suspend and unsuspend projects | Module|Medium |  Tiago Rocha |
+| US608 | Delete project | Module|Medium |  Tiago Rocha |
 
 ## A10: Presentation
 
