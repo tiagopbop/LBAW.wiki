@@ -49,8 +49,9 @@ When someone tries to register or login with an email that doesn't have an @, fo
  CSS: https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Testes/Valida%C3%A7%C3%A3o%20de%20css.pdf?ref_type=heads
 
 ### 7. Revisions to the Project
+   1-search users was change to medium priority.
 
-> Describe the revisions made to the project since the requirements specification stage.
+
 
 ### 8. Implementation Details
 
@@ -83,7 +84,7 @@ SCREENSHOT
 | US14 | Delete an owned project | Module|High |  **Tiago Pinheiro** |implemented|
 | US15 | Administrator accounts | Module|High |  **Tiago Pinheiro** |implemented|
 | US16 | Administer User accounts | Module|High | **Tiago Pinheiro** |implemented|
-| US001 | Full-Text search users | Module|Medium | **Rafael** |implemented|
+| US001 | Search users | Module|Medium | **Rafael** |implemented|
 | US002 | Search over Multiple Attributes | Module|Medium |  **Rafael** |implemented|
 | US003 | Search Filters | Module|Medium |  **Rafael** |implemented|
 | US004 | See Home | Module|Medium |  **Tiago Rocha** |implemented|
