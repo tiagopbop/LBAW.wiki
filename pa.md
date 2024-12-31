@@ -137,9 +137,9 @@ https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Apresenta%C3%A7%C3%A3o/Manag
 
 ### 2. Video presentation
 
-> `thumbnail.webp`
+`thumbnail.webp`
 
-`lbaw24146.mp4`
+https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Apresenta%C3%A7%C3%A3o/lbaw24146.mp4
 
 ---
 
