@@ -137,10 +137,9 @@ https://gitlab.up.pt/lbaw/lbaw2425/lbaw24146/-/blob/Apresenta%C3%A7%C3%A3o/Manag
 
 ### 2. Video presentation
 
-> Screenshot of the video plus the link to the lbawYYgg.mp4 file.
+> `thumbnail.webp`
 
-> * Upload the lbawYYgg.mp4 file to Moodle.
-> * The video must not exceed 2 minutes.
+`lbaw24146.mp4`
 
 ---
 
@@ -157,7 +156,7 @@ Changes made to the first submission:
 7. Checked Accessibility and Usability
 8. Validated HTML & CSS
 9. Product presentation done
-
+10. Video and thumbnail added
 ---
 
 GROUP24146, 22/12/2024
